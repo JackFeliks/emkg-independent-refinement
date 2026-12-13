@@ -1,0 +1,17 @@
+PASS 3D geometric evolution with two translational symmetries
+Reported data at n=128, RK4 steps=512, t=0.04
+max spatial change to n=192 1.82077e-13
+max temporal change to steps=1024 2.27374e-13
+H max over nine checked times 5.55702e-12, final 3.28876e-12
+Mx max over nine checked times 3.22233e-12, final 3.22233e-12
+My max over nine checked times 3.17524e-13, final 2.51354e-13
+Mz max over nine checked times 0, final 0
+G max over nine checked times 1.49325e-13, final 1.49325e-13
+t=0.02 covariant max residuals from metric, vector and scalar potentials
+stride 0.0003125
+Einstein 5.96497e-09
+Maxwell 3.97614e-09
+KG 3.39842e-09
+harmonic 8.04638e-10
+reversed_stress 9.99406
+reversed_current 16.893

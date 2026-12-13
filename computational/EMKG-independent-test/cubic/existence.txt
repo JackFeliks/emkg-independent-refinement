@@ -1,0 +1,30 @@
+Two distinct positive isotropic midpoint roots at k=3/8 for the fixed datum
+Reproduce with python3 -B existence.py from the cubic directory.
+
+The paper reduction in continuation.txt uses x=3N/16, B=1-1/q at the
+stage, d=1-3/(16x), S=1+x^2/4. Its two equations are F=G=0. Put
+ f=x^2 S F,  a=x^2 S^2 (G+x sqrt(1-B)),  g=a^2-x^6 S^4 (1-B).
+On each closed rectangle x>3/32 and -1<B<1 guarantee positive stage
+and endpoint metrics and lapses. The check a>0 makes g=0 equivalent
+to G=0. The sign of df/dx is computed at fixed B, with d substituted.
+
+For each fixed B the left and right signs and strict x monotonicity
+give exactly one interior zero x(B) of f. This function is continuous
+by the implicit function theorem. The bottom and top signs of g are
+opposite, so g(x(B),B) has at least one zero by the intermediate value
+theorem. The reconstruction in continuation.txt gives a midpoint root.
+
+All tests use rational interval arithmetic from continuation.Box.
+Each horizontal side is covered by 32 equal closed intervals. Both
+vertical sides, the derivative and a use their full respective domains.
+The numerical centers serve only to select the rectangles.
+
+Center (x,B) = (0.117083012254, 0.655316364514), radii (1, 20) times 10^-8
+Signs a +1, df/dx -1, f left/right +1/-1, g bottom/top -1/+1
+Center (x,B) = (1.480326670851, 0.926906743740), radii (3, 1) times 10^-8
+Signs a +1, df/dx +1, f left/right -1/+1, g bottom/top -1/+1
+
+PASS  At least one root in each rectangle. The x intervals are disjoint
+and lie outside [1/8,1], the excluded stage band at this k. Existence
+here does not show global root counts or continuation from k=0. These
+are exact arithmetic checks plus a paper argument, without Lean verification.

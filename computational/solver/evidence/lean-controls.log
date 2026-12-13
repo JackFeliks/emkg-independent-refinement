@@ -1,0 +1,12 @@
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+'Validation.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.validated_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.chart_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.accepted_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.variable_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+budget rejected: build/Negative.lean:68:2: error: linarith failed to find a contradiction
+input rejected: build/Negative.lean:27:4: error: linarith failed to find a contradiction
+energy rejected: build/Negative.lean:182:6: error: linarith failed to find a contradiction

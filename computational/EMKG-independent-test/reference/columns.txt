@@ -1,0 +1,1 @@
+qxx qyy qzz qxy N betaX betaY Ax Ay phi1 phi2 piXX piYY piZZ piXY s rx ry Ex Ey p1 p2

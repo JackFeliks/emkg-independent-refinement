@@ -1,0 +1,18 @@
+PASS 37 parameter pairs, 1017 nonlinear solves, 2071 constraint samples, 4105 field samples
+ratio range 0.0015915494 to 52.151892
+max_res range 8.1018363e-16 to 6.133849e-11
+nodes_G_peak range 8.6042284e-16 to 1.879108e-12
+mid_G_mean_peak range 9.5127371e-08 to 0.0012503558
+min_q_all range 0.44637335 to 0.46085183
+min_N_all range 0.66705582 to 0.66790686
+Last log2 ratios for obs worst_obs_quarters H_rms H_max M_rms M_max
+space_N128 1.997392 1.994165 2.004270 2.005234 1.999811 1.999406
+time_L8192 1.999136 1.952956 2.015946 2.014109 1.956361 1.963527
+diagonal 2.000029 1.988107 1.999936 1.999852 1.999995 1.999990
+growing_ratio 2.007021 1.952952 1.939819 1.948568 2.436326 2.350793
+growing_ratio_high 2.011278 1.819680 2.012011 2.015822 2.015526 2.016674
+decreasing_ratio 2.009831 2.009566 1.980377 1.975609 1.999344 1.998578
+PASS 5 full endpoint arrays, re-evaluated site constraints and field errors
+PASS continuum refinement and spacetime equation checks
+PASS homogeneous cubic, repeated steps, branch check log and test logs
+PASS numerical regression checks. Thresholds describe these test cases only.

@@ -1,0 +1,98 @@
+\section{Initial states and the selection theorem}\label{sec:theorem}
+Write \(\Delta_a=\tau_a-1\) for the unscaled one-site difference, and \(M=(n+1)^3\). For any array of site vectors use
+\[
+ |z|_{\rms}^2=M^{-1}\sum_j\|z_j\|^2,\qquad
+ |z|_\infty=\max_j\|z_j\|,\qquad
+ \obs{x}=|Jx|_{\rms}.
+\]
+In particular, \(\mathfrak j_h(x,y)=|J(y-x)|_\infty\). The squared mass in the proof is \(M\obs{x}^2\). The outer RMS does not replace the site norm by a sum of squares over all jet components. Let \(G_h\) denote the raw discrete Gauss density, with sign chosen as backward electric divergence plus \(e(\phi_1p_2-\phi_2p_1)\).
+
+\subsection{Two initializations at time zero}
+
+Let \(z=S_hu(0)\) be the raw sample of the initial datum. A \emph{corrected family} consists of one state \(x_0=x_0(n)\) for each spatial grid, with a constant \(A_0\ge0\). For all sufficiently large \(n\), there must exist real \(\sigma_0,t_0\) and a potential \(\psi\) on that grid such that \(\sigma_0^2=1\), \(\sum_j\psi_j=0\) and the only changes from \(z\) are
+\begin{equation}\label{eq:correct}
+ \phi\longmapsto\phi+(\sigma_0t_0,0),\quad
+ p\longmapsto p+(0,t_0),\quad
+ E^a\longmapsto E^a+h^{-1}\Delta_a\psi .
+\end{equation}
+The changes in the first two entries are spatial constants. Require
+\begin{equation}\label{eq:init}
+ G_h(x_0)=0\quad\text{at every site},\qquad \obs{x_0-z}^2\le A_0 h^4 .
+\end{equation}
+The auxiliary parameters may change with \(n\). This is the full content of \lean{Corrected} with \lean{GaussStart}.
+
+The other family, \lean{initialGrid}, changes only the scalar momentum,
+\begin{equation}\label{eq:unit}
+ p_j\longmapsto p_j+\frac{G_h(z)_j}{e}(\phi_{2,j},-\phi_{1,j}).
+\end{equation}
+Its new residual is \(G_h(z)_j(1-\phi_{1,j}^2-\phi_{2,j}^2)\). The theorem assumes \(\phi_1^2+\phi_2^2=1\) throughout the initial cube for this start. It need not have representation \eqref{eq:correct}.
+
+\subsection{Quantifiers and estimates}
+
+A region \(U\) is a compact convex set of local jets in the domain of the Hamiltonian density, with the indicated uniform size bound. Write \(x\in_h U\) if \(o_h+J_jx\in U\) at every site. The regions used below have positive definite spatial metric and timelike time direction on their configuration projections. Their existence, rather than a numerical radius, is part of the proof.
+
+For a pair \(x,y\), form the gravitational readout \((V,Y_a,Z_a)\) at \((x+y)/2\), with \(V\) the reduced gravitational velocity and \(Y_a=D_a X,\ Z_a=R_a X\). The assertion \(\mathrm{StepBounds}(B)\) means
+\begin{equation}\label{eq:step}
+ \begin{split}
+ \max\{|D_a V_\ell|,\ |D_aY_{b,\ell}|,\ |D_aZ_{b,\ell}|,\ |R_a Z_{a,\ell}|\}&\le B,\\
+ \mathfrak j_h(x,y)&\le Bk .
+ \end{split}
+\end{equation}
+The first inequality holds at every site for all \(a,b\) and each of the ten components \(\ell\). In \(R_a\) the second difference is divided by \(2h\), not by \(h^2\).
+
+Let \(S_a^+x(j)=h^{-1}(J_{j+a}x-J_jx)\). Define the isometry \(\mathcal R\) of the jet by negating the mesh slot and gravitational remainder slots \(Z\), exchanging the two oriented matter blocks, and leaving all remaining slots fixed. The centered observation is
+\begin{equation}\label{eq:slope}
+ S_a^c x(j)=\tfrac12\big(S_a^+x(j)+\mathcal R S_a^+x(j-a)\big).
+\end{equation}
+The derivative target is \(U_a(t,j)=\partial_a(\mathcal J u)(t,hj)\), using the periodic site representative.
+
+\begin{theorem}[Independent refinement and exact selection]\label{th:main}
+For every integer \(s\ge4\) there is a threshold \(\delta=\delta(s)>0\) such that the following holds for all real \(\kappa,e,\mu\) with \(\kappa e\ne0\). Let \(d\) be smooth, spatially \(2\pi\)-periodic, pointwise admissible canonical data satisfying the continuum constraints and the order \(s+2\) configuration test \(\mathrm{DataSmall}(s,d,\delta)\) of the preceding sections. There exist \(T_*>0\), a smooth development \(u\) with trace \(d\), and at least one corrected family.
+
+Fix any \(0<T\le T_*\). For \emph{each} corrected family, and separately for \eqref{eq:unit} under its unit-length condition, the following conclusions hold. There exist a region \(U\), finite nonnegative constants and integers \(n_0,N_0\), with \(N_0\ge1\), such that for every \(n\ge n_0,\ N\ge N_0\), \(h=2\pi/(n+1)\), \(k=T/N\), the assertions below apply.
+\begin{enumerate}
+\item There is an accepted path \(x_0,\ldots,x_N\) inside \(U\). For every \(m\le N\) a sequence from the prescribed start is accepted through \(m\) if and only if it agrees with this path at \(0,\ldots,m\). For \(m<N\) there is exactly one accepted next state. Every exact endpoint \(y\in_h U\) from \(x_m\) equals \(x_{m+1}\) without a separate jump, edge or \(\mathrm{StepBounds}\) hypothesis on \(y\). Membership in \(U\) already bounds the observed differences in \eqref{eq:jread}. The path agrees with selection by least observed jump among exact updates.
+\item Every completed step of every accepted prefix satisfies \eqref{eq:step} with the same \(B\). At every reached node \(|\Delta_a Jx_i|_\infty\le (P+1)h\) for each axis.
+\item Put \(\epsh=C(h^2+k^2)\), \(x_{i,\theta}=(1-\theta)x_i+\theta x_{i+1}\) and \(t_{i,\theta}=(i+\theta)k\). For \(i<N,\ 0\le\theta\le1\),
+\begin{equation}\label{eq:cell}
+ \obs{x_{i,\theta}-S_hu(t_{i,\theta})}\le\epsh .
+\end{equation}
+The primary lapse and shift momenta vanish initially and their RMS, taking the maximum over the four entries first, is at most \(\epsh\) at nodes and on cells. Discrete Gauss vanishes identically at every node. Its mean absolute value on every cell is bounded by
+\begin{equation}\label{eq:mean}
+ M^{-1}\sum_j |G_h(x_{i,\theta})_j|\le \tfrac{|e|}{2}(2\epsh+Lk)^2.
+\end{equation}
+For every accepted prefix through \(m\le N\), every \(i<m\), every \(0\le\theta\le1\) and every site \(j\), one also has
+\begin{equation}\label{eq:sitegauss}
+ |G_h(x_{i,\theta})_j|\le \tfrac{|e|}{2}(kB)^2.
+\end{equation}
+\item For each fixed smooth spatially periodic smearing of the full, scalar, vector, spatial or gauge generator \(F_h\) as defined in Section~\ref{sec:lattice}, with strictly positive lapse for the full smearing, there are \(K_F\ge0\) and a possibly larger spatial cutoff such that
+\begin{equation}\label{eq:test}
+ |h^3 F_h(t_{i,\theta},x_{i,\theta})|\le K_F(h^2+k^2)
+\end{equation}
+throughout the cells, including the nodes. The same path serves all tests.
+\item For every prefix \(m\le N\), every \(i\le m\) and each \(a\),
+\begin{align}
+ |S_a^+x_i-U_a(ik,\cdot)|_\infty
+ &\le R(2\pi)^{3/2}\sqrt h+P(h^2+k^2)+Hh,\label{eq:forw}\\
+ |S_a^c x_i-U_a(ik,\cdot)|_{\rms}
+ &\le K(h^2+k^2).\label{eq:center}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+Only finitely many test-independent cutoffs have been combined by taking maxima. Neither the region nor the cutoffs are claimed uniform over the chosen starts or horizons. Nothing is prescribed beyond the declared prefix. Uniqueness for two different initializations is two statements, without an equality between their paths. The threshold is uniform over the couplings and data at fixed \(s\). The theorem supplies no numerical value for it.
+
+\paragraph{Unbounded ratios.}
+Fix the horizon and the start as in the theorem. For each real \(R_0\), all sufficiently large \(N\) satisfy
+\[
+ n=N^2\ge n_0,\qquad N\ge N_0,\qquad
+ \frac{k}{h}=\frac{T(N^2+1)}{2\pi N}>R_0.
+\]
+Indeed, it suffices to take \(N\ge \max\{1,N_0,n_0\}\) and \(N>2\pi R_0/T\). On each such grid an accepted path exists through \(N\) and \emph{every} reached prefix with \(m<N\) has exactly one accepted successor. This is the joint conclusion of \lean{large_ratio} in \lean{checks/Prefix.lean}. Holding \(N\) fixed instead leaves a temporal term in the upper bounds, which supplies neither spatial-only convergence to zero nor a positive lower bound.
+
+There is also a distinct reconstruction estimate. For every time \(t\in[0,T]\) a cell representation \(t=t_{i,\theta}\) exists for which, for every choice \(z_j\) in the cube with \(\|hj-z_j\|_\infty\le h\),
+\[
+ \left| \big(o_h+J_j x_{i,\theta}-\mathcal J u(t,z_j)\big)_j\right|_{\rms}
+ \le 2(\epsh+D h).
+\]
+Its target includes the change of the mesh slot from \(h\) to zero. Equation~\eqref{eq:cell} compares with a sampled solution at the \emph{same} mesh. Interchanging these two targets changes the rate.

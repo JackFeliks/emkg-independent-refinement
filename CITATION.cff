@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the relevant paper and include the exact revision used for your checks."
+title: "Einstein–Maxwell–Klein–Gordon evolution: independent refinement and validated branch selection"
+type: software
+authors:
+  - family-names: Feliks
+    given-names: Jacek
+version: "2026-12-13-review.2"
+abstract: "Companion sources for two manuscripts on implicit Hamiltonian EMKG evolution. Includes formal proofs in Lean, a numerical solver for a reduced sector, and records of individual interval certificates."
+keywords:
+  - numerical analysis
+  - mathematical relativity
+  - Lean
+  - validated numerics
+  - Hamiltonian systems
+references:
+  - type: unpublished
+    authors:
+      - family-names: Feliks
+        given-names: Jacek
+    title: "Independent Space–Time Refinement and Exact Branch Selection for a Discrete Einstein–Maxwell–Klein–Gordon Hamiltonian"
+    year: 2026
+    notes: "Review version 2, 13 December 2026"
+  - type: unpublished
+    authors:
+      - family-names: Feliks
+        given-names: Jacek
+    title: "Validated Branch Selection and A Posteriori Certification for Implicit Hamiltonian EMKG Evolution"
+    year: 2026
+    notes: "Review version 2, 13 December 2026"

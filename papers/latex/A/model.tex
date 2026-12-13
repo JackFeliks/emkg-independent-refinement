@@ -1,0 +1,523 @@
+\section{Canonical data and the Hamiltonian}\label{sec:model}
+
+\subsection{The initial slice}
+
+Work in a periodic trivialization on $\mathbb T^3=(\mathbb R/2\pi\mathbb Z)^3$
+with coordinate volume $dx$. Spatial indices $a,b,c,d$ run from 1 to 3.
+We sum repeated tensor indices, except where an explicit sum is given.
+The thirty real canonical entries at a point are
+\[
+ u=((X,P),(A,\phi),(E,p)),\qquad
+ X=(q,\alpha,\beta),\qquad P=(\pi,\sigma,r).
+\]
+Here $q_{ab}$ is a symmetric spatial metric, $\alpha$ the lapse and
+$\beta^a$ the shift. Both ten-vectors use the six independent matrix
+entries with off-diagonal entries multiplied by $\sqrt2$, followed by
+the lapse and shift slots. Thus the canonical contraction includes
+$\pi^{ab}\delta q_{ab}$ with both orders of each off-diagonal pair.
+The remaining pairs are a real potential $A_a$ in temporal gauge
+$A_t=0$ and its electric momentum $E^a$, and a charged scalar $\phi$
+and its momentum $p$, both in $\mathbb R^2$. The momenta are densities.
+Write $\mathsf I(z_1,z_2)=(-z_2,z_1)$,
+$Q=(q^{ab})=q^{-1}$, $v=\sqrt{\det q}$, $\lambda=q_{ab}\pi^{ab}$,
+$\pi_{ab}=q_{ac}q_{bd}\pi^{cd}$ and
+\[
+ W_a=\partial_a\phi+eA_a\mathsf I\phi,\qquad
+ B_{ab}=\partial_a A_b-\partial_b A_a.
+\]
+Use real parameters $\kappa,e,\mu$ with $\kappa e\ne0$. At every
+point the initial configuration must satisfy
+\begin{equation}\label{eq:adm}
+ q\ \text{positive definite},\qquad \alpha>0,\qquad
+ q(\beta,\beta)<\alpha^2 .
+\end{equation}
+The last inequality says that the coordinate time direction is timelike.
+
+Define the matter energy per unit spatial volume and momentum flux by
+\begin{align}
+ \rho&=\frac{q_{ab}E^aE^b+|p|^2}{2v^2}
+       +\frac14 q^{ac}q^{bd}B_{ab}B_{cd}
+       +\frac12\big(q^{ab}W_a\cdot W_b+\mu^2|\phi|^2\big),\notag\\
+ j_a^{\rm m}&=v^{-1}(E^b B_{ab}+p\cdot W_a),
+ \qquad m=\alpha v\rho+\beta^a v j_a^{\rm m}.
+ \label{eq:mdens}
+\end{align}
+The notation $m$ will also denote this polynomial in the indicated
+matter arguments when $W,B$ are independent inputs. Put
+$\mathcal K_{ab}=(\kappa/v)(\pi_{ab}-\lambda q_{ab}/2)$ and
+$\theta=q^{ab}\mathcal K_{ab}$. With the connection and scalar
+curvature of $q$, the constraints imposed on the spatial datum $d$ are
+\begin{align}
+ C_\perp&=R(q)+\theta^2-\operatorname{tr}((Q\mathcal K)^2)-\kappa\rho=0,
+ \notag\\
+ C_a&=\nabla_b\mathcal K^b{}_a-\partial_a\theta
+              -\tfrac{\kappa}{2}j_a^{\rm m}=0,\label{eq:constr}\\
+ \sigma&=0,\qquad r_a=0,\qquad
+ G=\partial_aE^a+e\,p\cdot\mathsf I\phi=0.\notag
+\end{align}
+In \texttt{Constrained}, $d$ is extended constantly in time for this
+evaluation. Only spatial derivatives enter. The corresponding physical
+densities are $H_\perp=-v C_\perp/\kappa$ and $H_a=-2v C_a/\kappa$.
+
+The datum is $C^\infty$ and spatially periodic in every component.
+There is an additional hypothesis for the fully discrete result.
+For a natural number $s\ge4$, let $X_{\rm flat}=(I_3,1,0)$ and
+\[
+ b_\nu=(2\pi)^{-3}\int_{[0,2\pi]^3}
+       (X_d(x)-X_{\rm flat})\exp(-\mathrm i\nu\cdot x)\,dx .
+\]
+In the stored ten coordinates, \texttt{DataSmall} at level $\delta>0$
+means
+\begin{equation}\label{eq:datasmall}
+ \sum_{\nu\in F}(1+\|\nu\|_\infty)^{2(s+2)}
+                   \|b_\nu\|_\infty^2\le\delta^2
+ \qquad\text{for every finite }F\subset\mathbb Z^3 .
+\end{equation}
+Both maxima matter here. In particular there is no corresponding
+smallness condition on $P,A,E,\phi,p$. Their smoothness and the
+constraints still enter, and the length of the interval can depend
+on the entire datum.
+
+\subsection{The density used in the proof}
+
+The lapse and shift evolve. To specify their dynamics it is essential
+to retain the momenta $\sigma,r$ during variation. For an independent
+array $Y_a$ representing $\partial_a X$, define $\Gamma^c_{ab}$ by
+the usual Levi-Civita formula with $(Y_a^q)_{bd}$ in place of
+$\partial_a q_{bd}$. Put $S^{ab}=vq^{ab}$ and
+\[
+ L_c=Y_c^\alpha S+\alpha v
+       \big(\tfrac12\operatorname{tr}(QY_c^q)Q-QY_c^qQ\big).
+\]
+The two gauge drivers and the curvature contribution are
+\begin{align}
+ \Lambda&=\beta^aY_a^\alpha-\frac{\kappa\alpha^2}{2v}\lambda
+                      +\frac{\kappa\alpha^3}{8v}\sigma,\notag\\
+ \mathcal B^c&=\beta^a Y_a^{\beta^c}+\alpha^2q^{ab}\Gamma^c_{ab}
+           -\alpha q^{ca}Y_a^\alpha-\frac{\kappa\alpha^3}{2v}q^{ca}r_a,
+ \label{eq:drivers}\\
+ \kappa\mathfrak r&=\Gamma^c_{ab}L_c^{ab}-\Gamma^c_{ac}L_b^{ab}
+ -\alpha S^{ab}
+  (\Gamma^c_{cd}\Gamma^d_{ab}-\Gamma^c_{bd}\Gamma^d_{ac}).\notag
+\end{align}
+At $Y=\partial X$, $L_c=\partial_c(\alpha S)$, so periodic integration
+by parts of the two differentiated Christoffel terms in
+$-\alpha v R(q)/\kappa$ gives $\mathfrak r$ under the integral.
+The first-derivative density is $\mathfrak h=g_0+m$, where
+\begin{align}
+ g_0(X,P,Y)={}&\frac{\alpha\kappa}{v}
+        (\pi^{ab}\pi_{ab}-\lambda^2/2)+\mathfrak r
+                      +\sigma\Lambda+r_c\mathcal B^c\notag\\
+ &+\pi^{ab}\big(\beta^c(Y_c^q)_{ab}
+             +q_{cb}Y_a^{\beta^c}+q_{ac}Y_b^{\beta^c}\big).
+ \label{eq:gzero}
+\end{align}
+The last line is $\pi^{ab}(\mathcal L_\beta q)_{ab}$. Integration
+by parts moves the derivatives of $\beta$ onto the momentum density,
+giving the gravitational part of the momentum generator. Consequently
+\[
+ \mathcal H(u)=\int\mathfrak h\,dx
+ =\int(\alpha H_\perp+\beta^aH_a+\sigma\Lambda+r_a\mathcal B^a)\,dx .
+\]
+For each canonical pair $(z,w)$ take the symplectic pairing of
+variations $\eta,\zeta$ to be the integral of
+$\eta_z\cdot\zeta_w-\eta_w\cdot\zeta_z$, summed over the pairs.
+The variational law is $\omega(\partial_tu,\zeta)=d\mathcal H(u)[\zeta]$
+for all smooth spatially periodic test fields at every time in the
+closed slab. Writing $d_a^\phi=\partial_a\phi$, take partial derivatives
+of $\mathfrak h$ with $Y,d^\phi,B$ as independent slots, so that
+$W_a=d_a^\phi+e A_a\mathsf I\phi$. Integration by parts gives
+\begin{equation}\label{eq:heq}
+ \begin{aligned}
+ \dot X&=\mathfrak h_P,&
+ \dot P&=-\mathfrak h_X+\partial_a\mathfrak h_{Y_a},\\
+ \dot\phi&=\mathfrak h_p,&
+ \dot p&=-\mathfrak h_\phi+\partial_a\mathfrak h_{d_a^\phi},\\
+ \dot A_b&=\mathfrak h_{E^b},&
+ \dot E^b&=-\mathfrak h_{A_b}
+              +\partial_a(\mathfrak h_{B_{ab}}-\mathfrak h_{B_{ba}}).
+ \end{aligned}
+\end{equation}
+The antisymmetrization follows by varying both ordered entries of $B$.
+Testing the difference of the two sides with its symplectic dual
+recovers a zero integral of squares, hence pointwise equality
+(\texttt{variational\_iff}).
+\section{Construction of the continuum comparison field}\label{sec:continuum}
+
+The theorem constructs the field used for comparison from the initial
+slice. In particular, a single time interval must work for all orders
+of differentiation needed in the refinement argument.
+
+\subsection{An independent first-order system}
+
+Enlarge the unknown to
+$w=((X,\phi,A),(P,Y),(p,W,E,B))$. This gives $15+40+20$ real slots,
+including all nine ordered entries of $B$. Evaluate the lower-order
+terms of \eqref{eq:heq} at $d_a^\phi=W_a-eA_a\mathsf I\phi$.
+Obtain the equations for $Y,W,B$ by spatially differentiating the
+configuration equations, including
+$e(\dot A_a\mathsf I\phi+A_a\mathsf I\dot\phi)$ in $\dot W_a$.
+In differentiating flux coefficients use $Y_a$ for $\partial_a X$.
+Add $\beta^a(\partial_a X-Y_a)$ to $\dot X$. Two further choices
+extend the principal part away from compatible derivatives.
+
+First, at fixed $X$ let $K=(g_0)_{PP}$,
+$\mathsf A_a=(g_0)_{P Y_a}-\beta^a I$ and
+$\mathsf B_{ab}=(g_0)_{Y_aY_b}$. Write
+$c^{ab}=\alpha^2 q^{ab}$, $\mathsf A(\xi)=\sum_a\xi_a\mathsf A_a$
+and $\mathsf B(\xi)=\sum_{a,b}\xi_a\xi_b\mathsf B_{ab}$.
+The identities in \texttt{physical\_match} give
+\begin{equation}\label{eq:hsymbol}
+ K\mathsf A_a^*+\mathsf A_aK=0,\qquad
+ K\mathsf B(\xi)+\mathsf A(\xi)^2=(c^{ab}\xi_a\xi_b)I .
+\end{equation}
+For instance in a $q$-orthonormal frame using relative lapse and shift
+variations (divide by $\alpha$) and their dual momenta,
+$K$ acts on momenta $(\Pi,z,y)$ by $\kappa\alpha/v$ times
+\[
+  \big(2\Pi-(\operatorname{tr}\Pi+z/2)I_3,\
+                 -\operatorname{tr}\Pi/2+z/4,\ -y\big).
+\]
+Its kernel is zero since both the trace and the scalar slot then force
+$\operatorname{tr}\Pi=z=0$. In the reduced variable
+$V=KP+\sum_a\mathsf A_aY_a$, the first identity cancels the
+non-advective derivatives of $P$. The second combines the terms in
+$\partial_aY_b$ using $\partial_aY_b=\partial_bY_a$. Use the resulting
+symbol on independent arrays as well,
+\[
+ (V,Y_b)\longmapsto
+ ((\beta\cdot\xi)V+c^{ab}\xi_aY_b,\
+                 ((\beta\cdot\xi)Y_b+\xi_b V)_b).
+\]
+It is symmetric for $|V|^2+c^{ab}Y_a\cdot Y_b$. The change of variables
+here acts on the symbol at fixed coefficients.
+
+Second, write $\mathsf L$ for the matter Hessian in $(p,W,E,B)$ and
+$\Pi_-$ for the projection replacing $B$ by its alternating part.
+The matter symbol is $\mathsf C_\xi\mathsf L\Pi_-$, where
+\[
+ \mathsf C_\xi(l,D,f,F)=
+ \big(\xi_aD_a,(\xi_b l)_b,(\xi_a(F_{ab}-F_{ba}))_b,
+                          (\xi_a f_b-\xi_b f_a)_{ab}\big).
+\]
+This incidence map is self-adjoint and its output has alternating last
+slot. On the range of $\Pi_-$ the form $\mathsf L$ is positive.
+Indeed completing squares in $W,B$ leaves
+\[
+ \frac{(\alpha^2-q(\beta,\beta))(|p|^2+q(E,E))
+                      +q(\beta,E)^2}{\alpha v}.
+\]
+The term $q(\beta,E)^2$ arises because the contraction with $B$ uses
+the alternating part of $\beta\otimes E$. Give the complementary
+symmetric tensors their zero-shift energy. Orthogonality in this
+extended form and the symmetry of $\mathsf C_\xi$ give a symmetrizer
+on the entire matter block. The ordinary Euclidean form suffices for
+the first fifteen slots, where only $X$ is transported. This is the
+system of \texttt{Hyper.symmetrized}, with no substitution of Gauss
+in the electric divergence.
+
+\subsection{One time interval and compatibility}
+
+For this system write $\dot w=b(w)+\sum_a A_a(w)\partial_a w$ and let
+$S(w)$ denote the symmetric positive form just constructed. The proof
+of \texttt{Torus.torus\_cauchy} uses auxiliary periodic grid ODEs
+with centered derivatives. These ODEs serve only to construct the
+continuum field. For a word $\gamma$ of forward differences divided by
+the mesh width, let $w_\gamma$ be the corresponding differentiated
+grid function and put
+\[
+ E_m=1+\sum_{|\gamma|\le m}\operatorname{mean}_j
+             S(w_j)(w_{\gamma,j},w_{\gamma,j}).
+\]
+On a compact neighborhood in the open region \eqref{eq:adm}, $E_m$
+controls the mean squares through order $m$. The discrete Fourier
+estimate with two additional differences controls their maxima through
+order $m-2$. In fact the forward multiplier on the shortest frequency
+representatives satisfies $2|\sin(h\nu_a/2)|/h\ge2|\nu_a|/\pi$,
+and $\sum_{\nu\in\mathbb Z^3}(1+|\nu|^2)^{-2}$ is finite.
+
+For $m\ge8$, if the differences through order $m-4$ are bounded
+pointwise by $L$, one obtains $|E_m'|\le C(m,L)E_m$ uniformly over
+the grids in this neighborhood. To see the order count, differentiate
+the right-hand side by the discrete product rule. Isolate
+$\sum_a A_a(w)D_a w_\gamma$, with $D_a$ the centered derivative.
+All remaining products have total order at most $m+1$, largest order
+at most $m$ and at most one factor of order greater than $m-4$,
+since $2(m-3)>m+1$. Only the highest-order factor needs a mean-square estimate.
+In the principal pairing symmetry and periodic reindexing replace the
+derivative on $w_\gamma$ by a first difference of $S A_a$. The same
+low-order bounds control $\partial_t S$. Initial energies are uniformly
+bounded at each fixed order by smooth sampling. A first-exit estimate
+for $E_8$ and displacement from the initial range gives a common
+two-sided interval. The estimate for $E_{m+1}$ now uses pointwise
+bounds already furnished by $E_m$. Induction leaves the interval
+unchanged (\texttt{total\_rate}, \texttt{uniform\_solutions}).
+
+The formal construction takes limits of the grid values and difference
+words along a common ultrafilter containing the refinement tails.
+Telescoping on coordinate lines with bounded second differences
+identifies the limiting first differences as spatial derivatives.
+Applying this argument to all words and to the right-hand side,
+using the time bounds and integrating the grid velocities, identifies
+the time derivatives. The equation then gives joint smoothness by
+induction. A restriction to a shorter closed slab permits smooth
+extensions in time for the test identities. The evolution law is
+asserted only on the slab.
+
+The symmetric part of $B$ stays zero since its rate is alternating.
+For $Y-\partial X$, commutation of derivatives in the $X$ equation
+leaves transport by $\beta$ plus terms linear in this error. The
+periodic squared integral therefore has derivative bounded above by
+a constant times itself and starts at zero (\texttt{recover\_Y}).
+The remaining defects $W_a-\partial_a\phi-eA_a\mathsf I\phi$ and
+$B_{ab}-(\partial_a A_b-\partial_b A_a)$ now have zero time derivative.
+Thus the decoded solution satisfies \eqref{eq:heq}. A difference
+estimate using the symmetrizer and continuation from equal data
+gives equality on overlapping slabs with any smooth periodic solution
+of the same variational law with those data and positive determinant
+and lapse (\texttt{hamiltonian\_unique}). This is uniqueness in the
+specified coordinates and electromagnetic gauge.
+
+\subsection{Propagation and geometric interpretation}
+
+The continuum Gauss rate vanishes. In \texttt{gauss\_rate\_zero} the
+finite gauge identity below bounds the sampled rate by $O(h^2)$
+using consistency of the canonical velocities. Differentiated
+electric sampling approximates the continuum rate to the same order.
+Continuity and density of refining grids give the assertion everywhere
+on the period cube and hence by periodicity everywhere in space.
+
+For the other constraints put $\partial_\beta=\partial_t-\beta^a\partial_a$
+and $Z_{\rm p}=(\sigma,r)$. The primary equations have leading terms
+\[
+ \partial_\beta\sigma=-H_\perp-\alpha q^{ab}\partial_a r_b,\qquad
+ \partial_\beta r_a=-H_a
+ \qquad\text{modulo terms linear in }Z_{\rm p}.
+\]
+In the physical constraints' evolution, the derivative of the
+momentum density in $\partial_\beta H_\perp$ has principal part
+$\alpha q^{ab}\partial_a H_b$. It cancels the corresponding term
+from differentiating $\alpha q^{ab}\partial_a r_b$. The driver
+contribution to the secondary equations is obtained by varying the
+drivers against a scalar or vector test. The second derivatives of
+the test enter through the trace of the metric momentum variation
+in $\Lambda$ and through the contracted connection in $\mathcal B$.
+Their diagonal part is $c^{ab}\partial_a\partial_b$ on each test
+component. Taking the negative adjoint yields
+$-c^{ab}\partial_a\partial_b Z_{\rm p}$ up to first derivatives.
+Combining these identities gives \texttt{hamiltonian\_wave},
+\[
+ (\partial_\beta^2-c^{ab}\partial_a\partial_b)Z_{\rm p}
+   =L_0 Z_{\rm p}+L_t\partial_\beta Z_{\rm p}+L^a\partial_a Z_{\rm p}
+\]
+with smooth matrix coefficients along the solution. Integrating the
+energy with terms $|Z_{\rm p}|^2$, $|\partial_\beta Z_{\rm p}|^2$ and
+$c^{ab}\partial_a Z_{\rm p}\cdot\partial_b Z_{\rm p}$ cancels the
+second derivatives by parts. The initial energy is zero by
+\eqref{eq:constr}. Gronwall's inequality gives $Z_{\rm p}=0$,
+and the primary equations give $H_\perp=H_a=0$. Smoothness also gives
+vanishing of every time derivative of the constraints, including the
+endpoints by continuity.
+
+For spacetime indices $A,B,C,D$ use the Lorentz metric and covariant
+derivative
+\[
+ g=-\alpha^2dt^2+q_{ab}(dx^a+\beta^a dt)(dx^b+\beta^b dt),\qquad
+ \mathcal D_A=\nabla_A+eA_A\mathsf I .
+\]
+Set $F=dA$. From \eqref{eq:heq} with zero primaries,
+$(\partial_t-\mathcal L_\beta)q=2\alpha\mathcal K$,
+$\alpha v\mathcal D^0\phi=-p$ and $\alpha v F^{a0}=E^a$.
+The momentum equations for the scalar and potential then give the
+charged scalar and spatial Maxwell equations, while $G=0$ supplies
+the temporal Maxwell equation. In the gravitational sector
+$C_\perp,C_a$ give the normal projections. Substituting
+$\pi^{ab}=(v/\kappa)(\mathcal K^{ab}-\theta q^{ab})$ in the metric
+momentum equation gives the spatial Ricci relation
+\[
+ \operatorname{Ric}(g)_{ab}=\tfrac{\kappa}{2}
+   \big(T_{ab}+\tfrac12(\rho-q^{cd}T_{cd})q_{ab}\big).
+\]
+Taking the trace and using the normal equations recovers all components.
+With the first index raised, the resulting system is
+\begin{align}
+ G^A{}_B(g)&=\tfrac{\kappa}{2}T^A{}_B,\qquad
+ \nabla_A F^{AB}=e\,\mathcal D^B\phi\cdot\mathsf I\phi,\qquad dF=0,
+ \notag\\
+ \mathcal D_A\mathcal D^A\phi&=\mu^2\phi,\qquad
+ \nabla_A T^A{}_B=0,\label{eq:geom}\\
+ T^A{}_B&=F^{AC}F_{BC}+\mathcal D^A\phi\cdot\mathcal D_B\phi\notag\\
+ &\quad-\delta^A_B\Big[\tfrac14F^{CD}F_{CD}
+ +\tfrac12\big(\mathcal D_C\phi\cdot\mathcal D^C\phi+\mu^2|\phi|^2\big)\Big].
+ \notag
+\end{align}
+The contraction on the left of the scalar equation includes the
+Levi-Civita connection. This reconstruction is for the continuum
+field (\texttt{reconstruct}, \texttt{Spacetime}).
+
+The existence statement \texttt{initial\_constraints} used so far
+requires no Fourier smallness. For the discrete comparison,
+\texttt{short\_near} chooses $\delta$ in \eqref{eq:datasmall}
+before the physical parameters or datum, leaving half of a positive
+spectral threshold as margin. Smoothness then keeps the gravitational
+configuration within that threshold on some $[0,T_*]$. The same
+development works on every $[0,T]$ with $0<T\le T_*$.
+\section{The physical lattice and its observables}\label{sec:lattice}
+
+\subsection{Gravitational stencil and charged links}
+
+Index the periodic sites by $j\in(\mathbb Z/(n+1)\mathbb Z)^3$.
+Write $h=2\pi/(n+1)$, $M=(n+1)^3$ and $\tau_a$ for translation of
+the argument by one site along axis $a$. Set
+\[
+ D_a=\frac{\tau_a-\tau_a^{-1}}{2h},\qquad
+ R_a=\frac{\tau_a+\tau_a^{-1}-2I}{2h},\qquad
+ d_a^\pm=D_a\pm R_a .
+\]
+Then $D_a^*=-D_a$ and $R_a^*=R_a$. In $g_0$ use $Y_a=D_a X$,
+evaluating $L_a$ by its algebraic formula. Applying $D_a$ to the
+entire product $\alpha S$ would change the scheme. Use $Z_a=R_aX$
+and $\mathsf T_a=QZ_a^q$ in the additional term
+\begin{align}
+ g_R(X,Z)=\sum_{a=1}^3 \frac{v q^{aa}}{2\kappa}
+ \bigg[&\alpha\Big(\tfrac12\operatorname{tr}(\mathsf T_a^2)
+      -\tfrac14(\operatorname{tr}\mathsf T_a)^2\Big)
+      -\operatorname{tr}(\mathsf T_a) Z_a^\alpha\notag\\
+ &+\frac{(Z_a^\alpha)^2-q(Z_a^\beta,Z_a^\beta)}{\alpha}\bigg].
+ \label{eq:complement}
+\end{align}
+For each $a$, $K(g_R)_{Z_a Z_a}=c^{aa}I$ with no sum.
+As a result, in the frozen gravitational wave operator in the
+transported frame the squared frequency is
+\[
+ h^{-2}\Big(\sin(\xi)^\top c\sin(\xi)+
+                \sum_a c^{aa}(1-\cos\xi_a)^2\Big)
+\]
+for dimensionless frequency $\xi$. The first term comes from the
+centered derivatives using \eqref{eq:hsymbol}. The second follows from
+the negative $R_a^* (g_R)_{Z_a}$ contribution to $\dot P$.
+Since $\sin^2 z+(1-\cos z)^2=4\sin^2(z/2)$, one controls the forward
+difference frequency even at an alternating mode. The Hessian of
+$g_R$ itself can have either sign.
+
+Store a real link $\ell_a$ and its conjugate $E^a$ at the tail of
+each outgoing edge. The scalar and gravitational pairs are nodal.
+For $\eta=\pm1$ write $\tau_a^\eta$ for the corresponding shift,
+$d_a^\eta=(\tau_a^\eta-I)/(\eta h)$ and
+$(\ell_a^\eta,E_\eta^a)=(\ell_a,E^a)$ for $\eta=1$, with the
+backward translate of that pair for $\eta=-1$. In each orientation set
+\begin{align}
+ W_a^\eta&=\frac{\exp(e\eta h\ell_a^\eta\mathsf I)
+                         \tau_a^\eta\phi-\phi}{\eta h},\notag\\
+ b_{ab}^\eta&=d_a^\eta\ell_b^\eta-d_b^\eta\ell_a^\eta,\qquad
+ B_{ab}^\eta=\frac{\sin(eh^2 b_{ab}^\eta)}{eh^2}.
+ \label{eq:links}
+\end{align}
+The two copies use the same canonical coordinates. With $m^\eta$
+given by \eqref{eq:mdens} at $(E_\eta,W^\eta,B^\eta)$, the
+Hamiltonian and step are
+\begin{align}
+ H_h(x)&=\sum_j\big[g_0+g_R+\tfrac12(m^++m^-)\big]_j,
+ \label{eq:latticeH}\\
+ y-x&=k a,\qquad
+ \omega_h(a,w)=
+ \left.\frac{d}{d\epsilon}H_h\big((x+y)/2+\epsilon w\big)
+           \right|_{\epsilon=0}\quad\text{for all }w .
+ \label{eq:discretestep}
+\end{align}
+Here $k=T/N$, $N\ge1$. The pairing $\omega_h$, denoted by $\Omega$
+in \eqref{eq:update}, uses the canonical site sum with $\ell$ in
+place of $A$. Both sums are unweighted.
+The Lean predicate \texttt{Update} requires existence of the velocity
+and all the displayed directional derivatives. A small computed
+residual alone cannot establish this predicate.
+
+\subsection{What the norm measures}
+
+At point $\xi_j=hj$ (canonical representatives), $S_h u$ samples
+$X,P,\phi,p$ directly and uses
+\[
+ \ell_a(j)=\int_0^1 A_a(t,\xi_j+\zeta h e_a)\,d\zeta,\qquad
+ E^a(j)=E^a(t,\xi_j+\tfrac h2e_a)
+\]
+where $e_a$ is a coordinate unit vector. The linear map $J_j=J_{h,j}$
+reads the following entries from a phase $x$,
+\begin{equation}\label{eq:jread}
+ J_jx=\Big(0,X,P,Y,Z,\phi,p,\
+    \big(\ell^\eta,E_\eta,(\tau_a^\eta\phi)_a,
+               (d_a^\eta\phi)_a,b^\eta\big)_{\eta=\pm1}\Big)_j .
+\end{equation}
+In particular the raw curl and ordinary scalar differences enter.
+The mesh slot is supplied by $o_h=(h,0,\ldots,0)$ in the affine
+observation $o_h+J_jx$. Equation \eqref{eq:latticeH} has the form
+$\sum_j f(o_h+J_jx)$ (\texttt{Full.H\_eq}). The density $f$ extends
+smoothly to zero mesh at positive determinant and lapse. Indeed,
+subtract the ordinary difference from $W^\eta_a$ and express the
+remaining rotation term by the divided differences of sine and cosine
+at zero, acting on the translated scalar. Likewise the magnetic
+readout is $b_{ab}^\eta$ times a sine divided difference. The
+inverse mesh factors of the linear observations remain.
+
+Use the product maximum norm for these slots. Each ten-vector uses
+its Euclidean norm, while the two-real scalar slots and the indexed
+arrays use maxima. This differs from the dot products in the energy.
+Define
+\begin{equation}\label{eq:obsrms}
+ \|x\|_{J,h}=\left(M^{-1}\sum_j\|J_jx\|^2\right)^{1/2}.
+\end{equation}
+The continuum observation $\mathcal J u$ has mesh slot zero,
+$Y=\partial X$, $Z=0$ and both signed lists equal to
+$(A,E,(\phi)_a,(\partial_a\phi)_a,B)$.
+The condition $x$ inside a chart $U$ means $o_h+J_jx\in U$ for
+every $j$, identifying the region with its compact convex set of
+observations. The basic \texttt{Region} requires positive determinant
+and lapse. Where positive definiteness and timelikeness are needed,
+they are established on the chosen configuration projection.
+One cannot infer these two conditions from a positive determinant.
+
+\subsection{Exact charge and the tested constraints}
+
+Let $G_h=\sum_a d_a^- E^a+e\,p\cdot\mathsf I\phi$. For any real
+site function $\chi$, the change $\ell_a\mapsto\ell_a-d_a^+\chi$
+together with rotation of both scalar entries by $\exp(e\chi\mathsf I)$
+rotates each $W_a^\eta$ at the site and leaves $b^\eta$ unchanged.
+The latter uses commutation of translations. The infinitesimal generator
+pairs under $\omega_h$ with a variation to give the differential of
+$\sum_j\chi_jG_h(j)$, by discrete summation by parts. Gauge
+invariance at the midpoint and \eqref{eq:discretestep} make that
+differential zero on $y-x$. Since $G_h$ has degree at most two,
+its exact increment equals its midpoint differential on the increment.
+Arbitrary $\chi$ gives $G_h(y)=G_h(x)$ at every site
+(\texttt{charge\_update}). Exact zero therefore depends on the start.
+This reasoning uses smoothness in the chart. The formal conservation
+identity uses the matter variations with the midpoint gravitational
+coefficients fixed and applies to every exact update on these grids.
+
+For clarity, the gravitational tests use specific finite functionals.
+At the time in question replace $(\alpha,\beta)$ in the grid state
+by sampled smooth spatially periodic tests $(l,b)$ with $l>0$
+everywhere and set $(\sigma,r)=0$, keeping the metric pair and
+matter unchanged. Evaluate $H_h$ there and subtract
+\[
+ \sum_{j,a}\left[
+ \frac{v q^{aa}}{2\kappa l}
+      \big((R_a l)^2-q(R_a b,R_a b)\big)\right]_j .
+\]
+Call the resulting unweighted sum $\mathcal P_h(l,b)$
+(\texttt{phys}). The subtraction removes the pure test contribution
+from \eqref{eq:complement}. For arbitrary signed scalar $\psi$,
+vector $b$ and Gauss test $\chi$ of the same regularity, the other
+four observables are
+\begin{align*}
+ \mathcal H_h[\psi]&=\mathcal P_h(1+\psi^2+\psi,0)
+                              -\mathcal P_h(1+\psi^2,0),\\
+ \mathcal C_h[b]&=\mathcal P_h(1,b)-\mathcal P_h(1,0),\\
+ \mathcal G_h[\chi]&=\sum_j\chi_jG_h(j),\qquad
+ \mathcal D_h[b]=\mathcal C_h[b]-\mathcal G_h[\chi_b],\\
+ \chi_b(j)&=\sum_a b^a_j
+    \frac{\sin(eh\ell_a(j))+\sin(eh\ell_a^-(j))}{2eh}.
+\end{align*}
+The two scalar tests have positive lapse even for sign-changing $\psi$.
+The bounds below concern $h^3$ times these sums for each fixed test.
+They leave open the size of pointwise secondary constraint errors for
+general data.

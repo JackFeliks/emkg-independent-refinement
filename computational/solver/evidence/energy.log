@@ -1,0 +1,5 @@
+8 k/h 1.0 error<= 3.907634148309442e-15 missing D gives 1 vs 11.324730136765526
+64 k/h 8.0 error<= 1.5619583709393266e-14 missing D gives 1 vs 15.876453480979494
+512 k/h 64.0 error<= 1.501190168452075e-13 missing D gives 1 vs 15.998047234417086
+8192 k/h 1024.0 error<= 1.4994655374286396e-12 missing D gives 1 vs 15.999992370610954
+PASS harmonic, missing D, wrong sign, resonance, negative definite Hamiltonian

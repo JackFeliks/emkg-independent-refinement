@@ -1,40 +1,47 @@
-# Independent refinement and exact branch selection for discrete EMKG
+# Einstein–Maxwell–Klein–Gordon evolution
 
-**Jacek Feliks** · 13 December 2026 · Lean 4.31.0
+**Jacek Feliks** · 13 December 2026 · Manuscripts for scientific review
 
-For a gauge-fixed Einstein–Maxwell–Klein–Gordon system on the three-torus, consider the implicit midpoint equations of the lattice Hamiltonian. **Can the time step be much larger than the spatial spacing and still give a unique accepted next state?** For smooth, admissible, near-flat constrained data on a short interval, the answer in this formalization is yes. No translation symmetry is assumed.
+An implicit time step can admit more than one solution. **Which solution should the evolution follow?** The first paper proves when a bound on the observed change of state selects a unique continuation. The second tests whether a numerical calculation can certify that choice.
 
-Start with [`both_initializations`](lean/RegUnit.lean#L48-L58), the [conclusions in `Independent`](lean/RegEnd.lean#L48-L56) and a [short Lean check of the quantifiers](checks/Prefix.lean#L22-L65).
+## Papers
 
-## Precisely what is unique
+### A · Independent Space–Time Refinement and Exact Branch Selection for a Discrete Einstein–Maxwell–Klein–Gordon Hamiltonian
 
-For each integer $s\ge4$ the theorem supplies a smallness threshold $\delta(s)>0$ before the couplings and data are chosen. For nonzero $\kappa,e$, real $\mu$ and smooth $2\pi$-periodic data satisfying [admissibility](lean/GeometricChart.lean#L8), [the constraints](lean/TorusData.lean#L38-L40) and [the Fourier smallness condition](lean/DataSmall.lean#L19-L21) at order $s+2$ with this threshold, it supplies a local development on $[0,T]$ and at least one allowed Gauss correction.
+[Read the PDF · 25 pages](papers/Feliks-EMKG-A-Independent-Refinement-and-Exact-Branch-Selection-v2.pdf) · [Theorem in Lean](lean/RegUnit.lean#L48-L58) · [Proof guide](PROOF.md) · [LaTeX](papers/latex/A/)
 
-Fix $0<t\le T$ and **one** allowed [corrected seed family](lean/GravityData.lean#L23-L24). The theorem also applies separately to the [scalar-momentum projection](lean/ChargedInit.lean#L17) when the initial scalar has unit length everywhere on the periodic cell. Let $h=2\pi/(n+1)$ and $k=t/N$. There are cutoffs $n_0,N_0$ such that **every** $n\ge n_0$ and $N\ge N_0$ has the following properties.
+The gauge-fixed model lives on the three-torus. For smooth, admissible, constrained data near flatness, fix an allowed initialization and a sufficiently short time interval. Once both grids are sufficiently fine, an accepted path exists and each accepted history before the final node has exactly one accepted next state.
 
-* An accepted path exists through step $N$. All accepted prefixes agree through their last common node. For each reached prefix of length $m<N$ exactly one next state is accepted.
-* Every completed step satisfies [`StepBounds`](lean/ActualSmooth.lean#L49-L51) with one mesh-independent constant $B$. This controls specified midpoint differences and bounds the largest observed jump by $Bk$.
-* From that same input, every exact update endpoint inside the theorem's region $U$ agrees with the accepted endpoint. Membership in $U$ already bounds observed values and differences. The competitor needs no additional `StepBounds`, edge estimate or acceptance test.
+The time step can be much larger than the spatial spacing. With $N$ time steps and $N^2+1$ points along each axis, [their ratio grows without bound](checks/Prefix.lean#L86-L98). [Theorem 1](THEOREMS.md) concerns exact updates. It leaves open whether Newton iteration will find the selected solution.
 
-[Acceptance](lean/ChooseFree.lean#L22-L27) means an **exact** midpoint update with $\max_j\|J_j(y-x)\|\le\sqrt{\sqrt h+k}$. The linear observation [$J$](lean/Full.lean#L85-L88) collects state and difference information used by the Hamiltonian. The cutoffs, region and constants can depend on the data, horizon and chosen seed family. Different starts need not agree.
+### B · Validated Branch Selection and A Posteriori Certification for Implicit Hamiltonian EMKG Evolution
 
-For example, $n=N^2$ eventually qualifies and $k/h=t(N^2+1)/(2\pi N)\to\infty$. [`large_ratio`](checks/Prefix.lean#L86-L98) proves that above any fixed ratio, all sufficiently large $N$ along this sequence have a full accepted path and a unique accepted successor at every reached nonterminal prefix.
+[Read the PDF · 14 pages](papers/Feliks-EMKG-B-Validated-Branch-Selection-and-A-Posteriori-Certification-v2.pdf) · [Solver](computational/solver/online.py) · [Results](computational/solver/results/) · [LaTeX](papers/latex/B/)
 
-## Where the extra order comes from
+The solver evolves 22 fields that depend on one spatial coordinate. It checks each Newton proposal and uses interval bounds to certify particular runs in this reduced sector.
 
-The [proof](REVIEW.md) bounds one **unscaled neighbor difference** of the observed error relative to a time-discrete reference by $O(h^3)$ in spatial RMS. In three dimensions the conversion to a maximum costs $O(h^{-3/2})$. That leaves $O(h^{3/2})$, small enough to improve a temporary $O(h)$ midpoint bound strictly. Relative to direct continuum samples the corresponding estimate includes an additional $O(hk^2)$ term.
+| Spatial nodes | Time steps | What the calculation establishes |
+|---:|---:|---|
+| 128 | 32 | [All 32 steps certified](computational/solver/results/uniqueness.json), including exclusion of other accepted solutions in the sector |
+| 256 | 32 | [The same exclusion at twice the spatial resolution](computational/solver/evidence/uniqueness.log) |
+| 8,192 | 8 | [An accepted path, unique within the eight boxes](computational/solver/results/validated8192.json). Exclusion outside them remains open. |
 
-At time nodes, orientation-corrected centered differences converge to the spatial derivative of the continuum observation at $O(h^2+k^2)$ in spatial RMS. [The precise target and norms](THEOREMS.md) matter.
+Five other isolation trials were inconclusive. Restarts recovered rejected runs, but showed no accuracy advantage at [matched numbers of attempted steps](computational/solver/results/matched_steps.csv). The [Lean validation](computational/lean-additions/Validation.lean) and [isolation](computational/lean-additions/Isolation.lean) lemmas are conditional. They do not verify the machine arithmetic or prove general solver convergence.
 
-## Reading and reproducing the result
+## Reproduce the results
 
-| To check | Start here |
-|---|---|
-| Assumptions, definitions and examples | [Theorem guide](THEOREMS.md) |
-| The nonlinear estimate and continuation argument | [Proof walkthrough](REVIEW.md) |
-| Source integrity, compilation, replay and failure tests | [Reproduction commands](REPRODUCE.md) and [verification record](VERIFICATION.md) |
-| A discrepancy or a separate reproduction | [Reporting guide](CONTRIBUTING.md) |
+[Browse the evidence for both papers](verification/claims.md) · [Run the checks](REPRODUCTION.md) · [Rebuild the PDFs](papers/README.md)
 
-Global evolution, distant algebraic roots, certification at finite numerical tolerance and guaranteed convergence of a practical root finder under independent refinement remain open here. The included [Picard result](lean/SpeedPicard.lean#L65-L69) retains a step restriction. This repository reports a formal result and internal checks. Independent scientific review is welcome.
+From the repository root, check file integrity, the source index and the recorded evidence with Python 3.9 or later.
 
-Original code is available under the [MIT License](LICENSE) and original technical notes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [provenance and third-party credits](Provenance.md) and the [citation](CITATION.bib).
+```sh
+python3 -B reproduce.py
+```
+
+This offline check reads the archived records. To compile the proofs or repeat the calculations, follow the [Lean instructions](REPRODUCE.md) and [numerical replay guide](computational/README.md).
+
+## Independent review
+
+Comments, corrections and independent reproductions are welcome. A [report](CONTRIBUTING.md) identifying the revision, the claim and the first point of disagreement is particularly helpful.
+
+[How to cite](CITATION.cff) · [BibTeX for both papers](papers/papers.bib) · [Licenses and attribution](TERMS.md) · [AI assistance and provenance](Provenance.md)

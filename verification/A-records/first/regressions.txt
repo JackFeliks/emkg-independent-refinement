@@ -1,0 +1,8 @@
+PASS 1242 modules compiled from source, 0 research objects reused
+PASS 154 repeated theorem entries with matching types
+PASS 150 axiom reports for 100 names, 16375 logical constants in replay
+PASS accepted original build
+PASS rejected 29 altered build transcripts
+PASS six matched baselines and six rejected mutations
+PASS accepted original control
+PASS rejected 12 altered control transcripts

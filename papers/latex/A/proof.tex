@@ -1,0 +1,267 @@
+\section{How the initial error gains a difference}\label{sec:start}
+We prove Theorem~\ref{th:main} in stages. The continuum result above supplies a smooth development. The weighted coefficients of its initial configuration coincide with those in \eqref{eq:datasmall}. The smallness threshold in \lean{short_near} leaves a margin in the near-flat estimates. Continuity in the weighted norm, using smooth periodic tails, retains this margin on a possibly shorter slab. The construction in \lean{independent_exact} fixes this slab before the choice of a shorter horizon or a correction.
+
+\begin{lemma}[Initial edge]\label{lem:seed}
+At least one family \eqref{eq:correct}--\eqref{eq:init} exists. For every such family, and also for the start \eqref{eq:unit} under its stated hypothesis, there are \(A,F\ge0\) such that eventually in \(n\),
+\[
+ \obs{x_0-z}\le Ah^2,\qquad
+ \max_a\obs{\Delta_a(x_0-z)}\le Fh^3 .
+\]
+\end{lemma}
+\begin{proof}
+Periodic divergence has zero mean. For \(c=p_2\phi_1-p_1\phi_2\) the continuum Gauss equation thus gives zero integral of \(c\), since \(e\ne0\). The smooth periodic quadrature error gives \(|\langle c\rangle_h|\le C h^4\) for the lattice average. For example, the nonzero frequencies surviving the grid average are multiples of \(n+1\) and smoothness makes their sum \(O((n+1)^{-4})\). The midpoint electric samples give a symmetric secant for divergence, hence \(G_h(z)=O(h^2)\) pointwise.
+
+After the scalar changes in \eqref{eq:correct} the mean charge without its factor \(e\) is
+\[
+ \langle c\rangle_h+t_0\langle\phi_1+\sigma_0p_2\rangle_h+\sigma_0 t_0^2 .
+\]
+For nonzero mean choose \(\sigma_0\) of opposite sign and the sign of \(t_0\) making the linear term help cancellation. A root occurs with \(|t_0|\le\sqrt{|\langle c\rangle_h|}\). At zero mean take \(t_0=0\). The residual \(g\) after this change has mean zero and \(|g|_\infty=O(h^2)\). With \({\cal L}=\sum_a(\tau_a+\tau_a^{-1}-2)\), solve
+\begin{equation}\label{eq:poisson}
+ {\cal L}\psi=-h^2 g,\qquad \sum_j\psi_j=0 .
+\end{equation}
+The kernel consists of constants by connectedness and summation by parts. The periodic Poincaré estimate for the divided gradient, or the nonzero Fourier multipliers of \(-{\cal L}/h^2\), gives \(\sum_a|\Delta_a\psi/h|_{\rms}^2\le C|g|_{\rms}^2\). The electric observations enter by value in two orientations. Thus the repair satisfies \eqref{eq:init} for a fixed sufficiently large \(A_0\). This is the construction underlying \lean{correct_one_grid} and \lean{corrected_seed}.
+
+Now take \emph{any} allowed family. The constant momentum change itself is an observed entry, so \(|t_0|\le\sqrt{A_0}h^2\). Hence \(g=O(h^2)\) again, and exact Gauss forces \eqref{eq:poisson}. The identity \(\Delta_a^*\Delta_a=2-\tau_a-\tau_a^{-1}\) and commutation of translations give
+\begin{equation}\label{eq:hessian}
+ \sum_{a,b,j}|\Delta_a\Delta_b\psi_j|^2
+ =\sum_j|{\cal L}\psi_j|^2\le C M h^8 .
+\end{equation}
+Indeed moving both adjoints to the other factor gives \({\cal L}^2\). Differencing the electric repair costs only one division by \(h\) in \eqref{eq:hessian}. The constant scalar changes have zero difference, including their translated entries. The result is the cubic RMS estimate of \lean{Corrected.edges}.
+
+For \eqref{eq:unit} each electric divergence term has the form
+\[
+ [E^a(x+he_a/2)-E^a(x-he_a/2)]/h .
+\]
+Its difference from \(\partial_a E^a\) is \(O(h^2)\) also after one spatial differentiation, by the symmetric integral remainder. Periodicity gives this bound across a seam. The continuum constraint cancels the zeroth order term. Multiplication by the smooth perpendicular scalar and division by the fixed nonzero \(e\) retain the \(O(h^2)\) bound in \(C^1\). One unscaled difference gains \(h\). Only a momentum value is changed. This proves the estimate used by \lean{initialGrid_edges}, while the unit-length condition gives exact initial Gauss.
+\end{proof}
+
+\section{An energy estimate with one regular comparison}\label{sec:energy}
+
+Here and below constants are independent of the two physical mesh parameters under separate smallness conditions. We give the main stability argument, spelling out which solution supplies each estimate. Denote by \(\mathcal A_h\) the canonical velocity in the chosen region. Nondegeneracy of the pairing identifies it there. Set
+\(F(x,u)=\sum_j\|J_j(x-u)\|^2\). In this section \(u,v\) in a pair of endpoints designate comparison states.
+
+\subsection{The positive energy}
+
+At one site let \(z=o_h+J_jx\), \(\tilde z=o_h+J_ju\). Write \(\delta f=f(z)-f(\tilde z)\) and let \(m_h\) denote the average oriented matter density, as a function of the \emph{jet}. Define
+\begin{align}
+ E(x,u)=\sum_j\bigg[&
+ m_h(z)-m_h(\tilde z)-d m_h(\tilde z)[z-\tilde z]\notag\\
+ &+K_0\Big(|\delta V|^2+|\delta X|^2+
+       \sum_{a,b}c^{ab}(z)\delta Y_a\cdot\delta Y_b+
+       \sum_a c^{aa}(z)|\delta Z_a|^2\Big)\notag\\
+ &+W_0\Big(\sum_a|\delta\ell_a^+|^2+|\delta\phi|^2\Big)\bigg].
+ \label{eq:energy}
+\end{align}
+Squares of vectors in this display are Euclidean. The reduced velocity \(V\) is evaluated separately at the two jets. The wave coefficients in the quadratic form use the first jet. The extra position terms measure the outgoing links once. The raw gravitational Hamiltonian is indefinite, so its value would be a poor error measure.
+
+\begin{lemma}[One-sided comparison]\label{lem:stable}
+Assume commuting periodic shifts and \(\kappa e\ne0\). Fix a compact convex region as above and \(L\ge0\). There are \(K_0,W_0\ge0,\ c_0>0,\ C_0,D_0\ge0\) and \(\eta>0\) such that for \(0<h\le\eta\) and \(x,u\in_h U\)
+\begin{equation}\label{eq:equiv}
+ c_0 F(x,u)\le E(x,u)\le C_0 F(x,u).
+\end{equation}
+For \(k>0\), let \(x\to y\) be an update and \(v-u=k d\) a comparison step. Suppose all four endpoints are in the region. Assume the first line of \eqref{eq:step} at \(\bar u=(u+v)/2\) with constant \(L\), and \(|Jd|_\infty\le L\). If \(F(d,\mathcal A_h(\bar u))\le Q_0\), then
+\begin{equation}\label{eq:cost}
+ E(y,v)-E(x,u)\le kD_0\big(F(x,u)+F(y,v)+Q_0\big).
+\end{equation}
+Chart membership controls the observed slots of the actual midpoint \((x+y)/2\) by convexity. The extra bounds in \eqref{eq:step} are required only on the comparison side.
+\end{lemma}
+
+\begin{proof}[Derivation and formal dependencies]
+At fixed configuration the reduced wave variables recover the gravitational momentum by invertibility of \(K\) in \eqref{eq:hsymbol}. Smooth variation of coefficients on the compact set adds only a multiple of \(|\delta X|\) to the inverse estimate. The \(Y,Z\) forms are uniformly positive. At zero mesh the principal matter quadratic form is positive on the alternating curl variables by the timelike inequality. The symmetric part of the curl vanishes in the physical observations. Compactness preserves the lower bound for small mesh. Taylor expansion along the segment gives the matter relative term. Mixed terms with low variables are absorbed by the principal form and fixed multiples of configuration and position squares, using \(2ab\le\epsilon a^2+b^2/\epsilon\). Translated value slots cost the same summed square as their unshifted copies. Choosing the two weights sufficiently large gives the lower bound. Smoothness and finite-dimensional norm equivalence give the upper bound. See \lean{coupled_equivalence} and \lean{positive_split}.
+
+For the energy derivative at the midpoint use the two canonical velocities and put the comparison residual into the second velocity. The differentiation formula for a relative term \(f(z)-f(w)-df(w)[z-w]\) is
+\[
+ (df(z)-df(w))[\dot z-\dot w]
+ +(df(z)-df(w)-d^2f(w)[z-w,\cdot])[\dot w].
+\]
+The second expression is quadratic in the gap with bounded comparison speed. In the first, the canonical matter pairings cancel by skew symmetry when the two gradients are paired through the common linear stencil. The residual is estimated by a square of the gap plus its own square. In the wave part, moving centered differences to the opposite factor uses \(D_a^*=-D_a\), while \(R_a^*=R_a\). The two symbol identities \eqref{eq:hsymbol} cancel the leading terms, and the \(Z\) term pairs with the complement in the Hamiltonian. For example moving \(D_a\) through a coefficient \(b\) produces
+\[
+ [D_a,b]w_j=
+ \frac{(b_{j+a}-b_j)w_{j+a}-(b_{j-a}-b_j)w_{j-a}}{2h}.
+\]
+It is important which factor carries the difference. Expanding about the comparison, the terms with differentiated comparison readout use precisely the four bounds in \eqref{eq:step}. Coefficient changes use the configuration velocities, bounded on the chart. The resulting midpoint derivative in the direction of the two velocities is bounded above by a constant times \(F(\bar x,\bar u)+Q_0\), where \(\bar x=(x+y)/2\). The component estimates are assembled in \lean{stage_power}.
+
+A finite-step Taylor remainder still needs control. Write \(d_*\) for the increment of the \emph{pair} of site observations across the step and \(f_*\) for the fast projection of its first member, with zero second member. This projection retains momenta and differentiated slots, and removes configuration values, including link and translated scalar values. The actual field and comparison bounds imply
+\[
+ \|f_*\|\le\|d_*\|,\quad
+ \|d_*-f_*\|\le C k,\qquad h\|f_*\|\le C k .
+\]
+A naive third-variation bound could cost \(k/h\). At mesh zero the dependence on the retained first-member variables is at most quadratic when the other slots are fixed. The third variation on three such increments therefore vanishes there. Smoothness in signed length, on a compact enlargement retaining the configuration projection, gives a bound \(C h\|f_*\|^3\) along the chord. The trilinear expansion with arguments
+\[
+ (d_*-f_*,d_*,d_*),\quad(f_*,d_*-f_*,d_*),\quad
+ (f_*,f_*,d_*-f_*),\quad (f_*,f_*,f_*)
+\]
+now costs \(C k\|d_*\|^2\) in total. These are \lean{cubic_gain}, \lean{split_third} and \lean{hamiltonian_split}. To use the estimate for an error energy one needs an increment bound in terms of the two gaps as well. If the paired increment is \((d_1,d_2)\), then \(d_1-d_2\) is the difference of the endpoint gaps and \(d_2=O(k)\). The cancellation at coincident states in the midpoint comparison must be retained.
+
+Write \(g_0',g_1'\) for the two site gaps (first observation minus second) and \(L_*\) for a common increment constant. If \(\|d_*\|>2L_* k\), then \(\|d_*\|\le2(\|g_0'\|+\|g_1'\|)\). The preceding third-variation bound suffices. If \(\|d_*\|\le2L_* k\), use the vanishing differential of the local energy on the diagonal. At each chord point expand this differential about the diagonal through its second member. The Hessian there annihilates common motion, by differentiation of the zero differential along the diagonal. The Hessian at the initial diagonal applied to the affine gap and \(d_*\) integrates exactly by midpoint quadrature. Varying that Hessian costs \(O(\|d_*\|)\) times the gap times the \emph{change of gap}, since the common motion is annihilated. The Taylor remainder costs \(O(\|d_*\|)\) times the squared gap. Thus either case bounds the quadrature error by
+\(C k(\|g_0'\|^2+\|g_1'\|^2)\).
+Summing and using convexity of the squared norm at the midpoint gives \eqref{eq:cost}. The two cases are explicit in \lean{midpoint_estimate} and \lean{split_chord}, and the combined statement is \lean{uncapped}.
+\end{proof}
+
+For equal inputs \(x=u\) the energy starts at zero. If \(kD_0\le c_0/2\), the two inequalities give
+\begin{equation}\label{eq:onesided}
+ F(y,v)\le (2D_0/c_0)k Q_0 .
+\end{equation}
+In particular two exact updates agree when just one has the regularity of the lemma. Its bound on \(Jd\) follows by dividing the observed jump by \(k\). Definiteness follows because the undifferentiated nodal and outgoing link values occur in \(J\). This implication alone does not produce a regular update.
+
+\section{Comparison at the same time step}\label{sec:ref}
+
+In this and the following sections \(u(t)\) again denotes the continuum solution and \(v_i\) an auxiliary sequence on the physical lattice. For the existence proof we need all shortened steps \(k'=\lambda k,\ 0<\lambda\le1\). We record the input to the translated-error argument in detail because using a continuous-in-time comparison directly would leave a different error in the inverse inequality.
+
+\begin{lemma}[Reference estimates]\label{lem:ref}
+For the fixed data, \(T\) and initial bound \(A\) in Lemma~\ref{lem:seed}, there is a compact convex chart with constants \(\rho>0\), \(b_0,L,C_1,P\ge0\) and positive upper cutoffs on \(h,k'\) such that, if \(Nk'\le T\), one can choose \(v\) with the following properties. Its node observations have a ball of radius \(\rho\) in the chart. With a bar denoting a time midpoint, and \(d_i=(v_{i+1}-v_i)/k'\), one has
+\begin{align}
+ |J(v_0-S_hu(0))|_\infty&\le Ph^3,&
+ |Jd_i|_\infty&\le L,\notag\\
+ |\Delta_a Jv_i|_\infty&\le Ph,&
+ |\Delta_a J\bar v_i|_\infty&\le C_1h,\notag\\
+ |\Delta_b\Delta_a J\bar v_i|_\infty&\le Ph^2,&
+ |\Delta_a J(d_i-\mathcal A_h(\bar v_i))|_\infty&\le Ph^3.
+ \label{eq:ref}
+\end{align}
+Moreover \(|S_a^+(v_i-S_hu(ik'))|_\infty\le P(h^2+(k')^2)\). At least one in-chart update path from the given start exists with cell control of order \(h^2+(k')^2\). For \emph{every} in-chart exact update prefix from that start, regardless of its midpoint differences,
+\begin{equation}\label{eq:spatial}
+ \obs{x_i-v_i}\le b_0h^2\qquad (0\le i\le m\le N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Construction and bounds]
+The formal statement is \lean{RegRefRate}. We describe its reduction to the Fourier and stability estimates in the formal development. Choose an auxiliary Fourier cutoff \(p_*\) with
+\[
+  p_*^{-1}\le\min\{h^4,(k')^2\}.
+\]
+This auxiliary cutoff may depend on both \(h\) and \(k'\). It does not enter the numerical Hamiltonian and therefore imposes no relation between its physical mesh parameters. For the projected first-order variables of Section~\ref{sec:continuum} solve the band equation
+\[
+ w_{i+1}-w_i=k'\mathcal F_{p_*}\big((w_i+w_{i+1})/2\big),
+ \qquad w_0=\Pi_{p_*} w(0).
+\]
+Here \(\mathcal F_{p_*}\) is the projected spatial flow in weighted Fourier coordinates. The estimate \lean{NearFlat.solve} is used with the exact projected nodes as reference. Its inputs are a strong chart at order \(s+2\), a weaker chart at \(s+1\), consistency of the projected smooth solution and a finite-dimensional ball fixed-point property. The midpoint secant error of a smooth path is quadratic in \(k'\), and the projection tail is bounded by a constant times \(p_*^{-1}\). The reference lemma \lean{NearFlat.reference} obtains these bounds uniformly before the cutoff is chosen. The accompanying derivative propagation estimate controls \(w_i-\Pi_{p_*}w(ik')\) by \(C(k')^2\) in the strong coordinates and keeps the derivative compatibility subspace at nodes and midpoints. This is a separate, local solution estimate for the auxiliary system.
+
+Sample the reconstructed trigonometric polynomials to get \(v_i\). The uniform observation and differentiated sampling bounds on the band imply the initial, spatial and slope bounds in \eqref{eq:ref} and the sentence after it. For instance, writing a mixed translation as a double integral of spatial derivatives supplies \(h^2\), with no inverse estimate in \(p_*\). The discrete velocity is evaluated at the same midpoint as the sampled projected flow. Their difference splits into the Fourier tail and the spatial truncation residual of the reconstructed compatible field. The latter is \(O(h^2)\) in observation by the symmetric signed-length expansion. For the edge estimate, the derivative and curl slots need a bound on the profile of the \emph{divided} spatial increment as the signed length varies. The differentiated configuration calculation uses uniform derivatives through order four of the flux family. Momentum residuals enter only by value and by translation, so the proof restores them from their separate value estimates. The resulting signed-length remainder for the increment is \(O(h^3)\) before spatial division. Two translated tails cost at most \(2Q/p_*\). This is the split in \lean{split_edge_residual} and \lean{cubic_test}. Periodic extensions justify the same estimates on crossing an edge of the cube.
+
+The ordinary residual contributes \(Q_0\le C M h^4\) to Lemma~\ref{lem:stable} since the temporal approximation already obeys its own midpoint equation. The separate readout estimates give its comparison bounds. Iteration of \eqref{eq:cost}, absorbing the future energy for small \(k'\), yields \(E_i\le C M h^4\) from \(E_0\le C M h^4\). This proves \eqref{eq:spatial} for any prefix remaining in the chart. The estimates on the sampled continuum path provide positive chart clearance on a sufficiently short interval. The bound \(M h^4=(2\pi)^3h\) makes the site error smaller than this clearance for small \(h\). The finite-dimensional existence argument of \lean{choose_independent} excludes a boundary solution and can follow a prescribed in-chart prefix while it lasts. It supplies the in-chart path without an edge assumption. Interpolation of the smooth comparison costs \(O((k')^2)\) on a cell. The assembled implications are \lean{reg_ref_actual} and \lean{reg_ref_solution_rate}.
+\end{proof}
+
+The constants in this lemma precede \(n,N,k'\). The auxiliary cutoff and sequence may change with \(\lambda\). If one replaced \(b_0 h^2\) in \eqref{eq:spatial} by \(b_0(h^2+(k')^2)\), the resulting pointwise bound would include \(h^{-3/2}(k')^2\). At \(n=N^2,\ k'=T/N\) that term grows proportionally to \(N\). This shows why such an upper bound is insufficient, without implying growth of the error itself.
+
+\section{The cubic translated-error estimate}\label{sec:cubic}
+
+\begin{proposition}\label{prop:gain}
+Fix the reference estimates of Lemma~\ref{lem:ref} and a finite midpoint edge allowance \(C_*\ge C_1\). For an exact in-chart path from the same prescribed start \(x_0\) as in Lemmas~\ref{lem:seed} and~\ref{lem:ref}, with step \(k'>0\) and \(Nk'\le T\), assume temporarily that
+\begin{equation}\label{eq:cap}
+ |\Delta_b J\bar x_i|_\infty\le C_*h\quad(i<N,\ b=1,2,3).
+\end{equation}
+For sufficiently small \(h,k'\), independently, the error \(r_i=x_i-v_i\) satisfies
+\begin{equation}\label{eq:cubic}
+ \obs{\Delta_a r_i}\le R h^3 \qquad(0\le i\le N,\ a=1,2,3).
+\end{equation}
+The same bound holds at the arithmetic midpoints. The constant may depend on \(C_*\).
+\end{proposition}
+\begin{proof}
+Put \(q_{a,i}=v_i+\tau_a r_i\). Its difference from \(x_i\) is \(\Delta_a r_i\) and it belongs to the chart since
+\[
+ |J\tau_a r_i|_\infty\le\sqrt M\, b_0h^2=(2\pi)^{3/2}b_0\sqrt h
+\]
+is smaller than the reference clearance. The initial bound follows from Lemma~\ref{lem:seed} and \eqref{eq:ref} with constant \(F+2P\). The path \(q_a\) is only a comparison and need not satisfy Gauss.
+
+\paragraph{Exact residual identity.}
+Suppress \(i\) and denote the velocities at \(\bar x,\bar v,\bar q_a\) by \(A_1,A_2,A_3\) respectively. The secant residual of \(q_a\) is
+\begin{equation}\label{eq:rect}
+ d+\tau_a(A_1-d)-A_3
+ =\underbrace{\tau_a A_1-A_3-\tau_a A_2+A_2}_{\mathcal B_a}
+       -\Delta_a(d-A_2).
+\end{equation}
+The last term has observed maximum \(O(h^3)\). Translation covariance identifies the first term with a mixed finite difference of the Hamiltonian field. Translating \(x\) on its own would leave a first difference of the reference in the error.
+
+\paragraph{The stencil estimate.}
+At a site write \(w=o_h+J_j\bar v\), \(b=J_j\Delta_a\bar v\), \(z=J_j\tau_a\bar r\). For an oriented gradient \(g\) of the local Hamiltonian consider
+\[
+ D_g=g(w+b+z)-g(w+z)-g(w+b)+g(w).
+\]
+All four arguments lie in the convex chart. Twice integrating the derivative gives \(\|D_g\|\le C h\|z\|\). For the neighboring difference, interpolate the four corners to their counterparts one site away. Differentiation along the interpolation gives a mixed difference of \(g'\) applied to the change of \(w\), a first difference in \(z\) applied to the change of \(b\), and a first difference in \(b\) applied to the change of \(z\). Their coefficients are bounded respectively by \(C h\|z\|\), \(C\|z\|\) and \(Ch\), at the interpolated points. Using \(\Delta_c w=O(h)\), \(\Delta_c b=O(h^2)\) yields
+\[
+ \|\Delta_c D_g\|\le C h\{\|\Delta_c z\|+h(\|z\|+\|\tau_c z\|)\}.
+\]
+In particular no pointwise smoothness estimate on the error was used.
+
+Applying the canonical stencil to this rectangle can cost one division by \(h\). Terms with such a division are neighboring differences of gradients and land in momentum slots. The subsequent observation differentiates configuration velocities, which receive undivided gradient entries. Thus the same difference bound pays either division. More precisely, for \(Z=\tau_a\bar r\) take the local squared quantity
+\[
+ B_j=h^2\|J_j Z\|^2+\sum_c\|\Delta_c J_j Z\|^2,\quad
+ (\mathcal N B)_j=B_j+\sum_c(B_{j+c}+B_{j-c}).
+\]
+The two oriented contributions, site assembly and observation are bounded by enlarging this stencil three times. The estimate in \lean{RegScatterCost} has squared factor \((180L_1)^2\) multiplying \(\mathcal N^3 B\) for the local gradient bound \(L_1\). Each enlargement multiplies the sum by seven, also when neighbors coincide. Dividing by \(M\), translation invariance gives
+\begin{equation}\label{eq:scatter}
+ \obs{\mathcal B_a}^2\le C\big(h^2\obs{\bar r}^2+\sum_c\obs{\Delta_c\bar r}^2\big).
+\end{equation}
+The first term is \(O(h^6)\) by \eqref{eq:spatial}. The midpoint caps also bound the comparison readout and secant of \(q_a\) by a mesh-independent constant. Indeed its midpoint edges are sums of the translated actual edges and two reference edges. Its secant is \(d+\tau_a(A_1-d)\), with \(JA_1\) bounded by the Hamiltonian stencil under \eqref{eq:cap}. This is the content of \lean{companion} and \lean{partner_step}.
+
+\paragraph{Three coupled directions.}
+Let \(F_{i,a}=F(x_i,q_{a,i})\), \(E_{i,a}=E(x_i,q_{a,i})\) and let \(F_i,E_i\) be their respective sums. By convexity at the midpoint, \eqref{eq:rect}--\eqref{eq:scatter} bound the comparison residual squared mass in each direction by
+\(P_1(Mh^6+F_i+F_{i+1})\).
+Use Lemma~\ref{lem:stable} with a common comparison constant and sum \emph{before} iterating:
+\[
+ E_{i+1}-E_i\le k'D_0(1+3P_1)(F_i+F_{i+1}+Mh^6).
+\]
+For \(Y=D_0(1+3P_1)(1/c_0+1)\), the shifted quantity \(E_i+Mh^6\) grows by at most
+\((1+k'Y)/(1-k'Y)\le\exp(4k'Y)\) when \(k'Y\le1/2\). The initial mass is at most \(3(F+2P)^2Mh^6\), where \(F\) without arguments is the seed constant. Thus \(E_i\le C Mh^6\) since \(Nk'\le T\). Divide by \(c_0M\) and take square roots. The midpoint assertion follows by convexity. This proves the specialized form of \lean{cubic_evolution}.
+\end{proof}
+
+\section{Existence, agreement and passage to the limit}\label{sec:close}
+
+\subsection{Closing the temporary bound}
+
+Fix \(C_*=C_1+P+2\) before taking the constants in Proposition~\ref{prop:gain}. A nodal or midpoint estimate \eqref{eq:cubic} gives
+\[
+ |\Delta_a Jr|_\infty\le R(2\pi)^{3/2}h^{3/2}.
+\]
+Shrink the spatial upper cutoff so that this is at most \(h\), also for the initial edge constant \(F+2P\). The midpoint allowance then improves from \(C_*h\) to at most \((C_1+P+1)h\) while the nodes retain chart clearance of at least \(\rho/2\) by \eqref{eq:spatial}. At time zero the seed estimate gives the strict edge margin already for the constant history.
+
+Here is why this reasoning produces a path. Work on the finite-dimensional space of displacements \(p=(p_i)_{0\le i\le N}\), and put \(x_i=x_0^{\rm seed}+p_i\). Intersect the closed constraints \(x_i\in_h U\) with \eqref{eq:cap} on actual midpoints. The set is compact by boundedness of the observed value slots, and convex by affinity of the observations. It contains zero in its interior. In particular we have imposed no equality on \(p_0\) in defining this body. The continuous map
+\[
+ (\mathcal T p)_i=\sum_{j<i} k\,\mathcal A_h((x_{j+1}+x_j)/2)
+\]
+sets the zeroth displacement to zero. A solution of \(p=\lambda\mathcal T p\) in the body, \(0<\lambda\le1\), is exactly a shortened history with \(k'=\lambda k\). The preceding estimates put every such solution strictly inside the same body. The radial retraction onto the body composed with \(\mathcal T\) has a fixed point by Brouwer. A retracted image from outside would yield a boundary solution for some \(0<\lambda<1\), a contradiction. This proves existence at \(\lambda=1\). The reference is used only in estimates and need not be continuous in the shortening factor.
+
+For the resulting history \eqref{eq:cap} controls the centered and remainder differences of the readout by smoothness of the reduced velocity on the chart. The canonical velocity consists of bounded value terms and divided neighbor differences of smooth gradients. Midpoint edges of size \(O(h)\) bound the latter after division, including the observed configuration velocities. Thus \lean{hamiltonian_step} gives a common \(B\) in \eqref{eq:step}. These operations are carried out by \lean{regular_run} and \lean{regular_path_full}.
+
+\subsection{From one regular history to all accepted prefixes}
+
+By \eqref{eq:onesided}, any in-chart exact update at the same reached input agrees with the regular one. To justify the statement for the chart-free test \eqref{eq:guard}, first use the reference increment and \eqref{eq:spatial} to get
+\[
+ \mathfrak j_h(x_i,x_{i+1})\le 2(2\pi)^{3/2} b_0\sqrt h+Lk .
+\]
+This is eventually below \(b(h,k)\), since it is at most a constant times \(b(h,k)^2\). Conversely, the guard radius tends to zero and fits within the remaining clearance at \(x_i\). Any accepted competitor thus belongs to the chart and agrees. Induction proves the prefix assertion, with no control of a fictitious entry beyond \(N\). Any endpoint with lesser or equal jump would also be accepted. A minimum is therefore attained at the selected point. The formal \lean{freePath} uses classical choice and has no numerical minimization guarantee.
+
+The comparison chart and the chart in the convergence statement need not have been chosen identically. On a common refinement tail, the previously obtained accepted track and the regular history coincide by prefix agreement. This transfers \eqref{eq:step} to the track. Applying the same one-sided estimate with that track's region proves the in-region assertion there as well (\lean{RegularRun.transfer}, \lean{RegularJoint.of_runs}). For any family of histories eventually accepted in the product refinement filter, the estimates hold eventually for that family. The construction uses a full accepted track before making a test-specific choice of cutoff.
+
+\subsection{Cell estimates and gravitational measurements}
+
+The sampled band comparison with the smooth solution has nodal error \(O(k^2)\) for the chosen projection. Its time interpolation is controlled by smooth second time derivatives of the sampled continuum profiles. Combining with \eqref{eq:spatial} and convexity gives \eqref{eq:cell}. Signed profiles at length zero and the bounded displacement of the evaluation point give the additional \(O(h)\) reconstruction term. The primary momenta are observed entries whose target is zero. For any contiguous block of steps, \(k\) times the sum of their midpoint forces equals the difference of the endpoint primary momenta, of RMS at most \(2\epsh\). This telescoping estimate does not control each force separately.
+
+The discrete charge identity and either initial repair give \(G_h=0\) at all nodes. On an affine chord the only non-affine term in \(G_h\) is the bilinear charge. Subtracting the linear interpolation of its endpoint values leaves
+\(-e\theta(1-\theta)(p_{i+1}-p_i)\cdot\mathsf I(\phi_{i+1}-\phi_i)\).
+The two-component dot product costs at most twice the product of the component maxima. From the endpoint errors and a smooth sample increment bound the RMS jump is at most \(2\epsh+Lk\), giving \eqref{eq:mean}. At each individual site both scalar increments are bounded by the observed jump, at most \(kB\) by \eqref{eq:step}. Since \(\theta(1-\theta)\le1/4\), the same identity gives \eqref{eq:sitegauss}. Prefix agreement transfers this calculation to every completed cell of an accepted history (\lean{gauss_on_cells}). It uses the two scalar slots in the charge and does not give a pointwise gravitational estimate.
+
+For each of the tests in Section~\ref{sec:lattice} the comparison with the zero continuum value has the form
+\begin{equation}\label{eq:measure}
+ |h^3F_h(t,y)|\le A_F\big(h^2+\obs{y-S_hu(t)}
+               +M^{-1}\textstyle\sum_j|G_h(y)_j|\big).
+\end{equation}
+Here \(y\) lies in the prescribed chart and \(n\) is sufficiently large for the fixed test. For the physical functional the substituted coefficients and their differences are bounded on this compact range. The local Lipschitz comparison costs \(h^3\sum_j\|J_j(y-S_hu)\|\), at most \((2\pi)^3\obs{y-S_hu}\). Smooth periodic quadrature and the symmetric signed stencils give the \(h^2\) consistency term. Taking the stated differences of physical functionals treats signed scalar and vector tests. The spatial generator also requires the bounded coefficient multiplying Gauss. This explains the absolute mean in \eqref{eq:measure}. The estimates \lean{measured_phys} through \lean{measured_gg} and \lean{measured_rate} give \eqref{eq:test} since \(k\le T\) and eventually \(h\le1\). No estimate here is uniform over tests approximating point masses.
+
+\subsection{Recovering spatial derivatives}
+
+For direct comparison with continuum samples, \eqref{eq:cubic} and Lemma~\ref{lem:ref} yield
+\[
+ \obs{\Delta_a(x_i-S_hu(ik))}
+ \le Rh^3+Ph(h^2+k^2).
+\]
+Thus the unscaled difference against the samples has order \(h^3+hk^2\). The purely cubic bound is relative to \(v_i\). Dividing by \(h\) gives \(Rh^2+P(h^2+k^2)\) for the RMS error in the forward difference of observations relative to the sampled difference. The maximum version costs \(\sqrt M\) only on the cubic part. A smooth forward secant of the sampled observations adds \(Hh\), proving \eqref{eq:forw}.
+
+For the centered reader let \(F_a(s,t,x)\) be the forward slope of the smooth signed observation profile at signed length \(s\), extended at \(s=0\) by differentiation. Reversing length reverses \(Z\) and exchanges the oriented matter blocks. The two summands in \eqref{eq:slope} for a sampled field are therefore \(F_a(h,t,\xi_j)\) and \(F_a(-h,t,\xi_j)\). Their average differs from \(F_a(0,t,\xi_j)\) by at most \(D_1 h^2\) from a second divided difference. The zero-length profile is \(\mathcal J u\), so the chain rule gives the claimed target (\lean{continuumSlope_spatialD}). Reflection is isometric and reindexing preserves squared mass. The formal bound is
+\[
+ |S_a^c x_i-U_a(ik,\cdot)|_{\rms}
+ \le 2\big(Rh^2+P(h^2+k^2)+D_1 h^2\big).
+\]
+The postprocessing changes neither the update nor its acceptance. Together with the two initial edge estimates, this completes the proof of Theorem~\ref{th:main}.
+\hfill\(\square\)

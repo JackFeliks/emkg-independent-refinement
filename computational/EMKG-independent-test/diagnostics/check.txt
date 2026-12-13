@@ -1,0 +1,9 @@
+Random fields. Maximum spike error 5.329e-14, frame error 5.174e-14, gauge error 7.105e-15
+Negative control. Leaving in the gauge potential gives error 108.819
+Magnetic starts.  L   max|H|       max|My|       max|G|
+                 64   1.034869e-01  1.830186e-02  0.000e+00
+                128   2.597033e-02  4.595792e-03  0.000e+00
+                256   6.498762e-03  1.150224e-03  0.000e+00
+                512   1.625077e-03  2.877264e-04  0.000e+00
+Homogeneous endpoint density checks passed for four positive step parameters.
+All diagnostic checks passed.

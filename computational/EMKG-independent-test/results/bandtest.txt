@@ -1,0 +1,8 @@
+L=   8 norm_inf_error=2.11e-15 norm_inf_residual=2.44e-15 factor_ms=0.20 solve_ms=0.03
+L=   9 norm_inf_error=2.55e-15 norm_inf_residual=2.66e-15 factor_ms=0.23 solve_ms=0.03
+L=  17 norm_inf_error=2.89e-15 norm_inf_residual=3.11e-15 factor_ms=0.51 solve_ms=0.07
+L=  64 norm_inf_error=2.33e-15 norm_inf_residual=2.44e-15 factor_ms=2.48 solve_ms=0.28
+L= 127 norm_inf_error=2.89e-15 norm_inf_residual=2.89e-15 factor_ms=4.44 solve_ms=0.52
+L= 512 norm_inf_error=2.89e-15 norm_inf_residual=3.33e-15 factor_ms=15.66 solve_ms=2.32
+L=2048 norm_inf_error=3e-15 norm_inf_residual=3.33e-15 factor_ms=64.24 solve_ms=13.30
+PASS periodic band solve, cyclic pivots, singular rejection and factor reuse

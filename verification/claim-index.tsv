@@ -1,0 +1,161 @@
+paper	table_or_section	claim	entry_point	path	line	sha256
+A	Table 1	Continuum law and data	variational_iff	lean/VariationalLaw.lean	57	7834bff69534a1bb9ee440cb22ccc59068cc1293200940114a94d359e3c31364
+A	Table 1	Continuum law and data	Constrained	lean/TorusData.lean	38	4fd435eb9fa8efcca2aae0cc4f29a3525578d5c501bfd4ea47c5b18f7da36bba
+A	Table 1	Continuum law and data	DataSmall	lean/DataSmall.lean	19	11fa803206ad54a637284dace49aa2713feb0ff332a3a2c8f9cb6414609f9ea7
+A	Table 1	Continuum law and data	short_near	lean/DataSmall.lean	45	11fa803206ad54a637284dace49aa2713feb0ff332a3a2c8f9cb6414609f9ea7
+A	Table 1	Local construction and recovery	physical_match	lean/PhysicalMatch.lean	13	61a8f659c593955ac0428c05ba9357fb8b44b36e0e5b5f7adae5abfe1b103a3b
+A	Table 1	Local construction and recovery	Hyper.symmetrized	lean/HyperCauchy.lean	18	0302757c3dee487bfa71a74c6af47d9ab7c3a61fa17d859f2cbcbf18adddc1d5
+A	Table 1	Local construction and recovery	torus_cauchy	lean/TorusCauchyProof.lean	39	e57db071ec83bb392a6ec1bd4b6192911b1f3b4f81da5da4717c7e0c6287e354
+A	Table 1	Local construction and recovery	smooth_propagation	lean/WaveEndpoint.lean	24	3d9e42b6ab031d6ac51a2c4f4478566d6f613ed567f9bf9b0f9d283dc8d76149
+A	Table 1	Local construction and recovery	reconstruct	lean/EinsteinFinish.lean	43	3e9a1d900d3afa764ac27d2f174c3a45b3497788c1db53b58a89cb710c3258bc
+A	Table 1	Local construction and recovery	initial_constraints	lean/TorusData.lean	42	4fd435eb9fa8efcca2aae0cc4f29a3525578d5c501bfd4ea47c5b18f7da36bba
+A	Table 1	Local construction and recovery	join_near	lean/JointCauchy.lean	29	91fa30b472bcaf6e13f71dd9357e178de5206cede25f5a2155d3e2bc2d0f9d01
+A	Table 1	Hamiltonian and observations	Full.H_eq	lean/Full.lean	108	bddd1d152c5ac946242fdc57762888cc77e24ce744f2da36bddb9226e8741270
+A	Table 1	Hamiltonian and observations	Full.J	lean/Full.lean	85	bddd1d152c5ac946242fdc57762888cc77e24ce744f2da36bddb9226e8741270
+A	Table 1	Hamiltonian and observations	observedRms	lean/Reconstruct.lean	17	98edc8e245a96415c09f856c72562346865075d948116270c27afa1ef5925531
+A	Table 1	Hamiltonian and observations	Update	lean/Uncapped.lean	19	ba96bd5f5d8724d3ad91e6cee8532fd06f7aab66ff126a95246c43f790dd9d6f
+A	Table 1	Hamiltonian and observations	charge_update	lean/Existence.lean	29	0bdfab061b607b6c68df404cbdff63d183426e562068e3e981fdd18a6e6a90da
+A	Table 1	Starts and initial edges	corrected_seed	lean/GravityData.lean	26	ac68d08a5352a8099f1b44933a2a18613f918ba3c89042df46d3d02593851cef
+A	Table 1	Starts and initial edges	Corrected.edges	lean/RegSeed.lean	88	263b8b3e4f0abdaf81be2e6f2f206b4726e6ad1e21d1cf0e5ec71877c441d03f
+A	Table 1	Starts and initial edges	hessian_identity	lean/RegSeedHessian.lean	31	37f316980ede4519b2af3aa293dde930cb1b4f0de5ebb3cc739cf535475688d8
+A	Table 1	Starts and initial edges	unit_initialization	lean/ChargedInitSpatial.lean	26	ce402fff823d7c7bbb40a8de5a43dca50c52da26fd3a218052c0d870dc87e262
+A	Table 1	Starts and initial edges	initialGrid_edges	lean/RegUnitEdge.lean	112	13efeff84738500bd5e83cda2329ba48ef00d56f23d2cc7141283c0a0671dfbb
+A	Table 1	Positive energy and increments	coupled_equivalence	lean/Coercive.lean	96	f2c3fc8b00ee678e9dbdae0ff27fcc68778c5dd91eab2f988fd87d3379efb801
+A	Table 1	Positive energy and increments	stage_power	lean/StagePower.lean	28	f0e672e9caffb06bb7f7b89bcef8710dfc6209ec08eaa920a2db93cf795d0de2
+A	Table 1	Positive energy and increments	split_chord	lean/FastChord.lean	23	0d27fae1d36faf87de59c35c344acaefa3bfabc5512c2108df478ae189529433
+A	Table 1	Positive energy and increments	hamiltonian_split	lean/HamiltonianSplit.lean	50	cbaeb3f80b0e59fea2fca59f931bee2819a5383ffa39b8c56c474b21f184066e
+A	Table 1	Positive energy and increments	uncapped	lean/Uncapped.lean	57	ba96bd5f5d8724d3ad91e6cee8532fd06f7aab66ff126a95246c43f790dd9d6f
+A	Table 1	Spatial comparison	NearFlat.solve	lean/NearFlatReference.lean	58	839f043524c59a198f4f7835d931d63193200cb3b80945614e2383575036fada
+A	Table 1	Spatial comparison	RegRefRate	lean/RegRefSpec.lean	17	d894222f1febdeb68f924e69e4f4a92113b9a500fb8189625dcc150f4a27372e
+A	Table 1	Spatial comparison	cubic_test	lean/RegRefTest.lean	26	e1c1017e17608362546a2993600dfedd80dcfdb942703b4ce216c616ac70d254
+A	Table 1	Spatial comparison	reg_ref_actual	lean/RegRefActual.lean	24	3260f9b2b6a72fab304517d0aba0d74eadaed4050f00403c4769723116eceba5
+A	Table 1	Spatial comparison	reg_ref_solution_rate	lean/RegRefRate.lean	73	38b969e277583474a30d0089aa3460f18e3b4d10c18073989a1bbaae7b60e3f4
+A	Table 1	Translated forcing and growth	gradient_rectangle	lean/RegGrad.lean	16	9237e28b2e853a774eca2b46e4250b35926c7ad7868bd8b4861cc4abb912a2c9
+A	Table 1	Translated forcing and growth	velocity_rectangle	lean/RegScatter.lean	15	0510ece8c416203a70e12ce09588072a921c3c0fc1b9170ffb5a4b4903b9bdf7
+A	Table 1	Translated forcing and growth	partner_force	lean/RegForce.lean	38	e06e0a40f5f75dbaafbe666f86e7dc1d776bcb21c66bf7e6e241b580cf94dc45
+A	Table 1	Translated forcing and growth	partner_step	lean/RegStage.lean	29	51708bdca3435ed2365857e9e1466553f1dc0b56d40187ab9164bd230bf6d828
+A	Table 1	Translated forcing and growth	triple_track	lean/RegSum.lean	56	90b9e441b7835ceb43d42e09b5794ea0e5a2850566e6fbfdb60a613e93ff69e8
+A	Table 1	Translated forcing and growth	cubic_evolution	lean/RegGain.lean	33	b05ad6fa9f2a654ceb0c82975265b3477f06682acdb0aa69d90879ab23118c15
+A	Table 1	History and competitors	regular_run	lean/RegRun.lean	41	ac66add226a0368f9bfaa98a3cd438fba55c245b97c865d3d8edfab894de9df6
+A	Table 1	History and competitors	regular_path_full	lean/RegPath.lean	34	1ab1615bccaeecae84316a1061855a5d329d214f9b227f60910db451875390af
+A	Table 1	History and competitors	guard_steps	lean/ChooseGuard.lean	73	afa9ac7e90777c06e91c8dc662e2483ffca423cb73272b7ebb1a6cf30989c50f
+A	Table 1	History and competitors	one_sided_unique	lean/ActualSmooth.lean	53	2ec613d761bfbd46e8a3cb633080d1d9080657a39cb6139bd95f6b452ba30b59
+A	Table 1	History and competitors	Determined.unique	lean/ActualSmooth.lean	81	2ec613d761bfbd46e8a3cb633080d1d9080657a39cb6139bd95f6b452ba30b59
+A	Table 1	Prefix quantifiers	RegularJoint.uniform	lean/RegJointBase.lean	126	38e97c221ba0a6c36b27850e265283116034c0e59161d08846ce4f02eb1a78fc
+A	Table 1	Prefix quantifiers	RegularJoint.unique	lean/RegJointBase.lean	140	38e97c221ba0a6c36b27850e265283116034c0e59161d08846ce4f02eb1a78fc
+A	Table 1	Prefix quantifiers	Independent	lean/RegEnd.lean	48	36eb54a25fd458ac2dd978f5911c39ba91939f4423564951f87a145d5a11786b
+A	Table 1	Prefix quantifiers	independent_exact	lean/RegEnd.lean	66	36eb54a25fd458ac2dd978f5911c39ba91939f4423564951f87a145d5a11786b
+A	Table 1	Prefix quantifiers	both_initializations	lean/RegUnit.lean	48	4ce6f9b29a0f534b9f878d21ae2d8d839972045b904a9a5c439f651dbf8e71cc
+A	Table 1	Cells and tests	Track	lean/GravityTrack.lean	24	46899f6ee6a1c43a25ac0eb45b206606d7ae0798d1be2dc981c7e0818cb137e7
+A	Table 1	Cells and tests	PrimaryTrack	lean/PrimaryBlocks.lean	63	7ee3ded9ab8363322d53b4b09c3091bf9a7e5d12b86e0cca7fe11fcaa8df8bb1
+A	Table 1	Cells and tests	GravityTests	lean/GravityJoint.lean	21	cf4c48efe957dbc0d53bc3f9a52f3cb6b6f8eda76e5647b10a09fe2d80547418
+A	Table 1	Cells and tests	Propagates	lean/GravityTrack.lean	72	46899f6ee6a1c43a25ac0eb45b206606d7ae0798d1be2dc981c7e0818cb137e7
+A	Table 1	Cells and tests	measured_rate	lean/GravityRate.lean	40	bcc1a72e3669ac04aa5d0bc547815d054b4e9dad522783a28e61632f5449de4e
+A	Table 1	Derivative targets	SlopeLimit	lean/RegAccepted.lean	33	3e68bec5c747d5f57b531b89c834382fbe4e29fe8d5e8737e7c760ae8616fc7b
+A	Table 1	Derivative targets	centered_physical_slope	lean/RegSlopeRate.lean	41	5ae20baefa0a28a810200d15ab7c48e7022dbe600cd512d0c6834b84278b78ec
+A	Table 1	Derivative targets	continuumSlope_spatialD	lean/RegSlopeRate.lean	57	5ae20baefa0a28a810200d15ab7c48e7022dbe600cd512d0c6834b84278b78ec
+A	Table 1	Derivative targets	CenterLimit	lean/RegEnd.lean	23	36eb54a25fd458ac2dd978f5911c39ba91939f4423564951f87a145d5a11786b
+A	Table 1	Examples and limits	rotating_exact	lean/RegExample.lean	26	472448a6e774392adab35f54b70d046a80c52039552f98c2dd563f77f37a4d29
+A	Table 1	Examples and limits	transverse_exact	lean/RegExample.lean	51	472448a6e774392adab35f54b70d046a80c52039552f98c2dd563f77f37a4d29
+A	Table 1	Examples and limits	sharp_magnetic	lean/ScaleSharp.lean	23	85568cf5b6788308237c3bce65def066913f026afc14067a4542773c2b29bb91
+A	Table 1	Examples and limits	PicardRate	lean/SpeedPicard.lean	58	0aa83bd8c1c5fbed3e266ce6c931bcd3ae2b51922cacdc53b6b07c29420eb3d6
+A	Table 1	Examples and limits	CFLJoint	lean/SpeedLimit.lean	58	03667beb0bc86c2a0fcf7329a313830489708376e43d9d73b38a8d49311fadd7
+A	Table 1	Reader checks	read_both	checks/Prefix.lean	48	8a3f629fb9b7ef277985fbf1e6af6c97176d958df2bf33d8785c9dbded985893
+A	Table 1	Reader checks	square_grid	checks/Prefix.lean	68	8a3f629fb9b7ef277985fbf1e6af6c97176d958df2bf33d8785c9dbded985893
+A	Table 1	Reader checks	large_ratio	checks/Prefix.lean	86	8a3f629fb9b7ef277985fbf1e6af6c97176d958df2bf33d8785c9dbded985893
+A	Table 1	Reader checks	transverse_case	checks/Prefix.lean	101	8a3f629fb9b7ef277985fbf1e6af6c97176d958df2bf33d8785c9dbded985893
+A	Table 1	Reader checks	magnetic_case	checks/Prefix.lean	115	8a3f629fb9b7ef277985fbf1e6af6c97176d958df2bf33d8785c9dbded985893
+A	Table 1	Reader checks	gauss_on_cells	checks/Prefix.lean	143	8a3f629fb9b7ef277985fbf1e6af6c97176d958df2bf33d8785c9dbded985893
+A	11.2	At least four full-lattice exact updates	four_updates	computational/lean-additions/DiagMultiplicity.lean	48	0ee0e8e629cb93d890bb05ba5f179cf8b4ebb84fbe40e84c568e9f8071c9ba13
+A	3	Joined solution supplies spacetime	Joined.actual	lean/JointCauchy.lean	23	91fa30b472bcaf6e13f71dd9357e178de5206cede25f5a2155d3e2bc2d0f9d01
+A	3	Spacetime extends development	Spacetime	lean/SpacetimeEndpoint.lean	19	8dff9f692980773a21e593c6b4038e907e1c9f7237467f81f5cde19ce9378058
+A	3	Regularity and periodicity	Development	lean/SmoothSequence.lean	24	cec99a5ca4484883196e06453308aea2acf12253f26d7cd8bc21304dfbd01e05
+A	4	Canonical derivative equation	Canonical	lean/Relative.lean	103	1ea82c2f7dfa5763b0f3f5fd6b79a211fde7f5a006b8f487ab079d7740fce17f
+A	5	Comparison region	Region	lean/StencilSource.lean	17	0ef4e5746b0a87f1c51ded8ee31393d4b9de7075470d05fc939a2d7a2971ed58
+A	5	Joint rate	jointError	lean/GridLimit.lean	22	2ed22284d0f9b52d474e332e40e89d9a7bd1f967b985b32f8c9e45abbe9fb780
+A	12	Reader hypotheses	PrefixCheck	checks/Prefix.lean	22	8a3f629fb9b7ef277985fbf1e6af6c97176d958df2bf33d8785c9dbded985893
+A	12	Reader hypotheses	read_prefix	checks/Prefix.lean	34	8a3f629fb9b7ef277985fbf1e6af6c97176d958df2bf33d8785c9dbded985893
+A	12	Source build, dependencies and controls	VERIFICATION.md	VERIFICATION.md		b165d756879d80d981f58d23db9b421565a1f8b3658eb8a3604fb7786db9c5fa
+A	12	Source build, dependencies and controls	REPRODUCE.md	REPRODUCE.md		9135b6f0a2a83af582477a37156c03cd678e93241bddfcf13f627d96a5406cd8
+A	12	Source build, dependencies and controls	modules.tsv	modules.tsv		7a6f225aea44bcae512c3b00603680fa2569dbbf0062dea828cdf1cf82fca2f2
+A	12	Source build, dependencies and controls	SHA256SUMS	verification/proof-31ed91ce9078.sha256		0493c2f4805d7c3bda1bbdd84eea085d59c443a6a3f2e43a7a0073899366c49f
+A	12	Active research hashes	manifest	verification/A-records/ACTIVE_SOURCES.sha256		99b75092f46dcd225ce1c29699b41b83ebb5e4d2ccef8bcc0fd0b910f6c4cb1d
+A	12	Formal verification records, first build	build.txt	verification/A-records/first/build.txt		9560a955bc5624ee9c2763e298e82ecdb6dfa7f38dc78b99da98b4d716b80b0b
+A	12	Formal verification records, first build	controls.txt	verification/A-records/first/controls.txt		f8106b0932d8ad066d983a2b9206b3a630c3a93584eb905554ada81ebea4feac
+A	12	Formal verification records, first build	checked.txt	verification/A-records/first/checked.txt		318d9a2acaa39a25e88be5165977db05ff45aa3767ef3d0afbec048515960315
+A	12	Formal verification records, first build	regressions.txt	verification/A-records/first/regressions.txt		37b7c1810e690350d25ffc76882f2239955e0f69eb05ca032740427973de0e97
+A	12	Formal verification records, first build	objects.sha256	verification/A-records/first/objects.sha256		73c6ae22fba5541efa28a4b49b9b0cc74c6816f66539ec3127d78d6a08f796e2
+A	12	Formal verification records, second build	build.txt	verification/A-records/second/build.txt		3a67c24d19294c956d3257801256e5f7f34e9c92feb6ca7077a28f6d7a802d56
+A	12	Formal verification records, second build	controls.txt	verification/A-records/second/controls.txt		f8106b0932d8ad066d983a2b9206b3a630c3a93584eb905554ada81ebea4feac
+A	12	Formal verification records, second build	checked.txt	verification/A-records/second/checked.txt		318d9a2acaa39a25e88be5165977db05ff45aa3767ef3d0afbec048515960315
+A	12	Formal verification records, second build	regressions.txt	verification/A-records/second/regressions.txt		37b7c1810e690350d25ffc76882f2239955e0f69eb05ca032740427973de0e97
+A	12	Formal verification records, second build	objects.sha256	verification/A-records/second/objects.sha256		73c6ae22fba5541efa28a4b49b9b0cc74c6816f66539ec3127d78d6a08f796e2
+B	Table 6	Local enclosure and chain	enclosure	computational/lean-additions/Validation.lean	13	93a68a7c696ee1ea38689b393b0dff129018f7df476e4925cc05c0f81ba8bc2e
+B	Table 6	Local enclosure and chain	validated_step	computational/lean-additions/Validation.lean	48	93a68a7c696ee1ea38689b393b0dff129018f7df476e4925cc05c0f81ba8bc2e
+B	Table 6	Local enclosure and chain	chart_step	computational/lean-additions/Validation.lean	114	93a68a7c696ee1ea38689b393b0dff129018f7df476e4925cc05c0f81ba8bc2e
+B	Table 6	Local enclosure and chain	chain	computational/lean-additions/Validation.lean	70	93a68a7c696ee1ea38689b393b0dff129018f7df476e4925cc05c0f81ba8bc2e
+B	Table 6	Local enclosure and chain	accepted_chain	computational/lean-additions/Validation.lean	139	93a68a7c696ee1ea38689b393b0dff129018f7df476e4925cc05c0f81ba8bc2e
+B	Table 6	Competitors and accepted prefixes	narrow_unique	computational/lean-additions/Isolation.lean	17	d9a78725d9261b307a624892bbf5e5506574008f8865263c0daa1da95ee6cc46
+B	Table 6	Competitors and accepted prefixes	prefix_unique	computational/lean-additions/Isolation.lean	43	d9a78725d9261b307a624892bbf5e5506574008f8865263c0daa1da95ee6cc46
+B	Table 6	Energy recurrence	propagate	computational/lean-additions/Validation.lean	165	93a68a7c696ee1ea38689b393b0dff129018f7df476e4925cc05c0f81ba8bc2e
+B	Table 6	Energy recurrence	variable_energy	computational/lean-additions/Validation.lean	189	93a68a7c696ee1ea38689b393b0dff129018f7df476e4925cc05c0f81ba8bc2e
+B	Table 6	Diagonal multiplicity	four_updates	computational/lean-additions/DiagMultiplicity.lean	48	0ee0e8e629cb93d890bb05ba5f179cf8b4ebb84fbe40e84c568e9f8071c9ba13
+B	Table 6	Diagonal multiplicity	two_updates	computational/lean-additions/DiagMultiplicity.lean	38	0ee0e8e629cb93d890bb05ba5f179cf8b4ebb84fbe40e84c568e9f8071c9ba13
+B	Table 6	Reduced field, input and Newton proposal	lattice.hpp	computational/EMKG-independent-test/lattice.hpp		0516e402628049599199523b6facfb491d2c934aa3e05e8526ec4efe4f4b69b5
+B	Table 6	Reduced field, input and Newton proposal	experiment.py	computational/EMKG-independent-test/experiment.py		2ba51561e6d749051eec0bb4d3eb308cf241608fe437c57f83af17393ed4153f
+B	Table 6	Reduced field, input and Newton proposal	solver.cpp	computational/EMKG-independent-test/solver.cpp		07dd1fe15801d69193cd062bcb6b60eeb6a33251f3b1c3c9456ca50506cd275d
+B	Table 6	Reduced field, input and Newton proposal	bandsolve.hpp	computational/EMKG-independent-test/bandsolve.hpp		00304e9be673f7842e46fe850b1317812120ca63c7d01cb32305a564a17ef920
+B	Table 6	Reduced field, input and Newton proposal	jets.hpp	computational/EMKG-independent-test/jets.hpp		b0008cc9d51770e801fd48da9e82e24b4e9b0d08b2a176cdf9103e77d3f3348b
+B	Table 6	Stored pair and seven slots	guard.py	computational/EMKG-branch/numerics/guard.py		7e3af90157fa43162f27aae5c4fa63281ce3c04b306141e2ffc747461356bb3d
+B	Table 6	Stored pair and seven slots	steps.csv	computational/EMKG-branch/numerics/steps.csv		99d57dca1151a48183cdd8920e544be89421b731185e754b638ce6877a8d3c3d
+B	Table 6	Projection, online checks and adverse tests	spatial.py	computational/solver/spatial.py		b0868df1e8220c4dff98f502ac6da5d80a3734361cc464d6146d496b9cf59e2f
+B	Table 6	Projection, online checks and adverse tests	online.py	computational/solver/online.py		733ff93f5753d8e3806334bc31ef97098e810d4f354bb2ee79e2341ea2a0c5e3
+B	Table 6	Projection, online checks and adverse tests	bridge.cpp	computational/solver/bridge.cpp		766d7c8512258eec1a92a3b7c3f3263f7487ef713256e07bfafc5482d56708c8
+B	Table 6	Projection, online checks and adverse tests	test_online.py	computational/solver/test_online.py		9aa44de06a52b9eb052757021c075494d03bb3fb82339f82c9ed24408c54c7a4
+B	Table 6	Projection, online checks and adverse tests	test_validation.py	computational/solver/test_validation.py		e1066ac23e8f694b192d08a5a733c1252f4b9251ddc3071ebb8cc54d55aa6a18
+B	Table 6	Projection, online checks and adverse tests	test_product.py	computational/solver/test_product.py		5941add968ee72bbb314f95a0c9f5330f3279c2d39f26a672b69b0825f7735c0
+B	Table 6	Local enclosure and competitor exclusion	isolate.cpp	computational/solver/isolate.cpp		a9beab174e251555f27e321c821046f7d81da5051c6299a559fe72059840e475
+B	Table 6	Local enclosure and competitor exclusion	isolate.py	computational/solver/isolate.py		202c444e603109d801e0fbf6daf867a4e842312eb059e2c9970f26951b4bd988
+B	Table 6	Local enclosure and competitor exclusion	interval.hpp	computational/solver/interval.hpp		b8efb5498dc14c49a33bca408ff5a26fc1b3f80ddc4fa42411ab5370f7b664d5
+B	Table 6	Local enclosure and competitor exclusion	spatial.cpp	computational/solver/spatial.cpp		8ccf35f6bf682710cb9602edf58ee8871b48986ea26810b4814634674382ce25
+B	Table 6	Local enclosure and competitor exclusion	component.py	computational/solver/component.py		e91fb87854256e7c8698bdb9b30d6bc9878ab943fbe0517f7914425e4254cccc
+B	Table 6	Local enclosure and competitor exclusion	uniqueness.py	computational/solver/uniqueness.py		79b2d5d3e79523f5c54eb9dc804545e63eff070bfc720fd45ffb9bfc21c311ea
+B	Table 6	Diagonal multiplicity and signs	cubic/solve.py	computational/EMKG-independent-test/cubic/solve.py		eca506c2514fd6c7202f401e191f642ce800ba1836ac463e5b1210f68d8d8d9c
+B	Table 6	Diagonal exclusions and continuation at nodes 20, 30	branch_control.py	computational/solver/branch_control.py		f048a8ebf17308feb661a87241255fb459802ec32a3ff423444f68a55a50e392
+B	Table 6	Diagonal exclusions and continuation at nodes 20, 30	results/continuation.json	computational/solver/results/continuation.json		01b02baff3ba62aff8763fd48b0bb359d29bbb3918ef3cc6c1b7eff6e02a955d
+B	Table 6	Diagonal exclusions and continuation at nodes 20, 30	results/homogeneous.json	computational/solver/results/homogeneous.json		c163ac24f9163311d82458d5dd7308ea41fb6dd2507518c1fed3ab8078afd116
+B	Table 6	Diagonal exclusions and continuation at nodes 20, 30	results/isolate.json	computational/solver/results/isolate.json		807680c976119e26abeafb4832940a9ca3d7e29aab410d883c729f7fc295e550
+B	Table 6	Small cases including failed exclusions	uniqueness.json	computational/solver/results/uniqueness.json		b21a18476f0067a5eb01a89ce92a908502753d5edcb9de3447cc5d6519da0118
+B	Table 6	Small cases including failed exclusions	component.json	computational/solver/results/component.json		ec7c5a4bdf93c1331027b94ab2d15b3dcb54cd5da5ef2bb9344c908c1de81c48
+B	Table 6	Small cases including failed exclusions	spatial.json	computational/solver/results/spatial.json		f8448e0f4826d96e0371ce18c3529f19287208f3dec3e72f46cf00761cd5557d
+B	Table 6	Small cases including failed exclusions	validated128.json	computational/solver/results/validated128.json		6e965a1c011d29b3dbdf8b194d76bc76ea80f485b568cbad4affc29b3dbe4f68
+B	Table 6	Small cases including failed exclusions	validated128.npz	computational/solver/results/validated128.npz		0e10bd2799cc783828b71b697bfea97ff484dd5a8fe09349181c8d1285415565
+B	Table 6	Window contractions and failures	windows.json	computational/solver/results/windows.json		6f0ed744fab1ab0a9a2e10962d3e3731691da25033d99b33f7986a887d59d04c
+B	Table 6	Window contractions and failures	large.json	computational/solver/results/large.json		2a9598cbc41d622bf1c81e14924e95d4fbe80c2b8c43ceb2eef40e422374d45e
+B	Table 6	Window contractions and failures	large_retry.json	computational/solver/results/large_retry.json		3977d4e033da6763b4cdd893e5190675573197ab04ffdee08a34d0ba383f999b
+B	Table 6	Window contractions and failures	field_boxes.json	computational/solver/results/field_boxes.json		0c244ca185621897cfe8beb54ef03b0a42156e54aee3150469e71020f6b1f03b
+B	Table 6	Window contractions and failures	tail7_8_21.json	computational/solver/results/tail7_8_21.json		e28c04619bd74df3a7224c0e307dbb48f34d89fbb49cac3c044fa080ee70b0dc
+B	Table 6	8192 trajectory and radius propagation	verify_large.py	computational/solver/verify_large.py		2eaace53e435ad3e41a2b54eb9de7caa11436cade29645ea417d5a0a2d705fd1
+B	Table 6	8192 trajectory and radius propagation	slot_bound.py	computational/solver/slot_bound.py		272ff9099f2b544969c8323ec6ed683283494dd450e5fdc56531a8b0437fc5ad
+B	Table 6	8192 trajectory and radius propagation	certify.py	computational/solver/certify.py		3fb28ec3248759a15b7ef64d259c01638bd8605a78a8d99fa028281a8a758522
+B	Table 6	8192 trajectory and radius propagation	results/validated8192.json	computational/solver/results/validated8192.json		ce47bef5bf00808baf7819268dbda2cfd1c58e117471ff79425e535251b3f42f
+B	Table 6	8192 trajectory and radius propagation	results/validated8192.npz	computational/solver/results/validated8192.npz		3ba6e34874af2f051cfff27753f495406b7f68d5ca7156003eddfb97501b140f
+B	Table 6	8192 trajectory and radius propagation	results/tail6_12_20.json	computational/solver/results/tail6_12_20.json		09749fcb196f1b9c8977171a4013afcaebcd2ddc3e3243fecde963cc60275013
+B	Table 6	8192 trajectory and radius propagation	results/tail6_12_20.npz	computational/solver/results/tail6_12_20.npz		3ba6e34874af2f051cfff27753f495406b7f68d5ca7156003eddfb97501b140f
+B	Table 6	Numerical comparison and diagnostics	reference/run.py	computational/EMKG-independent-test/reference/run.py		555e6dc641f9d0558b495919083734deefc2c9fb81b13465a1c5764918a2eb57
+B	Table 6	Numerical comparison and diagnostics	diagnostics/site.py	computational/EMKG-independent-test/diagnostics/site.py		9ad295b0bc0d5d6f7f70da789dbbf392828099623c1a1a097535025acb7a1887
+B	Table 6	Baseline, policy, costs and matched attempts	benchmark.py	computational/solver/benchmark.py		8fff2412d1717bdc930f463d2250505f70286d4038418ec0270e8c8bc5c41447
+B	Table 6	Baseline, policy, costs and matched attempts	compare_work.py	computational/solver/compare_work.py		49aa878a6682750c843c97413792b7e3db113257f1c64e57e82ff7902755b362
+B	Table 6	Baseline, policy, costs and matched attempts	results/steps.csv	computational/solver/results/steps.csv		06ac0a17f5ca9655e4fc859d60f2cd8246b4cdc74cb113944198e854ce3bbd97
+B	Table 6	Baseline, policy, costs and matched attempts	results/runs.csv	computational/solver/results/runs.csv		9550532731a896fe630d65fb88218f0be9eae539f2cf3f46f81f4645a06976e3
+B	Table 6	Baseline, policy, costs and matched attempts	results/attempts.csv	computational/solver/results/attempts.csv		ff4c55456e41303fd4b8201b74f9f8cfba5c45e3436fa10b3bb06d8f6d1ee1cc
+B	Table 6	Baseline, policy, costs and matched attempts	results/matched_steps.csv	computational/solver/results/matched_steps.csv		9a0ab4f7f3dfd0a2333cbf797880f5213f86082af4258a59ad172fb0f384da6e
+B	Table 6	Conditional Lean replay and controls	isolation-inputs.txt	computational/solver/evidence/isolation-inputs.txt		2042a6775ac1bf41622e116392c815de525a2ec12d5c38a8bff7979f2218066b
+B	Table 6	Conditional Lean replay and controls	isolation-joint.log	computational/solver/evidence/isolation-joint.log		a5c6a42d29b93c478044cb851eb40654cde584f3b0990fe9d9f1795cf277da78
+B	Table 6	Conditional Lean replay and controls	lean-controls.log	computational/solver/evidence/lean-controls.log		d566b71976e5e7023caf1d45cc861832a0d3493466306ce8a138f111d64c3a16
+B	Table 6	Sensitivity and timing records	tests.log	computational/solver/evidence/tests.log		116d2d29859a125150229c643779846ba1ad8bae3ec276a487e213c2c7f2ea51
+B	Table 6	Sensitivity and timing records	matched.log	computational/solver/evidence/matched.log		c62a470fff521408f43af361b9edbc22446dc88107c2c39362c94f8e50a593ac
+B	Table 6	Sensitivity and timing records	benchmark.log	computational/solver/evidence/benchmark.log		fdaa958a129cc6d84990579b52af763b45d4e0323d1edfe8d0fa7f7f023c6953
+B	Table 6	Sensitivity and timing records	uniqueness.log	computational/solver/evidence/uniqueness.log		91dd1272fbb3426d4ce2be4f77e9a1f4cdd233d48ee39cb11fe1a424656d8621
+B	Table 6	Sensitivity and timing records	validated8192.log	computational/solver/evidence/validated8192.log		f550bbcc2fe10f46f957025b592610de3ebf66200d5fbca407d6349c1405d614
+B	Table 6	Sensitivity and timing records	verify_large.log	computational/solver/evidence/verify_large.log		acd13abb1560f7ae3ae347a6c8c3b1d6969aecf09f0aa2dc1cb5a3fcdd9a4a60

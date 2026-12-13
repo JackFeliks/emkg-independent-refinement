@@ -1,0 +1,960 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks,pdfauthor={Jacek Feliks},pdftitle={Validated Branch Selection and A Posteriori Certification for Implicit Hamiltonian EMKG Evolution}]{hyperref}
+\newtheorem{prop}{Proposition}
+\newtheorem{result}{Computational result}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\field}{f_h}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\raggedbottom
+\linespread{0.975}
+\title{\vspace{-9mm}\Large\bfseries Validated Branch Selection and A Posteriori Certification\\[3pt]
+for Implicit Hamiltonian EMKG Evolution}
+\author{Jacek Feliks}
+\date{\small Review version 2 \quad 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A small residual does not select a root of a nonlinear time step.
+We study the implicit midpoint equation of a Hamiltonian
+Einstein--Maxwell--Klein--Gordon lattice. A bound on the observed
+increment selects one of four enclosed homogeneous roots at the same
+input. A separate continuation calculation shows that even a root
+connected to zero step can violate that bound. For spatial evolution we
+propagate input uncertainty through componentwise interval inclusions,
+then test whether any other root could satisfy the increment bound.
+In a periodic 22-field reduction depending on one coordinate we certify
+existence and uniqueness among accepted paths for 32 steps on both
+128 and 256 sites. With 8,192 sites and eight steps we enclose a path
+with admissible increments but leave competitors outside the enclosures
+unresolved. The final maximum observation error bound of 0.09391
+relative to an enclosed exact discrete path far exceeds the measured
+root-mean-square discrepancy with a separate continuum calculation.
+Of 1,017 distinct baseline proposals, nine
+violate the increment bound. Restarting rescues all eight affected runs
+but shows no accuracy advantage at matched attempted step count.
+The certificates depend on the reduced equations and interval
+implementation. Lean checks conditional implications, leaving the
+machine calculations and their connection to the full lattice outside
+the formal proof.
+\end{abstract}
+\noindent\small\textbf{Keywords.} Implicit midpoint rule, validated numerics,
+interval arithmetic, root isolation, Hamiltonian evolution.\normalsize
+
+\section{Which solution did the code compute?}
+
+An implicit integrator asks for a root. Its user usually wants a
+particular root and a reliable sequence of such choices. The two needs
+can diverge before any linear solver reports failure. Write
+\begin{equation}\label{eq:R}
+ R(x,y;k):=y-x-k\field((x+y)/2),\quad R(x,y;k)=0,\qquad
+ D_h(y-x)\le b_h(k):=\sqrt{\sqrt h+k}.
+\end{equation}
+Here $x$ is the input, $y$ the next state, $h$ the lattice spacing and
+$k>0$ the time step. We call an exact zero satisfying the inequality
+an \emph{accepted root} of the reduced equation. All solutions we
+certify also obey the domain checks below. The functional $D_h$ measures
+an increment including discrete spatial differences. It sees changes
+that a norm of field values alone can miss.
+
+For the exact three-dimensional update, the companion paper
+\cite{feliks} supplies a Fourier threshold $\delta(s)>0$ for every
+integer $s\ge4$ before choosing $\kappa,e\ne0$, real $\mu$ and smooth
+admissible constrained periodic data. Assume the gravitational
+configuration deviations from flatness meet the order-$(s+2)$ Fourier
+bound with this threshold. Fix a positive
+horizon in the short existence interval and one permitted corrected
+seed family. The alternative projection requires unit initial scalar
+length throughout the periodic cell. For each applicable start there are
+cutoffs such that every $n\ge n_0$, $N\ge N_0$ admits a full accepted path.
+Each reached accepted prefix of length $m<N$ has a unique accepted
+successor. Any exact endpoint from that input inside the theorem's
+region agrees. The region already bounds observed values and differences.
+The reader check \code{large_ratio} gives path existence and accepted
+continuation uniqueness even along $n=N^2$, where $k/h\to\infty$.
+
+The proof bounds an unscaled one-site difference of the observed error
+in spatial RMS by $O(h^3)$ against a time-discrete reference and by
+$O(h^3+hk^2)$ against direct continuum samples. Neither estimate
+supplies grid thresholds for the runs here or guarantees Newton success.
+We ask which exact reduced paths lie near the computed one and whether
+a competing accepted path could leave the enclosures.
+
+A rounding control tests the effect of storing the endpoint on the
+residual. To look beyond a local zero enclosure we start a separate
+test from the entire permitted increment. A geometric reference
+solver helps assess the discretization error that can remain even
+on accepted paths. We also compare restarts with direct runs.
+
+\subsection{Related results and scope of the contribution}
+
+Green, Patrick and Spiteri \cite[Secs.~1--3]{green} describe multiple
+solutions of implicit methods and track the branch issuing from zero
+step. The distinction between branch choice and local nonlinear
+convergence is established. We compare that continuation principle
+with the specific inequality in \eqref{eq:R}. Tan
+\cite[Thms.~2.1 and 3.1]{tan} studies the symplectic defect of iterative
+approximations to implicit Runge--Kutta schemes. We measure enclosure
+of the intended discrete evolution, and make no claim of exact
+symplecticity for a program that stops at finite tolerance.
+
+Richter and Lubich \cite[Secs.~3--6]{rl} use free and constrained
+symplectic evolution in numerical relativity. Richter
+\cite[Secs.~2--4]{rich} studies hyperbolic Hamiltonian formulations and
+dimensional reduction. Enforcing gravitational constraints in the
+equations and selecting a zero of a fixed update are different
+operations. For charged matter, compare the hyperboloidal simulations
+of \'Alvares and Va\~no-Vi\~nuales \cite[Sec.~IX, Fig.~3]{av}
+and the three-dimensional simulations of Jaramillo et al.\
+\cite[p.~7]{jar}. The present periodic sector retains transverse fields
+but has a single independent spatial coordinate. It cannot reproduce
+a three-dimensional stability test or a black-hole evolution.
+
+Our analysis uses established verification ideas. The residual
+correction is of Krawczyk type \cite{kraw}. Rump
+\cite[Thms.~2.1--2.3, Algorithm~2.1 and Sec.~6]{rump} already
+separates local existence from uniqueness on a larger set and treats
+sparse systems. Here the larger set comes from an increment bound
+and is narrowed by repeated field intersection. Alexandre dit Sandretto and
+Chapoutot \cite[Props.~4.1--4.2 and Algorithm~1]{sand} both bound
+Runge--Kutta truncation error and contract implicit stage enclosures.
+We only validate the algebraic steps. Duff and Lee
+\cite[Thm.~3.1]{duff} use a parametric Krawczyk test for homotopy
+tracking. Our real parameter cover uses a related argument.
+Local submatrix inverses have a separate precedent
+\cite[Sec.~3]{lass}. Even the formalization of a posteriori fixed-point
+bounds has precedents, including a Lean proof of an initial value
+problem via radii polynomials \cite[Thms.~2.1 and 5.4]{wang}.
+
+The contribution examined here is the combination of an EMKG
+increment test, a check of its margin along uncertain paths, and an
+exclusion calculation over the permitted increments. The numerical
+evidence concerns particular grids, including a large example where
+the enclosure becomes too broad for accurate error prediction. The
+tests do not establish priority for any of the constituent methods.
+
+\section{The spatial experiment}\label{sec:model}
+
+\subsection{Variables and initial data}
+Use units $(\kappa,e,\mu)=(1,2,1)$, $L\ge8$ periodic sites,
+$h=2\pi/L$, $x_i=ih$, $T=1/25$ and $k=T/N$. Thus $L=n+1$ in the
+companion's grid notation. All fields depend only on $x$, and
+components odd under reflection in $z$ vanish. The variables, in file
+order, are
+\[
+ \begin{split}
+ &(q_{xx},q_{yy},q_{zz},q_{xy},\alpha,\beta^x,\beta^y,A_x,A_y,
+                       \phi_1,\phi_2),\\
+ &(\pi^{xx},\pi^{yy},\pi^{zz},\pi^{xy},s,r_x,r_y,E^x,E^y,p_1,p_2).
+ \end{split}
+\]
+They are eleven configuration entries and their momentum partners at
+each site. Use physical symmetric tensor entries with $xz=yz=0$.
+The $x$ link variables $A_x,E^x$ are attached to the outgoing edge.
+The continuum sampling rule uses the link average for $A_x$ and the
+midpoint for $E^x$. The domain has
+\[
+ q_{xx}>0,\quad d=q_{xx}q_{yy}-q_{xy}^2>0,\quad q_{zz}>0,\quad
+ \alpha>0,\quad \alpha^2-\beta^\top q\beta>0 .
+\]
+The last inequality tests the timelike condition. The code checks all
+five signs for the input, output and midpoint before accepting a
+numerical pair.
+
+Put $B_i=1+\sin x_i$, $C_i=\cos x_i$ and $E^x_i=1+\sin(x_i+h/2)$.
+The projected seed has $q=I$, $\alpha=1$, $\beta=0$, $s=r=0$,
+$A_x=E^y=0$, $A_y=B_i$, $\phi=(1,0)$ and
+\begin{align*}
+ \pi^{xx}&=1,\quad \pi^{xy}=-B_i^2/2,\quad
+ \rho_i=(5B_i^2+2+5C_i^2/4)/2,\\
+ \pi^{yy}&=\pi^{zz}=1/4+\rho_i/2+(\pi^{xy})^2,\qquad
+ p=(1,-(E^x_i-E^x_{i-1})/(2h)).
+\end{align*}
+The second momentum entry replaces $-C_i/2$ only at initialization.
+It gives exactly zero for the real nodal Gauss expression
+$(E^x_i-E^x_{i-1})/h+2(p_2\phi_1-p_1\phi_2)$. No re-projection
+occurs. Input uncertainty includes the difference between this
+mathematical projection and the stored array. Passing a custom
+binary64 array as an exact seed is a different experiment.
+
+\subsection{Hamiltonian and stencil}\label{sec:ham}
+For a lattice field $u$, define $D u_i=(u_{i+1}-u_{i-1})/(2h)$ and
+$Z u_i=(u_{i+1}+u_{i-1}-2u_i)/(2h)$. In particular $Z$ has a single
+power of $h$ in its denominator. Write $Q=q^{-1}$,
+$v=\sqrt{\det q}$, $\tau=\tr(q\pi)$, $U=QZq$. Let
+$\partial_a=\delta_{ax}D$ on the primary fields. Use ordinary
+Christoffel symbols $\Gamma^a_{bc}$ made from these derivatives,
+$g_i=\Gamma^j_{ij}$ and $\Gamma^a=Q^{ij}\Gamma^a_{ij}$.
+Tensor indices in this subsection are summed, with site indices
+suppressed. Define the formal product derivative
+\[
+ S^{ij}=v\left[(D\alpha+\tfrac{\alpha}{2}\tr(QDq))Q^{ij}
+                         -\alpha (Q(Dq)Q)^{ij}\right].
+\]
+Replacing $S$ by the centered difference of the entire product
+$\alpha v Q$ would change the method. The gravitational contribution
+per site is
+\begin{align}
+ H_g={}&\tfrac{\alpha}{v}\big[\tr((q\pi)^2)-\tau^2/2\big]
+  + S^{ij}(\Gamma^x_{ij}-\delta_{jx}g_i)
+  -\alpha v Q^{ij}(g_m\Gamma^m_{ij}-\Gamma^k_{jm}\Gamma^m_{ik})\notag\\
+ &+\pi^{ij}\beta^x Dq_{ij}+2\pi^{xj}q_{aj}D\beta^a \notag\\
+ &+s(\beta^xD\alpha-\alpha^2\tau/(2v)+\alpha^3s/(8v))\notag\\
+ &+r_a(\beta^xD\beta^a+\alpha^2\Gamma^a-\alpha Q^{ax}D\alpha)
+    -\alpha^3 r^\top Qr/(2v)\notag\\
+ &+\tfrac{v Q^{xx}}2\left[
+ \alpha\left(\tfrac12\tr(U^2)-\tfrac14(\tr U)^2\right)
+ -(\tr U)Z\alpha+\frac{(Z\alpha)^2-(Z\beta)^\top q(Z\beta)}{\alpha}
+ \right].\label{eq:gravity}
+\end{align}
+The final line is the additional quadratic difference term of this
+Hamiltonian. In matter expressions identify a real pair with a complex
+number and use the real Euclidean inner product. For $\sigma=\pm1$,
+$\ell=\sigma h$, let $A_\sigma,E_\sigma$ be the $x$ link data at the
+current site for $+$ and at its predecessor for $-$. With $u_\sigma$
+denoting a neighbor in the direction $\sigma$, take
+\[
+ W_x=\frac{e^{2\mathrm i\ell A_\sigma}\phi_\sigma-\phi}{\ell},\quad
+ W_y=\frac{e^{2\mathrm i\ell A_y}\phi-\phi}{\ell},\quad
+ F=\frac{\sin(2\ell((A_y)_\sigma-A_y))}{2h^2}.
+\]
+Thus $A_\sigma$ inside the exponential is the selected link, while
+$(A_y)_\sigma$ in $F$ denotes a neighbor's transverse value.
+With $\mathcal E=(E_\sigma,E^y,0)$ and $W_z=0$ put
+\begin{align}
+ H_\sigma={}&\frac{\alpha}{2}\left[
+ \frac{\mathcal E^\top q\mathcal E+\abs p^2}{v}
+ +v\left(F^2/d+Q^{ij}\langle W_i,W_j\rangle+\abs\phi^2\right)\right]
+ \notag\\
+ &+\beta^x(E^y F+\langle p,W_x\rangle)
+ +\beta^y(\langle p,W_y\rangle-E_\sigma F).\label{eq:matter}
+\end{align}
+The code differentiates the unweighted sum over sites of
+$H_g+(H_++H_-)/2$. The configuration rate is the momentum gradient,
+and the momentum rate the negative configuration gradient, with a
+factor $1/2$ on both $xy$ entries because the tensor pairing counts
+each twice. This defines $\field$. A local summand uses only three
+consecutive sites. Differentiating and scattering back to every
+participating variable gives five periodic block diagonals for
+$\field'$. Automatic differentiation of the same expression supplies
+both ordinary and interval derivatives. This shared source reduces
+transcription differences and can propagate a shared equation error.
+
+\subsection{The observed increment}
+Group entries of the increment $z$ as the first seven configuration
+entries $X$, their partners $P$, and the remaining eight matter
+entries $m$. Let $\norm{X}_*^2=\sum_{a=1}^7X_a^2+X_4^2$ and
+likewise for $P$. Write $\delta_+u_i=(u_{i+1}-u_i)/h$. Then
+\begin{equation}\label{eq:J}
+ D_h(z)=\max_i\max\left\{
+ \norm{X_i}_*,\norm{P_i}_*,\norm{DX_i}_*,\norm{ZX_i}_*,
+ \norm{m_i}_\infty,\norm{\delta_+\phi_i}_\infty,
+ \abs{\delta_+ A_{y,i}}\right\}.
+\end{equation}
+The last two slots are ordinary differences of the increment, without
+a link rotation or sine. The maximum over sites makes the opposite
+orientations redundant. This simplification is special to a spatial
+maximum. In the observation RMS used for comparisons we first take
+the sitewise maximum with \emph{both} directions for the two difference
+slots, including the preceding $A_x,E^x$ and neighboring scalar values
+in the matter maximum. We then square, average over the $L$ sites and
+take a square root. This differs from field RMS, which averages the
+squared entries over all $22L$ coordinates.
+
+\section{Proposals, rejection and restarts}\label{sec:proposal}
+At a stored input $a$ the program starts at $\Delta=0$. With
+$m=a+\Delta/2$, a refreshed Newton correction $v$ solves
+\[
+ [I-k\field'(m)/2]v=k\field(m)-\Delta,\qquad
+ \Delta\gets\Delta+v .
+\]
+An undamped modified Newton iteration reuses the factored matrix,
+refreshing every fourth iteration (starting at zero) or when
+the new residual exceeds $0.8$ times its predecessor. The ordering
+$0,L-1,1,L-2,\ldots$ puts second neighbors at most four blocks
+apart. The scalar half-bandwidth is at most $5\cdot22-1=109$.
+A failed linear solve, an invalid intermediate metric or lapse,
+or failure within 18 corrections blocks that proposal.
+
+The increment residual must satisfy
+\begin{equation}\label{eq:tol}
+ \norm{\Delta-k\field(a+\Delta/2)}_\infty\le
+ \epsilon_h(k):=3\cdot10^{-14}+8\cdot2^{-52}(1+k/h^2).
+\end{equation}
+This is an empirical tolerance allowing for arithmetic on the
+difference stencil. After at least one correction, the program stores
+$c=\operatorname{fl}(a+\Delta)$ in a separate buffer. It checks the
+domain and independently evaluates $\norm{R(a,c;k)}_\infty$ with the
+same tolerance in binary64. These two evaluations need not agree.
+For $L=8$, $q=10^6 I$, $\pi=-I$, $\alpha=1$, all other entries
+zero and $k=10^{-9}$, the increment residual was $4.24\cdot10^{-22}$.
+The pair residual was $7.61\cdot10^{-12}$ against
+$3.18\cdot10^{-14}$ allowed, despite a jump less than
+$2\cdot10^{-6}$ of the budget. The pair check rejects it.
+
+For stored pairs the seven maxima in \eqref{eq:J} are formed by
+checking exact representability of every entry as an integer times
+$2^{-256}$ and accumulating integer squares. Let $u$ be the largest
+squared direct slot and $v$ the largest squared difference slot with
+$1/h^2$ omitted, retaining the factors $1/4$ in $D,Z$. For
+$w(h)=\max(u,v/h^2)-k$ the decision is $w(h)\le0$ or $w(h)^2\le h$.
+Since $w$ is nonincreasing, one may prove acceptance at the lower
+bound on $h$ or rejection at its upper bound. Alternating sums in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ provide the rational brackets.
+An inadequate dyadic scale or inconclusive comparison gives an
+undecided result. A printed floating-point ratio never resolves a tie.
+
+In \code{stop} mode the solver advances only after the pair, domain
+and stored-increment checks. In \code{retry} mode a rejection or
+Newton failure triggers a fresh attempt from the identical input bytes
+with $N$ doubled and $T$ unchanged. Arithmetic uncertainty stops this
+mode. The default limit is four restarts. The separate interval mode
+may also restart after an inconclusive inclusion when given a positive
+retry budget. It defaults to none. Each completed attempt is uniform
+in time. In all modes, a failed prefix is excluded from final-state
+statistics. The reference integration takes no part in any decision.
+
+\section{From numerical pairs to exact reduced paths}\label{sec:proof}
+All enclosures below refer to real arithmetic applied to
+\eqref{eq:R} for the reduced vector field. An upper bound on the
+residual in the preceding section is insufficient for this purpose.
+In particular, after the first step, the true input is itself
+uncertain.
+
+\subsection{A uniform correction test}
+Let $X$ and $Y$ now denote closed balls with centers $a,c$ and radii
+$e_0,r\ge0$, respectively, in a finite-dimensional real normed space.
+Take $\field$ continuously differentiable in a neighborhood of
+$(X+Y)/2$. Require the balls and all midpoints to satisfy the domain
+checks for an admissible trajectory. Let $A$ be a fixed square matrix,
+$G=k\field'/2$, and define $P_x(y)=y-A R(x,y;k)$. For all midpoints
+compute bounds
+\[
+ d_0\ge\norm{A R(a,c;k)},\qquad
+ b\ge\sup\norm{A(I+G)},\qquad
+ q_0\ge\sup\norm{I-A+AG}.
+\]
+Each matrix norm is induced by the indicated vector norm.
+
+\begin{prop}\label{p:box}
+If $q_0<1$ and $d_0+b e_0+q_0 r\le r$, then for each $x\in X$
+there is exactly one $y(x)\in Y$ solving $R(x,y;k)=0$.
+Its distance from $c$ is at most $(d_0+b e_0)/(1-q_0)$.
+The Lipschitz constant of $y$ on $X$ is at most $b/(1-q_0)$.
+\end{prop}
+\begin{proof}
+The derivatives of $P_x$ with respect to input and output are
+$A(I+G)$ and $I-A+AG$. Integration along segments shows that
+$\norm{P_x(y)-c}\le d_0+b e_0+q_0\norm{y-c}$ and that $P_x$
+is a contraction on $Y$. The closed ball is complete and maps
+into itself. Moreover, $A(I-G)$ lies within operator distance
+$q_0$ of $I$, so is invertible. This makes $A$ invertible in
+finite dimension, hence a fixed point solves the equation. At that
+fixed point the first inequality gives the distance bound.
+Two inputs give output difference bounded by $b$ times the
+input difference plus $q_0$ times the output difference.
+\end{proof}
+
+A componentwise form avoids forcing a common radius on all entries.
+Write $X=a+[-E,E]$ for an input box and $Y_*=c+[-r_*,r_*]$
+for an outer output box. Absolute values and inequalities below are
+entrywise. Using interval bounds on $(X+Y_*)/2$, construct
+\[
+ a_0\ge |A R(a,c;k)|+\big(\sup|A(I+G)|\big) E,\qquad
+ C\ge\sup|I-A+AG|.
+\]
+A positive vector $u$ suffices if
+\begin{equation}\label{eq:vector}
+ u\le r_*,\qquad a_0+Cu\le u,\qquad
+ \gamma=\max_i (Cu)_i/u_i<1.
+\end{equation}
+Indeed, segment integration gives the second inequality as the
+self-map test for $c+[-u,u]$. The last is a contraction in
+$\norm v_u=\max_i |v_i|/u_i$. The existence and uniqueness argument
+applies on this inner box. It makes no uniqueness assertion on the
+whole outer box. In a fieldwise variant we use one unknown radius per
+field across all sites. Absolute coefficients are summed by field,
+with the tests still required for every individual row.
+
+\subsection{Accounting for the increment and the entire history}
+The functional $D_h$ is a maximum of norms of linear observations.
+Consequently
+\begin{equation}\label{eq:transfer}
+ \abs{D_h(y-x)-D_h(c-a)}\le D_h(y-c)+D_h(x-a).
+\end{equation}
+For an error bounded by field radii $u$ (take their maxima over sites),
+write $X_u,P_u$ for the two $*$-norms of the corresponding radii.
+The seven slot errors are bounded in order by
+\[
+ X_u,\quad P_u,\quad X_u/h,\quad 2X_u/h,\quad
+ \max u_{\rm matter},\quad 2\max(u_{\phi_1},u_{\phi_2})/h,\quad
+ 2u_{A_y}/h .
+\]
+The two factors for $D,Z$ follow by summing absolute coefficients.
+Adding input and output bounds to the corresponding center slots
+before maximizing can be much tighter than adding separate maxima.
+A single slot, decreased by both errors, can also certify a violation.
+If neither comparison is conclusive we withhold acceptance.
+
+Begin with a box containing the exact projected seed. If each
+correction test works for \emph{every} input of the previous box,
+the exact output becomes a valid input at the next step. Induction
+gives one consistent exact path, unique among paths staying in the
+boxes from that seed. If each transfer test passes, this path is
+accepted. For scalar propagation, writing $g_j=b_j/(1-q_j)$,
+$t_j=d_j/(1-q_j)$, the unrounded recurrence
+$e_{j+1}=g_j e_j+t_j$ expands to
+\[
+ e_m=e_0\prod_{j<m}g_j+
+       \sum_{i<m} t_i\prod_{i<j<m}g_j.
+\]
+Actual updates must round outward and account for changes of norm.
+Resetting $e_j$ to zero at each stored center destroys the argument.
+
+\subsection{Excluding other accepted solutions}\label{sec:narrow}
+The local test is deliberately independent of the following test.
+In the reduced coordinates $\norm z_\infty\le D_h(z)$.
+For an input box $X$, take a componentwise enclosure $[f_h]$ and set
+\begin{equation}\label{eq:narrow}
+ B_0=X+[-b_h(k),b_h(k)]^{22L},\qquad
+ B_{j+1}= B_j\cap\left(X+k[f_h]((X+B_j)/2)\right).
+\end{equation}
+The same construction applies with ten coordinates in the diagonal
+experiment. These auxiliary sets may include inadmissible endpoints.
+The interval field must cover the midpoints it uses, including
+positive metric and lapse where required.
+
+\begin{prop}\label{p:isol}
+Assume the inclusions in \eqref{eq:narrow} are valid. If on
+$(X+B_m)/2$ the field is continuously differentiable with
+$\sup\norm{k\field'/2}<1$ in a single induced norm, then for any
+\emph{fixed} $x\in X$ there is at most one accepted root in the
+sector. Combined with the local path and margin tests at every
+step this implies uniqueness of all accepted prefixes from the seed
+in that sector.
+\end{prop}
+\begin{proof}
+Every accepted root belongs to $B_0$. Its equation places it in
+$B_{j+1}$ whenever it belongs to $B_j$. Two such roots for the same
+input differ by $k$ times the difference of the field at their
+midpoints. Integrating between those midpoints bounds their
+distance by a factor strictly below one times itself. Applying this
+at the first index of disagreement rules out branching of an
+accepted prefix.
+\end{proof}
+Neither contraction on $B_0$ nor a self-map property of $B_m$ is
+needed. The latter observation is precisely why existence requires
+separate evidence. The spatial code intersects up to 20 times and
+can stop when unchanged or when the largest width is below $10^{-8}$.
+The final derivative check uses the weighted maximum norm with
+$w$ defined below for the spatial test, and the unweighted maximum
+norm for the diagonal test.
+
+\section{Implementation and assurance}\label{sec:arith}
+\subsection{Choosing the preconditioner}
+For the small spatial certificates use $A=I$ and independent radii
+per coordinate. We weight the first eleven entries by the binary64
+value of $\min(0.08,2\pi/L)$ and the remaining eleven by one,
+forming $w$. The basic outer radius is $w\max(10^{-9},10e)$ with
+$e$ an upper bound for the old error in $\norm{\cdot}_w$.
+In the contraction search the code starts with the forcing enlarged
+by $10^{-25}$ and tries inflated fixed-point updates
+$1.001(a_0+Cu)+10^{-25}$, up to 160 sweeps. The heuristic iterates
+are not the proof. A successful candidate must pass all inequalities
+in \eqref{eq:vector} with outward arithmetic.
+
+For larger steps approximate rows of $(I-G)^{-1}$ at the nominal
+midpoint by solving transposed problems on cyclic windows of $2s+1$
+sites, retaining the central block rows. The window radius $s$ here
+is unrelated to the lapse momentum. The candidate $A$ is interpreted
+as a matrix of fixed dyadics. Its product with the \emph{full} interval
+$G$ requires two additional sites on either side of the window.
+The check uses $2s+5\le L$ and includes the fringe and wraparound.
+It forms both $I-A+AG$ and $A+AG$. An inaccurate inverse can prevent
+inclusion, but does not invalidate a successful product check.
+
+In the wide run the initial choice is $s=8$ with fieldwise radii and
+outer vector $w\max(10^{-8},20e)$. When weighted input uncertainty
+exceeds $10^{-4}$ the run uses $s=12$ and an outer vector with entries
+$\max(20E_j,3ew_j,10^{-8}w_j)$ using field maxima $E_j$ and the
+nominal weighted uncertainty in the shape choice. The actual
+outer box is checked afresh. Late steps use the separate seven
+margins in \eqref{eq:transfer}. The threshold and shape were selected
+on this same example. With $d=22$ the storage for bands and window
+rows scales as $O(L(s+1)d^2)$, with additional dense local workspace.
+The dense solves cost $O(L((2s+1)d)^3)$ operations. There is no
+demonstrated bound on $s$ independent of $k/h$.
+
+\subsection{Arithmetic assumptions}
+For projection and diagonal checks, intervals have integer endpoints
+scaled by $2^{-224}$ with outward division and integer square roots.
+Projection uses Taylor polynomials through degree 72 with remainder
+$7^{73}/73!$ for argument magnitude at most seven. For spatial field
+and derivative enclosures the C++ code moves rounded binary64 bounds
+outward using \code{nextafter}, checks square-root bounds by squaring,
+and evaluates trigonometric polynomials through degree 32 with
+$4^{33}/33!<10^{-17}$ for argument magnitude at most four.
+The enclosure of $2\pi$ is compared with rational Machin bounds.
+It assumes IEEE round-to-nearest operations and gradual underflow.
+The interval routines check rounding mode and a subnormal sentinel.
+Contraction of operations and fast-math optimizations are disabled.
+Invalid domains and overflow can prevent certification.
+These measures do not verify the compiler, elementary operations,
+automatic differentiation, index arithmetic or floating-point
+environment. The numerical claims are computer-assisted results
+conditional on these implementations and the stated hypotheses.
+
+\subsection{What Lean checks}\label{sec:lean}
+Seven theorems in \code{Validation.lean} and two in
+\code{Isolation.lean} accompany the calculation. \code{enclosure}
+uses a complete metric space, a closed ball, an asserted Lipschitz
+constant below one, the center defect and inclusion inequalities.
+\code{validated_step} further requires the jump allowances,
+differentiability of the Hamiltonian on the relevant midpoints and
+the implication from fixed point to the exact equation.
+\code{chart_step} discharges the last implication for a bijective
+chart onto phase space and a zero-preserving injective correction.
+A reduction to a symmetry sector does not itself give that bijection.
+\code{chain} and \code{accepted_chain} compose uniform advance
+hypotheses. \code{narrow_unique} needs an injective encoding on
+the given sector, initial coverage, the implication from update to fixed point,
+enclosures preserving all candidates and the final contraction.
+\code{prefix_unique} assumes one full accepted path and the
+corresponding one-step uniqueness along it.
+
+For completeness, \code{propagate} treats a distinct comparison
+argument. For $c>0$, $D_0\ge0$, $0\le k_i D_0<c$, $k_i\ge0$,
+$cF_i\le E_i$, $E_0\le c v_0$ and
+\[
+ E_{i+1}-E_i\le k_i D_0(F_i+F_{i+1}+M_i)
+\]
+one moves the $E_{i+1}$ term to the left and inducts to obtain
+\[
+ F_i\le v_i,\qquad
+ v_{i+1}=\frac{(c+k_iD_0)v_i+k_iD_0 M_i}{c-k_iD_0}.
+\]
+In \code{variable_energy}, $F_i$ is the sum of squared observations
+of the error, with $v_0=B F_0/c$. The theorem requires a common
+region with positive metric and timelike chart, nonzero $\kappa,e$,
+a nonnegative reference bound, commuting shifts, sufficiently small
+nonzero spacing, both paths inside the region, an exact update path
+and the prescribed \code{Compare} hypotheses at each step.
+It supplies existential constants. It neither evaluates them for
+these data nor implements variable step control.
+
+Only the 1,242 predecessor sources in this replay are matched to
+the companion's Lean snapshot at commit
+\code{31ed91ce907858c36e4a1f4197482e5f7745505f}.
+Two clean local builds of those modules gave identical research
+objects and 16,375 logical constants each. Both passed the revised
+reader checks. Adding \code{Validation} and \code{Isolation} in a separate check
+gave 16,396 logical constants after ten runtime exclusions in each
+1,244-module Lean 4.31.0 replay. The staged replay counted 155
+repeated theorem entries with matching types. The replay using one
+clean build counted 154. One generated theorem accounts for the
+difference. All nine axiom reports list only \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. No Lean proof connects
+the arrays, interval code or computed bounds to the full \code{Phase}
+representation.
+
+\section{Homogeneous controls}\label{sec:diag}
+\subsection{Multiple roots at fixed input}
+We first separate actual root multiplicity from solver error.
+This experiment uses $(\kappa,e,\mu)=(3,1,1/2)$ and ten variables
+$(q_i,\pi_i,\alpha,s,\phi,p)$ with $i=1,2,3$ on the two triples.
+All spatial differences vanish. The fixed input is
+$(1,1,1,-1/3,-1/3,-1/3,1,0,2,0)$. For clarity the equations used
+here can be specified by
+\begin{align*}
+ v&=\sqrt{q_1q_2q_3},\quad a_i=\kappa(q_i\pi_i+\alpha s/2)/v,\quad
+ \theta=-\tfrac12\sum_i a_i,\quad H_i=a_i+\theta,\quad
+ g=\kappa\alpha^3s/v,\\
+ \dot q_i&=2\alpha q_i H_i,\qquad
+ \dot\alpha=\alpha^2\theta+g,\qquad \dot\phi=\alpha p/v,\\
+ K&=\alpha v(\textstyle\sum_i H_i^2-\theta^2)/\kappa,\qquad
+ U=vg^2/(2\kappa\alpha^3),\quad V=v\dot\phi^2/(2\alpha),\quad
+ W=\alpha v\mu^2\phi^2/2,\\
+ \dot\pi_i&=(K+U+V-W)/(2q_i)-2\alpha\pi_iH_i,\\
+ \dot s&=-(K+3U+V+W)/\alpha-s\alpha\theta,\qquad
+ \dot p=-\alpha v\mu^2\phi.
+\end{align*}
+The dotted expressions define the field at the midpoint. The four
+surviving jump slots are the Euclidean norms on the two four-entry
+groups $(q_i,\alpha),(\pi_i,s)$ and the absolute scalar and scalar
+momentum increments. Only the budget depends on $L$.
+
+Candidate generation uses sign brackets for an isotropic reduction.
+With $z$ equal to $k/2$ times the midpoint lapse, $d=1-k/(2z)$,
+$t=1+z^2/4$, solve
+\begin{align*}
+ b&=2\left[\sqrt{(2d+1)^2+d^2+2d/3+z^2/t}-(2d+1)\right],\\
+ 0&=d^2/2+2d/3-3db/4+z^2(z^2/4-1/2)/t^2-z\sqrt{1-b}.
+\end{align*}
+At $k=1/100$ use brackets $[0.31k,0.3125k]$,
+$[k/2,k(1+2k)/2]$, $[1/2,1]$ and $[1,3/2]$. At $3/8$ use
+the first bracket and $[1.47,1.49]$. Bisection and reconstruction
+produce centers only. Applying Proposition~\ref{p:box} to all ten
+equations in the maximum norm, with input fixed and outer radius
+rounded up from $10^{-32}$, gives Table~\ref{t:roots}. The lapse
+intervals are disjoint. The separate formal results
+\code{four_updates} and \code{two_updates} in
+\code{DiagMultiplicity.lean} give multiplicity in the full lattice
+for $0<k\le1/100$ and $k=3/8$, respectively. Those declarations
+belong to the earlier multiplicity proof, outside the 1,242-module
+regularity closure.
+
+\begin{table}[htbp]\centering
+\caption{Diagonal roots at $L=128$. Lapses are approximate endpoint
+values. Residual and contraction bounds round up. The last column
+tests the enclosed root.}\label{t:roots}
+\begin{tabular}{rrrrl}\toprule
+$k$ & Lapse & $\norm{R}_\infty$ at center & $q_0$ & Jump\\\midrule
+$1/100$&0.248898&$6.10\cdot10^{-63}$&$5.22\cdot10^{-13}$&above\\
+&1.015229&$4.83\cdot10^{-67}$&$1.86\cdot10^{-16}$&within\\
+&342.229644&$2.42\cdot10^{-63}$&$1.39\cdot10^{-12}$&above\\
+&523.079803&$1.01\cdot10^{-61}$&$5.13\cdot10^{-12}$&above\\
+$3/8$&0.248885&$2.30\cdot10^{-64}$&$1.31\cdot10^{-13}$&above\\
+&14.790151&$1.57\cdot10^{-64}$&$8.55\cdot10^{-14}$&above\\\bottomrule
+\end{tabular}
+\end{table}
+
+At $1/100$ narrowing excludes any other accepted diagonal root at
+$L=128$. At $3/8$ undamped Newton lost the positive domain and
+narrowing remained inconclusive. The two enclosed roots there do not
+settle the number of roots or exclude an accepted one. A sign reversal
+in the mixed slicing term gave residual about $1.06\cdot10^{-65}$
+for the changed equation and a permissible jump, yet a residual about
+$0.02956$ for the intended equation. Inclusion at radius $10^{-12}$
+failed. In a separate positive control, propagating errors through
+32 rounded endpoints at $k=0.01$ gave final maximum error at most
+$1.068\cdot10^{-13}$ relative to the diagonal discrete path.
+
+\subsection{A continuous branch can fail the test}
+\begin{result}\label{res:continuation}
+For the diagonal input above and $L=8192$, a positive continuous
+graph of midpoint roots from $k=0$ to $3/20$ satisfies the increment
+test at $1/10$ and violates it at $3/20$.
+\end{result}
+\begin{proof}[Certificate argument]
+Cover $[0,3/20]$ by 30 intervals of width $1/200$. On each, use
+one center and one approximate inverse, enclosing $k$ over the whole
+interval in the residual and derivative. In balls of radius rounded up
+from $0.015$ the records give $q_0<0.436$ and fixed-point distance
+below $0.01263$. Uniform contraction implies continuity in the parameter
+by bounding the displacement by the change of the map at the previous
+fixed point divided by $1-q_0$. Each of the 31 endpoint enclosures
+(radius rounded up from $10^{-20}$) lies in every incident ball.
+Uniqueness therefore joins the graphs, and $k=0$ forces $y=x$.
+The jumps at the two test nodes are approximately $0.2671135$ and
+$0.4404565$ versus budgets $0.3573438$ and $0.4215384$.
+The decisions compare interval bounds on the squares.
+\end{proof}
+This is a finite-step limitation of the criterion. It also cautions
+against interpreting a rejected Newton proposal as evidence of a
+jump between branches.
+
+\section{Spatial certificates and failures}\label{sec:certs}
+\begin{result}\label{res:small}
+For the projected magnetic data of Section~\ref{sec:model}, at
+$(L,N)=(128,32)$ and $(256,32)$, the reduced system has exactly
+one accepted trajectory up to $T=1/25$, with all accepted prefixes
+agreeing. This is a statement for the fixed seed in the 22-field
+sector only.
+\end{result}
+\begin{proof}[Certificate argument]
+For each of 32 steps the componentwise test with $A=I$ provides
+an enclosure and the jump margin. The initial weighted errors are
+at most $1.270\cdot10^{-14}$ and $2.539\cdot10^{-14}$.
+The narrowing test at the same input box yields the bounds in
+Table~\ref{t:small}. The hashes of successive centers and radii
+connect the steps. Apply Propositions~\ref{p:box} and \ref{p:isol}
+with the componentwise version of \eqref{eq:vector}.
+\end{proof}
+\begin{table}[htbp]\centering
+\caption{Maximal bounds over 32 steps, rounded outwards.
+$\gamma$ controls the local enclosure. $q_B$ controls competitors
+after narrowing. The radius is the largest final component radius.
+Times cover the original complete call in seconds.}\label{t:small}
+\begin{tabular}{rrrrrrr}\toprule
+$L$ & $\gamma\le$ & $q_B\le$ & Jump $\le$ & Budget $\ge$ & Radius $\le$ & Time\\\midrule
+128 &0.177&0.340&0.027127&0.472024&$1.855\cdot10^{-11}$&8.58\\
+256 &0.276&0.651&0.027127&0.397384&$1.074\cdot10^{-9}$&18.93\\\bottomrule
+\end{tabular}
+\end{table}
+
+Narrowing took 14--16 intersections on the first grid and 20 on
+the second. The same procedure stopped at the first step for $32/1$,
+$64/4$ and $128/4$, after two completed steps for $32/4$, and after
+ten for $256/16$. Here and below $L/N$ labels a run, not a ratio.
+At $128/4$ all four local inclusions succeed in a separate run. A
+failure to exclude competitors is compatible with local success.
+
+\begin{result}\label{res:large}
+At $8192/8$, $k=1/200$ and $k/h\simeq6.52$, the exact projected
+input admits an accepted trajectory through the eight certified boxes.
+It is unique within those boxes. Uniqueness among all accepted
+reduced trajectories remains untested by this successful run.
+\end{result}
+\begin{proof}[Certificate argument]
+There are $180{,}224$ unknowns at each step. The sparse products and
+fieldwise tests \eqref{eq:vector} supply Table~\ref{t:large}.
+At all steps $b_h(k)>0.180816$. Every row thus provides a strict
+contraction and a positive jump margin. The initial projection
+enclosure and consecutive input/output box identities allow the
+path argument of Section~\ref{sec:proof}. No test on the entire
+increment box is used.
+\end{proof}
+\begin{table}[htbp]\centering
+\caption{The successful $8192/8$ run. All upper bounds round outwards.
+The first six jumps use a common error allowance, the last two use
+separate slot allowances. $u$ denotes absolute component radii.}
+\label{t:large}
+\begin{tabular}{rrrrr}\toprule
+Step & $s$ & $\gamma\le$ & Jump $\le$ & $\max u\le$\\\midrule
+1&8&0.738&0.105074&$1.976\cdot10^{-10}$\\
+2&8&0.476&0.096318&$3.073\cdot10^{-9}$\\
+3&8&0.489&0.088357&$3.722\cdot10^{-8}$\\
+4&8&0.501&0.081127&$4.973\cdot10^{-7}$\\
+5&8&0.511&0.074638&$6.629\cdot10^{-6}$\\
+6&8&0.523&0.069841&$9.219\cdot10^{-5}$\\
+7&12&0.239&0.063118&$9.302\cdot10^{-4}$\\
+8&12&0.557&0.100448&$0.012234$\\\bottomrule
+\end{tabular}
+\end{table}
+
+At the final step the largest radius is on the lapse momentum.
+The largest observed error bound, $0.09391$, arises in the $Z$
+slot and is an upper bound on the spatial maximum for the error
+of the stored endpoint relative to the exact discrete endpoint.
+It is also an upper bound on the corresponding observation RMS.
+It gives no useful resolution of the much smaller discrepancy with
+the continuum reference below.
+
+The failures help explain the algorithm. In a scalar Picard test at
+$512/512$, weighting reduced the first-step contraction estimate from
+about $2.86$ to $0.0403$, whereas at $128/4$ the weighted estimate
+was about $1.59$. At $128/32$, component radii improved the final
+weighted enclosure from about $8.75\cdot10^{-7}$ to
+$1.86\cdot10^{-11}$. At $256/4$ the component test failed on the
+first step. A radius-six inverse window with weights then completed
+the run, while the unweighted final inclusion failed.
+
+At $8192/8$ the first window attempt was contractive but required
+more than the tested radius $10^{-9}$. Recomputing on larger boxes
+with a scalar radius certified two steps. The third needed about
+$8.204\cdot10^{-6}$ against $3.285\cdot10^{-6}$ tested.
+With 22 field radii and $s=8$ the eighth step failed even after
+a change of box shape. Increasing $s$ for steps seven and eight
+succeeded in a split run, followed by a fresh run from the projection
+using the stated switch. The latter took $442.80$ seconds for the
+step loop, excluding initial projection bounding, with peak process
+memory $2843.11$ MiB. The corresponding unfiltered solve took
+$13.49$--$14.63$ seconds over the three recorded baseline runs.
+Search and failed attempts are additional costs.
+
+\section{Numerical effectiveness}\label{sec:accuracy}
+\subsection{Comparison protocol}
+The unfiltered solver ran 37 distinct $(L,N)$ pairs,
+$32\le L\le8192$, selected by the spatial, temporal, joint and
+auxiliary sweeps in \code{evolve.py}. The experiment includes
+$k/h$ from about $0.00159$ to $52.15$. After each run we compared
+the endpoint with a separate geometric ADM evolution using Fourier
+derivatives at 128 sites and 512 fourth-order Runge--Kutta steps.
+It was resampled with the link conventions of Section~\ref{sec:model}.
+Changing the reference to 192 sites or 1,024 steps separately changed
+endpoint components by less than $2.28\cdot10^{-13}$.
+This tests consistency. It gives no interval bound on the continuous
+solution. Separate site diagnostics evaluate the scalar density
+$\mathcal H$, the gauge-covariant momentum density vector
+$\mathcal M$, and the Gauss expression $\mathcal G$.
+
+Of 1,017 distinct baseline pairs, 721 had a larger stored-pair
+residual than increment residual. All met both numerical tolerances.
+Nine failed the jump check, all through the $X$ slot, including
+two pairs in $8192/2$. Online stopping completed 29 runs and halted
+the other eight at their first proposal. Thus a test of every
+unfiltered pair and a count of online rejections answer different
+questions.
+
+\begin{table}[htbp]\centering
+\caption{Unfiltered $L=8192$ sweep. The ratio is the largest stored
+jump divided by the budget across all steps. The other columns
+are endpoint diagnostics. The momentum maximum uses Euclidean
+length. Entries here and in Table~\ref{t:matched} are measurements.}
+\label{t:sweep}
+\begin{tabular}{rrrrrr}\toprule
+$N$&Ratio&Obs.\ RMS&$\max|\mathcal H|$&$\max|\mathcal M|$&$\max|\mathcal G|$\\\midrule
+1&2.487&$9.378\cdot10^{-3}$&$1.242\cdot10^{-1}$&$1.366\cdot10^{-3}$&$3.302\cdot10^{-13}$\\
+2&1.707&$2.278\cdot10^{-3}$&$2.962\cdot10^{-2}$&$3.321\cdot10^{-4}$&$5.427\cdot10^{-13}$\\
+4&1.038&$5.652\cdot10^{-4}$&$7.304\cdot10^{-3}$&$8.239\cdot10^{-5}$&$1.545\cdot10^{-12}$\\
+8&0.581&$1.411\cdot10^{-4}$&$1.816\cdot10^{-3}$&$2.062\cdot10^{-5}$&$1.043\cdot10^{-12}$\\
+16&0.309&$3.529\cdot10^{-5}$&$4.496\cdot10^{-4}$&$5.287\cdot10^{-6}$&$1.790\cdot10^{-12}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The scalar and momentum diagnostics in Table~\ref{t:sweep} are
+pointwise numerical measurements. The companion theorem controls
+fixed smooth gravitational tests and propagates Gauss exactly at
+time nodes in exact arithmetic. Neither conclusion turns these
+binary64 measurements into rigorous pointwise error bounds.
+For example at $L=256$ from $N=4$ to $128$, observation RMS fell
+from $0.000637$ to $0.000194$ while scalar-constraint RMS rose from
+$0.000726$ to $0.00260$.
+
+For an illustrative tolerance of $10^{-3}$ in final observation RMS,
+eight of the 29 completed online runs missed the tolerance.
+At $32/1$ the ratio was $0.931$ and error $0.01738$. Conversely the
+unfiltered $8192/4$ result passed this accuracy threshold but failed
+the jump test. Nothing in these magnetic data establishes that
+Newton actually switched branches.
+
+\subsection{What restarts recovered}
+In the eight interrupted runs a global restart succeeded at $2N$ in
+five cases, $4N$ in two, and $8N$ in one. Each final stored state
+agreed byte for byte with a direct solve at the final $N$. The
+preassigned alternative of just doubling $N$ therefore matched
+five of eight. For $128/1$, a separate weighted window calculation
+with $s=8$ located a genuine discrete root with jump $>0.64705$
+against budget about $0.51143$. The restart at $128/2$ validated both
+steps with maximum final component radius at most
+$3.658\cdot10^{-12}$. Its observation discrepancy was still $0.002567$.
+
+\begin{table}[htbp]\centering
+\caption{Retrospective comparison matching attempted steps.
+$N_0$ is the starting count and $N_f$ the final one. $W$ counts
+all attempted steps, including rejected proposals. A plain run
+uses $W$ equal steps. Errors are endpoint observation RMS.}
+\label{t:matched}
+\begin{tabular}{rrrrrr}\toprule
+$L$&$N_0$&$N_f$&$W$&Restart&Plain\\\midrule
+128&1&2&3&0.002567&0.001392\\
+256&1&2&3&0.002335&0.001070\\
+512&1&4&6&0.0005793&0.0002665\\
+512&2&4&5&0.0005793&0.0003762\\
+2048&2&4&5&0.0005659&0.0003622\\
+8192&1&8&11&0.0001411&0.00007461\\
+8192&2&8&10&0.0001411&0.00009028\\
+8192&4&8&9&0.0001411&0.0001115\\\bottomrule
+\end{tabular}
+\end{table}
+
+The plain runs had smaller error in every matched comparison
+(Table~\ref{t:matched}). Totals were 198 iterations and 70
+factorizations against 233 and 77 for restarts. Elapsed times were
+43.79 and 69.69 seconds, respectively, including 14.99 seconds of
+abandoned attempts for restarts. These are single-machine measurements
+under background load. Timings include solver launch and I/O or online
+control as appropriate and exclude final diagnostic work. The budget
+was matched retrospectively by step count, with neither equal elapsed
+time nor equal work per step. The comparisons share initial data and
+several share final states. They provide no evidence that restarts
+improve accuracy at matched work. Their demonstrated use is to
+complete runs under an explicit acceptance policy.
+
+\section{Reproducibility and sensitivity checks}\label{sec:repro}
+The accompanying computational supplement includes the frozen
+source files, records, Lean additions, a digest manifest and a
+driver that runs in a fresh directory. It does not vendor external
+libraries. The recorded environment was macOS 26.6.2 on arm64,
+Apple clang 21, C++17, Accelerate, Python 3.12.16 and NumPy 2.3.5,
+with numerical library thread counts set to one. The optional Linux
+LAPACK route is untested here. Exact equality of hashes across
+different compilers and linear algebra libraries is not assumed.
+
+Table~\ref{t:claims} specifies the evidence needed to challenge a
+claim. In the numerical tables, the keys $(L,N,\mathrm{step})$
+deduplicate baseline pairs repeated for comparisons. For the larger
+certificate the separate audit recomputes all seven bounds at every
+step, checks against a six-step prefix followed by two wider windows,
+and verifies centers against a baseline without the online test.
+
+\begin{table}[htbp]\centering\small
+\caption{Claim-to-evidence map. Numerical record names are relative
+to the solver's \code{results/} directory unless otherwise indicated.}
+\label{t:claims}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.60\linewidth}@{}}\toprule
+Claim & Decisive evidence\\\midrule
+Reduced equations and input &
+\code{lattice.hpp} (\code{local}, \code{field}),
+\code{experiment.py} (\code{start}, \code{obs}), \code{spatial.py}
+(\code{seed_bound})\\
+Stored pair and seven slots &
+\code{solver.cpp}, \code{bridge.cpp}, \code{online.py},
+\code{guard.py}, \code{steps.csv} and \code{test_validation.py}\\
+Local zero and path logic &
+\code{Validation.lean}, especially \code{enclosure},
+\code{validated_step}, \code{chart_step}, \code{accepted_chain}\\
+Uniform exclusion and prefixes &
+\code{Isolation.lean}, \code{narrow_unique}, \code{prefix_unique},
+\code{isolate.cpp} and \code{isolate.py}\\
+Separate energy comparison &
+\code{Validation.propagate}, \code{Validation.variable_energy}\\
+Diagonal multiplicity and signs &
+\code{DiagMultiplicity.lean}, \code{homogeneous.json},
+\code{isolate.json}, \code{cubic/solve.py}\\
+Continuous graph and cutoff &
+\code{branch_control.py} and \code{continuation.json}, nodes 20, 30\\
+Small-grid certificates and failures &
+\code{uniqueness.json}, \code{component.json},
+\code{spatial.json}, \code{validated128.json}\\
+Window products and failed enclosures &
+\code{windows.json}, \code{large.json}, \code{large_retry.json},
+\code{field_boxes.json}, \code{tail7_8_21.json}, \code{test_product.py}\\
+Large-grid trajectory &
+\code{validated8192.json} and \code{.npz},
+\code{tail6_12_20.json}, \code{verify_large.py}, \code{slot_bound.py}\\
+Accuracy, costs and restarts &
+\code{runs.csv}, \code{attempts.csv}, \code{matched_steps.csv},
+\code{benchmark.py}, \code{reference/run.py}, \code{diagnostics/site.py}\\\bottomrule
+\end{tabular}
+\end{table}
+
+The sixteen regression tests include chart and scale violations,
+forced nonconvergence, a perturbed pair, a deliberately insufficient
+window strategy, and comparison of selected sparse product rows
+with a full-index integer calculation including a nonzero fringe.
+That comparison still uses the same underlying field. Separately,
+three proof mutations omitting an output allowance, input term or
+defect cost failed Lean checking. These controls demonstrate
+sensitivity to those changes only.
+
+\section{Limitations and conclusions}
+One can certify a real solution near a finite-precision proposal,
+track it through many steps, and sometimes exclude every competing
+accepted update in the chosen sector. The last conclusion requires
+a larger-set argument than the first two. Conversely, an exact root
+may be rejected even on a continuous branch. An increment limit
+should therefore be read as a selection rule whose relevance is
+tied to an analysis of the scheme.
+
+At 8,192 sites the component bounds grow rapidly as absolute
+majorants discard correlations. The final enclosure can verify the
+jump while remaining too broad to validate the measured accuracy.
+No experiment here bounds the error relative to a continuum solution
+rigorously, establishes reliable long-time behavior, tests general
+three-dimensional disturbances, or proves that the solver will
+succeed under arbitrary independent refinement. Within this scope
+the value of the procedure lies in making the accepted equations,
+remaining uncertainty and specific causes of rejection inspectable.
+
+\clearpage\section*{Disclosure on AI Use}
+OpenAI Codex assisted mathematical analysis, implementation, Lean
+proof development, numerical checks, literature searches, drafting
+and editing. Anthropic Claude was consulted on a mathematical
+validation question. Claude and Google Gemini also examined
+excerpts of the companion mathematical work. That assessment did
+not cover this solver or its records. These tools provided no
+external peer review or independent replication.
+The formal and numerical checks and their limits are stated above.
+
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

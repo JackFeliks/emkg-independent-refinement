@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jacek Feliks},pdftitle={Independent Space-Time Refinement and Exact Branch Selection for a Discrete Einstein-Maxwell-Klein-Gordon Hamiltonian}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\rms}{\mathrm{rms}}
+\newcommand{\obs}[1]{\|#1\|_{J,h}}
+\newcommand{\dif}{\Delta}
+\newcommand{\volc}{(2\pi)^3}
+\newcommand{\epsh}{\varepsilon_{h,k}}
+\title{\Large\bfseries Independent Space--Time Refinement and Exact Branch Selection for a Discrete Einstein--Maxwell--Klein--Gordon Hamiltonian}
+\author{Jacek Feliks}
+\date{\small Review version 2 \quad 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An implicit Hamiltonian step can admit several exact solutions even on a fine mesh. We study a periodic three-dimensional, gauge-fixed Einstein--Maxwell--Klein--Gordon discretization in which an endpoint is accepted if it solves the midpoint equations and its largest local observed increment is at most \(\sqrt{\sqrt h+k}\). For smooth admissible constrained data with sufficiently small weighted Fourier norm of the initial gravitational configuration perturbation, we construct a common short-time development. For each fixed positive horizon in that interval and each prescribed Gauss-corrected start of the stated form, an accepted path exists and each reached prefix ending before the final node has a unique accepted successor. The spatial and temporal cutoffs are independent. A second initialization is covered when the initial scalar has unit length. The main estimate bounds a one-site difference of the error against a time-discrete reference by \(O(h^3)\) in spatial root mean square. This yields mesh-independent midpoint bounds, a one-sided uniqueness argument and second-order recovery of spatial derivatives in spatial RMS at the nodes by oriented centering. The observed error on time cells and each fixed smooth test of the gravitational constraints have order \(h^2+k^2\). Discrete Gauss holds exactly at the nodes, with a sitewise \(O(k^2)\) residual on affine time cells. The results are formalized in Lean over the reals and leave the computation of these roots at unrestricted mesh ratios open.
+\end{abstract}
+
+\noindent\textit{Keywords.} Implicit midpoint rule, Hamiltonian evolution, quasilinear waves, constraint propagation, lattice gauge theory, formal verification.
+
+\section{The choice of an implicit solution}\label{sec:intro}
+
+Suppose an implicit method supplies an accurate trajectory on every sufficiently fine grid. A second solution of the same algebraic equations may still be a poor approximation. Even an existence and uniqueness proof in a small ball about a comparison trajectory leaves a practical question. How can one specify the intended branch using just the input, the candidate output and the mesh?
+
+Consider the exact midpoint relation for a spatial Hamiltonian \(H_h\) and its canonical skew form \(\Omega\). For \(k>0\), an input \(x\) and an endpoint \(y\), put
+\begin{align}
+ y-x&=k a,\qquad
+ \Omega(a,w)=dH_h((x+y)/2)[w]\quad\text{for all variations } w,
+ \label{eq:update}\\
+ \mathfrak j_h(x,y)&=\max_j\|J_j(y-x)\|\le b(h,k):=\sqrt{\sqrt h+k}.
+ \label{eq:guard}
+\end{align}
+Here \(J_j\) is the linear observation used by the stencil itself. Its differentiated entries make \eqref{eq:guard} stronger than an increment test on field values alone. All variables and lengths use the dimensionless normalization specified below. We call \eqref{eq:update} an update and the conjunction of \eqref{eq:update} and \eqref{eq:guard} acceptance. There is no tolerance in either relation.
+
+We give a local theorem with two independent cutoffs. The nontrivial passage is from a common error bound for many possible paths to exact agreement of their prefixes. In three space dimensions even a purely spatial \(O(h^2)\) root mean square (RMS) error can concentrate to order \(h^{1/2}\) at one site. Dividing by \(h\) to estimate an edge may then lose regularity. We control a translated error directly and prove a strict improvement of a temporary midpoint bound. Only the resulting path needs that regularity for comparison with all other endpoints in the specified region.
+
+The order of the argument matters. Sections~\ref{sec:model}--\ref{sec:lattice} identify the continuum problem, the discrete variables and the exact law being approximated. Section~\ref{sec:theorem} states the estimates with their quantifiers. The proof separates a spatial comparison at the same time step from recovery of continuum derivatives. We close with examples, limits of the result and an index to the formal proof.
+
+\subsection{Related results and the question of priority}\label{sec:priority}
+
+Brown's extensions of the Arnowitt--Deser--Misner (ADM) Hamiltonian use dynamical lapse and shift and analyze the principal symbol \cite[Secs.~V--VI]{brown}. The gauge and the extra canonical pairs therefore matter when comparing schemes. Richter and Lubich \cite[Secs.~2--5]{rl} study free and constrained symplectic discretizations, with the momentum constraints entering the constrained dynamics. Richter \cite[Secs.~3, 4 and 6--8]{richter} also investigates strongly hyperbolic Hamiltonian systems in reduced numerical tests. Exact preservation of a constraint can depend on changing the update, as in the time-only example of Tsuchiya and Yoneda \cite[Sec.~4, Eq.~(20)]{ty}. High-frequency failures of centered difference norms in numerical relativity are discussed by Calabrese, Hinder and Husa \cite[Sec.~4.2.2, Eq.~(72)]{chh}. Hanot and Hu give an error theorem for a structure-preserving discretization motivated by the \emph{linearized} Einstein equations \cite[Theorem~16]{hh}.
+
+There are strong precedents for the separate analytical ingredients. Kov\'acs and Lubich \cite[Theorem~3.1]{kl} obtain second-order temporal error for implicit midpoint rules under Kato-type hypotheses. Maier \cite[Theorem~4.1, Eq.~(4.4), Sec.~6]{maier} treats the fully discrete quasilinear problem, including the nonlinear solve, under a coupling involving the spatial inverse bound. Gauckler et al.\ \cite[Theorem~3.4]{gauckler} obtain a bound of the form \(C\tau^2+C K^{-2-s}\) with a temporal threshold independent of Fourier resolution \(K\) for filtered trigonometric integration of a quasilinear wave equation. Separate refinement is thus already possible for nonlinear wave problems. Green, Patrick and Spiteri \cite[Secs.~1--2]{green} discuss tracing the solution connected to the zero step. Our criterion is an inequality at a single step and does not assume continuation of an algebraic graph in \(k\).
+
+For Maxwell--Klein--Gordon fields, Christiansen and Scheid \cite[Sec.~3 and Theorem~4.1]{cs} prove convergence by compactness for a constrained spatial discretization. Lattice scalar electrodynamics already has exactly propagated charge \cite[Sec.~II and Appendix~A]{shi}. Midpoint conservation of quadratic invariants is classical \cite[Theorem~2.1]{sanz}. For the gravitational coupling, the tetrad reduction of Pugliese and Valiente Kroon \cite[Sec.~4.12]{pvk} and the asymptotically flat small-data stability theorem of Kauffman and Lindblad \cite[Theorem~1.5]{kauffman} concern different continuum settings. Hyperboloidal EMKG convergence tests \cite[Sec.~IX, Fig.~3]{alvares} and three-dimensional charged boson-star evolutions at a chosen Courant factor \cite[Sec.~II]{jara} address regimes and questions distinct from the present local theorem.
+
+Mechanized convergence analysis extends at least to wave solvers with floating-point error analysis \cite[Secs.~2--4]{boldo}. Quantitative elliptic regularity has also been formalized in Lean \cite[Sec.~2]{armstrong}. The contribution proposed here is specific to the coupled Hamiltonian. It combines a structured correction, a cubic translated-error estimate, selection by \eqref{eq:guard} on all reached prefixes and oriented derivative recovery in the same formal development. We found no exact match in these studies and make no priority claim.
+
+\input{model}
+\input{selection}
+\input{proof}
+\input{evidence}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

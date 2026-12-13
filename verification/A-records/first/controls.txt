@@ -1,0 +1,19 @@
+ACCEPT RegSeedHessian 37f316980ede4519b2af3aa293dde930cb1b4f0de5ebb3cc739cf535475688d8
+REJECT RegSeedHessian 5c6590e368d9d4c8147827fd35e7c17340e8ccc8c51848441be45e39794d5e89 double the Laplacian side of the discrete Hessian identity
+   RegSeedHessian.lean:33:36: error: unsolved goals
+ACCEPT RegGradMove c97c0140c5595ab0ab813b34f75c4bc462a4004864570ea400b6599857674994
+REJECT RegGradMove f6300e4157d97528d7e1ee311b12c80f580377bfc34328883b7e7c316f453b73 weaken control of the mixed derivative by one spatial power
+   RegGradMove.lean:74:78: error: unsolved goals
+ACCEPT RegRefMixed dd12a54d6e544eb8cf856fc08e528dad53ec4a846b0007c6c72b8ccdaed3ffb5
+REJECT RegRefMixed 70f9c3adbd6d212b8fb17a19e8e2e2e989c4894ff23ad095bc6b4f25e746b6cb demand a cubic mixed increment on the comparison
+   RegRefMixed.lean:39:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+ACCEPT RegScatterCost d1956b0c2b4f931fad3e8f1f91a9eab0c58882d4c5f447caf70e627cf921a242
+REJECT RegScatterCost d2caececcee42f9e25789c366e860f11b6547cdf1b89e9c6d0be782c34fc748b omit one layer of the discrete stencil budget
+   RegScatterCost.lean:74:64: error: unsolved goals
+ACCEPT RegSum 90b9e441b7835ceb43d42e09b5794ea0e5a2850566e6fbfdb60a613e93ff69e8
+REJECT RegSum 80948c6bda851f752a74b9401f59df8fc8cf9e9c3482c2818afdb04f128dac13 charge only two of the three coupled residuals
+   RegSum.lean:23:2: error: linarith failed to find a contradiction
+ACCEPT RegSlope ebbe1a4e7bdbb033d199ccaaa1ba02fd9ea092c59209f010bb5e7ae275020852
+REJECT RegSlope 829e08e205cdc91cb41ac94272e6dae175ce14e39837d8a4a8742611d898169b claim another order in the RMS slope estimate
+   RegSlope.lean:43:10: error: Application type mismatch: The argument
+PASS six clean controls and six rejected mutations

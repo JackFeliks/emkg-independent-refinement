@@ -1,0 +1,8 @@
+grid perturbation 0, repair 1, max discrepancies H Mx My 8.2600593e-14 1.46827e-14 2.4424907e-14
+grid perturbation 0, repair 0, max discrepancies H Mx My 0.0003256504 1.46827e-14 2.4424907e-14
+grid perturbation 0.0001, repair 1, max discrepancies H Mx My 8.726353e-14 1.1768364e-14 2.4424907e-14
+grid perturbation 0.0001, repair 0, max discrepancies H Mx My 0.99600994 1.1768364e-14 2.4424907e-14
+full Newton L=256 N=8, endpoint change obs 5.9421847e-14, H Mx My Mz G 2.4886759e-12 3.642503e-13 7.1054274e-14 0 3.6970427e-14
+full Newton L=8192 N=1, endpoint change obs 7.4750016e-13, H Mx My Mz G 2.6529108e-09 1.4245077e-11 4.8605009e-12 0 5.4889426e-13
+full Newton L=512 N=128, endpoint change obs 1.5005664e-12, H Mx My Mz G 4.8697046e-11 6.263233e-12 1.0431656e-12 0 4.1705528e-13
+PASS variational identity, omitted repair control, full Newton comparison

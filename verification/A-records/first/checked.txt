@@ -1,0 +1,15 @@
+PASS 1242 modules compiled from source, 0 research objects reused
+PASS 154 repeated theorem entries with matching types
+PASS 150 axiom reports for 100 names, 16375 logical constants in replay
+PASS six matched baselines and six rejected mutations
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Reader.read_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Reader.square_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Reader.large_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Reader.transverse_case' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Reader.magnetic_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Reader.gauss_on_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS both initializations, prefix uniqueness, unbounded ratio sequence and affine Gauss bound

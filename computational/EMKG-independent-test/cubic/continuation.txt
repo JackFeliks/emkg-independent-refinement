@@ -1,0 +1,85 @@
+Fixed initial datum. Follow-up to the failed Newton trial at k=3/8.
+Reproduce with python3 -B continuation.py from the cubic directory.
+The small-step positive diagonal branch cannot be continued as a continuous
+function of increasing k all the way to 3/8. This statement combines a
+paper reduction with exhaustive rational interval checks. No Lean proof.
+The fold location and the two distant solutions below are numerical.
+
+Reduction
+Let z=(1,1,1,-1/3,-1/3,-1/3,1,0,2,0), t=k/2, m=z+t f(m), Y=2m-z.
+All variables below refer to m. Use the ten rates in solve.py and README.md.
+On an isotropic stage set q_i=q, P=sum pi_i, V=q^(3/2), x=t N,
+B=1-1/q, d=1-1/N, A=d-3B/2, S=1+x^2/4. The metric, lapse and scalar
+equations give H_i=B/(2x), P=-sqrt(q)(B+A/2)/x, s=V A/(3Nx),
+phi=2/S, p=-x V phi/4. The s and summed pi equations reduce to
+ F=d^2+2d/3-(2d+1)B-B^2/4+x^2/S=0,
+ G=d^2/2+2d/3-3dB/4+x^2(x^2/4-1/2)/S^2-x sqrt(1-B)=0.
+The reconstruction check uses all ten original equations.
+
+Why a positive diagonal graph from k=0 stays isotropic
+The local midpoint root is unique by the implicit function theorem and
+symmetric by permutation invariance. Its initial stage slopes in q_i,N
+are 1/2,3/4. Along this local branch q>1,N>1 for small k>0. A first
+return to N=1 is impossible by G<0 when d=0 and 0<x<=3/16. A first
+return to q=1 is impossible by F>0 when B=0 and d>=0.
+
+To exclude departure from isotropy, put B_i=1-1/q_i, W=sum B_i,
+M_i=q_i pi_i. Even off isotropy the velocity equations imply
+ M_i=V(B_i-d-W/2)/(6x),  V=sqrt(q_1 q_2 q_3).
+The momentum equations imply M_i(1+B_i)+q_i/3=t L/2 for all i.
+Subtracting the i,j equations gives
+ (B_i-B_j)(1-d-W/2+B_i+B_j+2x q_i q_j/V)=0.
+At isotropy with q>=1 that second factor is 1/N+B/2+2x sqrt(q)>0.
+By continuity it stays positive nearby. Equality of all B_i then forces
+equality of all pi_i. These first-exit arguments give isotropy and q,N>1
+throughout any continuous positive diagonal graph starting at k=0.
+
+Exact interval exclusion
+Test -1<=B<=1 (positive endpoint implies -1<B<1). For fixed k=3/8
+use r=x, p0=x-3/16. For fixed N use r=1, p0=1-1/N. Then d=p0/r.
+On each closed subrectangle in (x,B), bound F r^2 S and
+ a=(G+x sqrt(1-B)) r^2 S^2
+as polynomials using exact rational interval arithmetic. Reject if
+0 is outside the first bound, a<0, or 0 is outside the bound for
+a^2-r^4 x^2 S^4(1-B). Otherwise bisect both coordinates and repeat.
+Any unresolved box raises an error. Counts below are rejected leaves
+in the three respective tests, followed by maximum subdivision depth.
+N=2, 0<=k<=3/10  x in [0,3/10]  PASS  [10, 0, 6]  depth 4
+N=16/3, 3/10<=k<=3/8  x in [4/5,1]  PASS  [18, 0, 10]  depth 4
+k=3/8, 2/3<=N<=16/3  x in [1/8,1]  PASS  [432, 31, 192]  depth 8
+
+Thus N starts below 2 and remains below 2 through k=3/10. It remains
+below 16/3 thereafter. At k=3/8 the entire possible range 1<N<16/3
+is excluded. This does not exclude other roots, discontinuous choices,
+nonmonotone paths in k or evolution outside the tested diagonal system.
+
+Numerical continuation
+Carry d,B from the preceding x, starting at (0,0), solve F=G=0 at
+76 decimal digits and reconstruct k=2x(1-d). Residual is ||Y-z-k f(m)||inf.
+Columns are x, k, stage q, stage N, residual.
+0.00100000000000 0.00199700000038 1.00100100087525 1.00150225319125 7.3891E-76
+0.10000000000000 0.17005159174453 1.11090746175730 1.17611366026174 9.8800E-76
+0.20000000000000 0.28101594535562 1.24761562810970 1.42340677321287 7.0000E-76
+0.30000000000000 0.33591955389373 1.41717560704706 1.78614192905786 7.8000E-76
+0.34000000000000 0.34339462183028 1.49612279726407 1.98022903322020 7.0000E-76
+0.35000000000000 0.34406020722520 1.51697744923611 2.03452763586180 1.0000E-75
+0.36000000000000 0.34426119907567 1.53830122418868 2.09143522979989 2.0000E-75
+0.37000000000000 0.34400640266213 1.56010559504968 2.15112275316223 1.0000E-75
+0.38000000000000 0.34330488111023 1.58240232125558 2.21377568982476 1.0000E-75
+0.40000000000000 0.34059917017895 1.62852135179841 2.34880196443131 1.0000E-75
+0.50000000000000 0.30366634288122 1.89306937507788 3.29308803376720 3.0000E-75
+0.60000000000000 0.23603282051392 2.22539948383422 5.08403872557722 1.0200E-75
+0.70000000000000 0.15020711369634 2.64401972227062 9.32046402828992 2.0000E-75
+0.80000000000000 0.05953610081639 3.17219988032825 26.87445059484809 9.0000E-74
+Maximum residual across all 800 samples 9.00000E-74
+Estimated local maximum by ternary search around the sampled peak
+0.35937749914870 0.34426208294173 1.53695990997733 2.08781342445738 6.3884E-62
+Second difference divided by h^2 at h=1e-4 is -4.563654929.
+
+Remote numerical roots at k=3/8
+Use bisection in x with independent Newton seeds (d,B) near
+(-0.6,0.65) and (0.87,0.927), on [0.116,0.118] and [1.47,1.49].
+The residual is recomputed at exactly k=3/8.
+0.11708301225401 0.37500000000000 2.90121113115685 0.62444273202137 2.7359E-57
+1.48032667085075 0.37500000000000 13.68115269681054 7.89507557787066 4.6184E-56
+PASS  Numerical checks and exact interval exclusion complete.

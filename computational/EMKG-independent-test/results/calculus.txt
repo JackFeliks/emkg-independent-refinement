@@ -1,0 +1,5 @@
+h=0.001 directional energy error=0.0002429156 max directional RHS error=0.0001320592
+h=0.0001 directional energy error=2.429152e-06 max directional RHS error=1.320574e-06
+h=1e-05 directional energy error=2.421328e-08 max directional RHS error=1.333884e-08
+h=1e-06 directional energy error=3.675526e-09 max directional RHS error=2.667708e-09
+PASS periodic Hamiltonian gradient and Jacobian

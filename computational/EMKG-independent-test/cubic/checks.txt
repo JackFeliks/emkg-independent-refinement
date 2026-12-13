@@ -1,0 +1,15 @@
+Maximum anisotropic action derivative error = 1.8089068355321245934498E-62
+varying finest integral C/k^3 = -1.5503138340150102861479E+1, order 3.000000000001.
+Coarse fixed datum k=3/8, undamped Newton failure. Lost positive lapse or spatial metric.
+fixed finest integral C/k^3 = -1.5503138340150157939691E+1, order 3.000000000001.
+Wrong slicing u=1/8, integrated scaled value -9.2634795965646544373859E+0, predicted -2.5330897270671668337430E+1.
+wrong_driver finest integral C/k^3 = -1.5503138340149607157574E+1, order 2.999999999999.
+Target integrated cubic coefficient = -1.5503138340149910087738E+1
+Maximum |initial C| = 7.9999999999890860635787E-96
+Maximum midpoint residual infinity norm = 1.9963877158469055269461E-83
+Maximum absolute varying-family finite-step ratio error = 1.4419811885314327949866E-47
+Maximum absolute change of scaled ratio at 120 digits = 2.5010915098218461296547E-46
+Fixed T=0.0625, finest C/(T k^2) = -7.2586547485925798542260E-2, order 2.0000001910.
+Fixed T=0.0078125, finest C/(T k^2) = -6.3616711277626094868050E-2, order 2.0000000025.
+Fixed T=0.0009765625, finest C/(T k^2) = -6.2637607790160954980887E-2, order 2.0000000000.
+PASS numerical checks

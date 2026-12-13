@@ -1,0 +1,116 @@
+Prior SHA256 1cb2b73e8dcb320385719392b7784a829891385f9ad4625928905a6a928a8531
+Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release) --trust=0 -DwarningAsError=true
+Dependency mathlib fabf563a7c95a166b8d7b6efca11c8b4dc9d911f
+Dependency plausible 63045536fe95024e6c18fc7b48e03f506701c5bc
+Dependency LeanSearchClient c5d5b8fe6e5158def25cd28eb94e4141ad97c843
+Dependency importGraph 5c7542ed018c78194f1e2b903eaf6a792b74c03d
+Dependency proofwidgets 24b0d9dc081c5423f8eec7e866c441e5184f29d9
+Dependency aesop e3cb2f741431ce31bf73549fb52316a57368b06f
+Dependency Qq f46324995fca5f0483b742e4eb4daec7f4ee50d2
+Dependency batteries fa08db58b30eb033edcdab331bba000827f9f785
+Dependency Cli 92564e5770e4d09f2d86dfbf8ada1e9c715b384c
+compiled RegAccepted 3e68bec5c747d5f57b531b89c834382fbe4e29fe8d5e8737e7c760ae8616fc7b 'EMKG.Full.Geometry.Charged.Jets.Cauchy.seed_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.slopeError_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Corrected.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+compiled RegEnd 36eb54a25fd458ac2dd978f5911c39ba91939f4423564951f87a145d5a11786b 'EMKG.Full.Geometry.Charged.Jets.Cauchy.SlopeLimit.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Corrected.independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.independent_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+compiled RegUnitEdge 13efeff84738500bd5e83cda2329ba48ef00d56f23d2cc7141283c0a0671dfbb 'EMKG.Full.Geometry.Charged.initialGrid_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+compiled RegUnit 4ce6f9b29a0f534b9f878d21ae2d8d839972045b904a9a5c439f651dbf8e71cc 'EMKG.Full.Geometry.Charged.Jets.Cauchy.projected_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.both_initializations' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+compiled RegularAudit bb8c80c3c8c495f9ab36d97cb272b44b3f5ec117ed472b586b0cf1b1cf7ebade 'Repair.PoissonBound.hessian_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.PoissonBound.correction_edge_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Length.UC.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Length.uc_residual_config' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Length.stage_edge_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.PositiveStep.split_edge_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.PositiveStep.reg_ref_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.PositiveStep.reg_ref_solution_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.cap_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.cap_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.cap_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.regular_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.mixed_band_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.Rect.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.gradient_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.velocity_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.partner_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.partner_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.triple_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.cubic_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.slope_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.sample_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.physical_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.continuumSlope_spatialD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Selector.centered_physical_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Corrected.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.seed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.edges_of_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.regular_path_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.regular_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.RegularRun.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.RegularRun.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.RegularJoint.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.RegularJoint.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.regular_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Corrected.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.general_regular_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.general_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Corrected.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.SlopeLimit.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.Corrected.independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.independent_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.electric_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.rotating_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.transverse_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.initialGrid_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.seed_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.projected_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EMKG.Full.Geometry.Charged.Jets.Cauchy.both_initializations' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked active sources, regularity subset 56
+'Validation.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.validated_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.chart_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.accepted_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Validation.variable_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Isolation.narrow_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Isolation.prefix_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Extended kernel harness SHA256 b81a0407da88e14bfa9086623e54125057add5dc62f767fdced46f5d35addaaa
+Excluded runtime declaration EMKG.Full.Geometry.Charged.Jets.Cauchy.evolve._unsafe_rec
+Loaded 200 modules
+Loaded 400 modules
+Loaded 600 modules
+Excluded runtime declaration Repair.Matter.differences._unsafe_rec
+Excluded runtime declaration Repair.OuterIncidence.word._unsafe_rec
+Excluded runtime declaration Repair.PoissonBound.jet._unsafe_rec
+Loaded 800 modules
+Loaded 1000 modules
+Excluded runtime declaration EMKG.Full.Geometry.Charged.Jets.D._unsafe_rec
+Excluded runtime declaration EMKG.Full.Geometry.Charged.Jets.Torus.jet._unsafe_rec
+Excluded runtime declaration EMKG.Full.Geometry.Charged.Jets.Torus.liftedJet._unsafe_rec
+Excluded runtime declaration EMKG.Full.Geometry.Charged.Jets.Torus.words._unsafe_rec
+Excluded runtime declaration Validation.majorant._unsafe_rec
+Excluded runtime declaration EMKG.Uniform.Variation.iter._unsafe_rec
+Loaded 1200 modules
+Research modules 1244, distinct constants 16406, unsafe or partial entries 10
+Duplicate theorem entries with matching types 155
+Kernel constants present after replay 16396
+PASS joint kernel replay over Mathlib

@@ -1,0 +1,198 @@
+{
+  "L": 128,
+  "N0": 1,
+  "T": "1/25",
+  "fields": false,
+  "window": 8,
+  "wide": false,
+  "seed": "projected",
+  "initial_hash": "bf3593933afe5c132fb7c1e89b7f56671d9af7e647126bafb1b657e22d4b9135",
+  "seed_error": 1.2692377192854755e-14,
+  "attempts": [
+    {
+      "N": 1,
+      "k": "1/25",
+      "steps": [
+        {
+          "i": 1,
+          "proposal": {
+            "iterations": 5.0,
+            "factors": 2.0,
+            "delta_residual": 4.969115396935564e-14,
+            "tolerance": 6.126470234342203e-14,
+            "last_correction": 7.517659358010418e-07,
+            "mid_H": -0.06618188739857489
+          },
+          "gate": {
+            "status": "rejected",
+            "reason": "jump",
+            "pair_residual": 5.374346800923746e-14,
+            "pair_rms": 3.513115438926846e-15,
+            "tolerance": 6.126470234342203e-14,
+            "guard": "above",
+            "jump": 0.6470536645929948,
+            "ratio": 1.265194660731602,
+            "dominant": "gravity_X",
+            "gravity_X": 0.6470536645929948,
+            "gravity_P": 0.19846419603483076,
+            "centered_X": 0.3928245111958545,
+            "rough_X": 0.01502859147060152,
+            "matter_value": 0.48931108144627755,
+            "scalar_difference": 0.0199453594813696,
+            "raw_curl": 0.005747663741105847
+          },
+          "window": {
+            "status": "certified_root_outside_jump",
+            "reason": "",
+            "out": 1.0970761700380143e-12,
+            "jump_upper": 0.6470536645992727,
+            "jump_lower": 0.6470536645928406,
+            "alpha": 5.656854249492381,
+            "e": 1.2692377192854759e-14,
+            "r": 1e-09,
+            "k": "1/25",
+            "s": 8,
+            "q": 2.3963515796366446e-06,
+            "weighted": true,
+            "b": 14.61076264022344,
+            "d": 9.116282305528148e-13,
+            "input_hash": "bf3593933afe5c132fb7c1e89b7f56671d9af7e647126bafb1b657e22d4b9135",
+            "output_hash": "c978f80b9c53124b00fa98cd3d28a4e9bce715de99073b79be17ef24ab2ce930",
+            "A_hash": "32d883ac8bc0e8b41161658ffdd216fff08d897757e6d7c680d5f25be2e1cd72"
+          }
+        }
+      ],
+      "accepted": 0,
+      "status": "rejected",
+      "reason": "jump",
+      "seconds": 0.7588462920102756,
+      "initial_hash": "bf3593933afe5c132fb7c1e89b7f56671d9af7e647126bafb1b657e22d4b9135",
+      "state_hash": "bf3593933afe5c132fb7c1e89b7f56671d9af7e647126bafb1b657e22d4b9135"
+    },
+    {
+      "N": 2,
+      "k": "1/50",
+      "steps": [
+        {
+          "i": 1,
+          "proposal": {
+            "iterations": 5.0,
+            "factors": 2.0,
+            "delta_residual": 4.621303340002214e-15,
+            "tolerance": 4.652052959141114e-14,
+            "last_correction": 2.278947364676834e-09,
+            "mid_H": -0.021533138337967012
+          },
+          "gate": {
+            "status": "numerical",
+            "reason": "",
+            "pair_residual": 6.772360450213455e-15,
+            "pair_rms": 8.1259567330934005e-16,
+            "tolerance": 4.652052959141114e-14,
+            "guard": "within",
+            "jump": 0.37274383932309774,
+            "ratio": 0.7584045014434431,
+            "dominant": "gravity_X",
+            "gravity_X": 0.37274383932309774,
+            "gravity_P": 0.08177153359252361,
+            "centered_X": 0.2341168427173139,
+            "rough_X": 0.00998165783716298,
+            "matter_value": 0.2849229802399784,
+            "scalar_difference": 0.009989303209358561,
+            "raw_curl": 0.0016772722537109746
+          },
+          "component": {
+            "outer": 1e-09,
+            "status": "undecided",
+            "reason": "outer_radius"
+          },
+          "window": {
+            "status": "certified",
+            "reason": "",
+            "out": 3.3859102173184647e-13,
+            "jump_upper": 0.37274383932508487,
+            "jump_lower": 0.3727438393230489,
+            "alpha": 5.656854249492381,
+            "e": 1.2692377192854759e-14,
+            "r": 1e-09,
+            "k": "1/50",
+            "s": 8,
+            "q": 7.439258474369493e-09,
+            "weighted": true,
+            "b": 7.892418232061435,
+            "d": 2.384174700478927e-13,
+            "input_hash": "bf3593933afe5c132fb7c1e89b7f56671d9af7e647126bafb1b657e22d4b9135",
+            "output_hash": "bc4100a269008b5517152de16e15997b3beb69accc647875beb07fe067a769fc",
+            "A_hash": "e78572626b61d4b79a84d87f56d4624b5bc74ab682a75e2bef7ebac55d74375f"
+          }
+        },
+        {
+          "i": 2,
+          "proposal": {
+            "iterations": 5.0,
+            "factors": 2.0,
+            "delta_residual": 5.093148125467906e-15,
+            "tolerance": 4.652052959141114e-14,
+            "last_correction": 3.0955110698863886e-09,
+            "mid_H": -0.021471817796184758
+          },
+          "gate": {
+            "status": "numerical",
+            "reason": "",
+            "pair_residual": 6.9111383282915995e-15,
+            "pair_rms": 7.551231509131327e-16,
+            "tolerance": 4.652052959141114e-14,
+            "guard": "within",
+            "jump": 0.2653035560615192,
+            "ratio": 0.5398007691593276,
+            "dominant": "gravity_X",
+            "gravity_X": 0.2653035560615192,
+            "gravity_P": 0.1303984556889201,
+            "centered_X": 0.15847457211705737,
+            "rough_X": 0.004490046868475698,
+            "matter_value": 0.19714375892371783,
+            "scalar_difference": 0.00996627040824499,
+            "raw_curl": 0.00450849858718514
+          },
+          "component": {
+            "outer": 1e-09,
+            "status": "undecided",
+            "reason": "outer_radius"
+          },
+          "window": {
+            "status": "certified",
+            "reason": "",
+            "out": 3.657340495325943e-12,
+            "jump_upper": 0.2653035560841236,
+            "jump_lower": 0.26530355606096434,
+            "alpha": 5.656854249492381,
+            "e": 3.3859102173184657e-13,
+            "r": 1e-09,
+            "k": "1/50",
+            "s": 8,
+            "q": 1.6848394649237542e-08,
+            "weighted": true,
+            "b": 9.890842968004659,
+            "d": 3.0838980737967916e-13,
+            "input_hash": "bc4100a269008b5517152de16e15997b3beb69accc647875beb07fe067a769fc",
+            "output_hash": "40a522065286a9d3de27b6e86374f2c411ffc1ae29ed6e3a767f11162c710f56",
+            "A_hash": "8c8e704acae01967fa3270aa0740fc124c20ac3a4b8860d8818bdf3b17c700e9"
+          }
+        }
+      ],
+      "accepted": 2,
+      "status": "certified",
+      "reason": "",
+      "seconds": 1.6610859160136897,
+      "initial_hash": "bf3593933afe5c132fb7c1e89b7f56671d9af7e647126bafb1b657e22d4b9135",
+      "state_hash": "40a522065286a9d3de27b6e86374f2c411ffc1ae29ed6e3a767f11162c710f56"
+    }
+  ],
+  "status": "certified",
+  "reason": "",
+  "N": 2,
+  "accepted": 2,
+  "max_component_radius": 3.657340495325944e-12,
+  "time_reached": "1/25",
+  "peak_MiB": 76.8125
+}

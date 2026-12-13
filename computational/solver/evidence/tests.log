@@ -1,0 +1,22 @@
+test_domain (test_online.Online.test_domain) ... ok
+test_equation (test_online.Online.test_equation) ... ok
+test_gate (test_online.Online.test_gate) ... ok
+test_slots (test_online.Online.test_slots) ... ok
+test_bad_pair_and_chart (test_validation.Intervals.test_bad_pair_and_chart) ... ok
+test_exact (test_validation.Intervals.test_exact) ... ok
+test_fail_closed (test_validation.Intervals.test_fail_closed) ... ok
+test_homogeneous (test_validation.Intervals.test_homogeneous) ... ok
+test_matrix (test_validation.Intervals.test_matrix) ... ok
+test_retry (test_validation.Intervals.test_retry) ... ok
+test_rounding (test_validation.Intervals.test_rounding) ... ok
+test_stationary (test_validation.Intervals.test_stationary) ... ok
+test_dense (test_product.Inverse.test_dense) ... ok
+test_fields (test_product.Inverse.test_fields) ... ok
+test_isolate (test_product.Inverse.test_isolate) ... ok
+test_shaped (test_product.Inverse.test_shaped) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 16.587s
+
+OK
+rounding control 4.235164736271502e-22 3.177635684227997e-14 7.614492869504932e-12 1.839888325382737e-06
