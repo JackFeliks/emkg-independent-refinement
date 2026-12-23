@@ -27,7 +27,7 @@ The time step can be much larger than the spatial spacing. With $N$ time steps a
 
 ### B · Validated Branch Selection and A Posteriori Certification for Implicit Hamiltonian EMKG Evolution
 
-[Read the PDF · 14 pages](papers/Feliks-EMKG-B-Validated-Branch-Selection-and-A-Posteriori-Certification-v2.pdf) · [Solver](computational/solver/online.py) · [Results](computational/solver/results/) · [LaTeX](papers/latex/B/)
+[Read the PDF · 14 pages](papers/Feliks-EMKG-B-Validated-Branch-Selection-and-A-Posteriori-Certification-v2.pdf) · [Solver](computational/solver/online.py) · [Lean solver supplement and limitations](supplements/lean-solver/) · [Results](computational/solver/results/) · [LaTeX](papers/latex/B/)
 
 The solver evolves 22 fields that depend on one spatial coordinate. It checks each Newton proposal and uses interval bounds to certify particular runs in this reduced sector.
 
