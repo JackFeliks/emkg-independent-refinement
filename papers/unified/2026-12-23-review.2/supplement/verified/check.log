@@ -1,0 +1,11 @@
+Initial box contains the magnetic seed. Worst fractional radius <= 0.995365004
+n  q16   image16   jump upper   budget lower   S upper       M upper
+1  50847  65524  0.105073736  0.156789774  62.618540407  62.180293353
+2  25858  65500  0.096318100  0.156789774  63.512383755  63.060442960
+3  17250  65496  0.088365737  0.156789774  64.403028834  63.951965010
+4  17457  65495  0.081209362  0.156789774  65.302753246  64.846445418
+Full Jacobian log norm in the centred graph metric exceeds 1108603.806 on all nine boxes.
+PASS. Integer row numerators use denominator 65536.
+All 1,441,792 compact rows and midpoint coordinates checked.
+A dynamical conclusion requires valid enclosures of the intended operator.
+Energy indicators are arithmetic tests of supplied inputs.

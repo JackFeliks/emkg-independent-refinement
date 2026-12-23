@@ -1,0 +1,407 @@
+\section{The complete root count in a homogeneous sector}\label{sec:roots}
+
+By Lemma~\ref{lem:commute} it suffices to study the diagonal sector.
+The spatial metric and its momentum are diagonal, the shift and its
+momentum vanish, and the electromagnetic variables vanish. The scalar
+field and its momentum lie on the same fixed real axis in the complex
+plane. We allow all three diagonal entries to vary independently.
+A key step will be to prove that every admissible midpoint update of
+this input is isotropic.
+
+\subsection{Equations and result}
+
+Take $(\kappa,e,\mu)=(3,1,1/2)$. The ten coordinates are three pairs
+$(q_i,\pi_i)$, $1\leq i\leq 3$, and the pairs $(\alpha,s)$ and
+$(\phi,p)$. Here $q_i$ are the metric entries and $\alpha$ is the lapse.
+Admissibility means $q_i>0$ for all $i$ and $\alpha>0$. Put
+$v=(q_1q_2q_3)^{1/2}$, $m_i=q_i\pi_i$, and $\lambda=\sum_i m_i$.
+In these coordinates \eqref{eq:Hhom} becomes
+\begin{equation}\label{eq:diag-ham}
+ \mathcal H=\frac{3\alpha}{v}
+ \left(\sum_i m_i^2-\frac{\lambda^2}{2}
+ -\frac{\alpha s\lambda}{2}+\frac{\alpha^2s^2}{8}\right)
+ +\frac{\alpha p^2}{2v}+\frac{\alpha v\phi^2}{8}.
+\end{equation}
+This formula fixes the normalization of all momenta. Spatial derivatives
+and link differences vanish here. The following calculation uses only
+\eqref{eq:diag-ham} and the canonical Hamilton equations.
+
+For the initial state $x$ take
+\begin{equation}\label{eq:diag-seed}
+ q_i=1,\qquad \pi_i=-1/3,\qquad
+ (\alpha,s,\phi,p)=(1,0,2,0).
+\end{equation}
+Write $f$ for the Hamiltonian vector field and $u=(x+y)/2$ for the
+midpoint of a candidate endpoint $y$. We seek all admissible $y$ with
+\begin{equation}\label{eq:diag-step}
+ u-x=\tfrac{k}{2}f(u),\qquad y=2u-x.
+\end{equation}
+Endpoint admissibility guarantees midpoint admissibility in these
+coordinates. Write $q=(q_i)_{i=1}^3$, $\pi=(\pi_i)_{i=1}^3$,
+and $\Delta w=w(y)-w(x)$. Define
+\begin{align}
+ J(y)&=\max\left\{
+ \|(\Delta q,\Delta\alpha)\|_2,
+ \|(\Delta\pi,\Delta s)\|_2,
+ |\Delta\phi|,|\Delta p|\right\},\label{eq:diag-jump}\\
+ B_L(k)&=\sqrt{\sqrt{2\pi/L}+k}.\notag
+\end{align}
+The increment test accepts an admissible root if $J(y)\leq B_L(k)$.
+With \(h=2\pi/L\), one has \(b_h(k)=B_L(k)\). The Frobenius norm
+of a diagonal increment equals the Euclidean norm of its diagonal.
+Orthogonal conjugation preserves this norm. Thus \(j_h=J\)
+under the reduction of Lemma~\ref{lem:commute}.
+Only the threshold depends on the number $L$ of sites per periodic
+direction.
+
+\begin{theorem}[Diagonal root count]\label{thm:diag-count}
+For the input \eqref{eq:diag-seed} and every $k>0$, all admissible
+solutions of \eqref{eq:diag-step} satisfy
+$q_1=q_2=q_3$ and $\pi_1=\pi_2=\pi_3$.
+There is exactly one transition value $k_*$ in $(0,3/8]$, and
+\[
+ 0.344261< k_* <0.344263 .
+\]
+The number of distinct admissible endpoints is four for $0<k<k_*$,
+three for $k=k_*$ and two for $k_*<k\leq 3/8$. More precisely,
+put $z=k\alpha(u)/2$. Throughout this range there is one solution with $k/4<z<k/2$
+and one with $z>1$. The remaining solutions lie in $k/2<z<1$.
+The two solutions in this interval coalesce at $k_*$.
+\end{theorem}
+
+\begin{corollary}[Continuation and the increment test]\label{cor:diag-test}
+The solution issuing from $y=x$ at $k=0$ continues as the second
+admissible solution in increasing order of $z$ for $0<k<k_*$. For $L=8192$
+it passes the test at $k=1/10$ and fails at $k=3/20$.
+No other admissible diagonal root passes at either of those steps.
+For $L=128$, precisely one admissible diagonal root passes at $k=1/100$,
+and none passes at $k=3/8$.
+\end{corollary}
+
+The isotropy statement is analytic. The root count and the test
+decisions use finite calculations over the rationals. We specify them
+below and supply the replay script \texttt{verify\_roots.py}.
+By Lemma~\ref{lem:commute} and isotropy, the counts in these ten variables are also the counts for the matrix Hamiltonian \eqref{eq:Hhom}.
+
+\subsection{Elimination of the momentum variables}
+
+In the remainder of this section unmarked state coordinates denote
+midpoint values. Define
+\[
+ a_i=3(m_i+\alpha s/2)/v,\quad \theta=-\tfrac12\sum_i a_i,
+ \quad H_i=a_i+\theta,\quad g=3\alpha^3s/v.
+\]
+In particular $\sum_iH_i=\theta$. The four terms
+\[
+ K=\tfrac{\alpha v}{3}\left(\sum_i H_i^2-\theta^2\right),\quad
+ U=\frac{v g^2}{6\alpha^3},\quad
+ V_p=\frac{\alpha p^2}{2v},\quad W=\frac{\alpha v\phi^2}{8}
+\]
+sum to $\mathcal H$. Differentiating \eqref{eq:diag-ham} gives
+\begin{align*}
+ \dot q_i&=2\alpha q_i H_i,&
+ \dot\pi_i&=\frac{K+U+V_p-W}{2q_i}-2\alpha\pi_i H_i,\\
+ \dot\alpha&=\alpha^2\theta+g,&
+ \dot s&=-\frac{K+3U+V_p+W}{\alpha}-s\alpha\theta,\\
+ \dot\phi&=\alpha p/v,&\dot p&=-\alpha v\phi/4 .
+\end{align*}
+Introduce
+\[
+ z=\frac{k\alpha}{2},\quad d=1-\frac{k}{2z},\quad
+ t=1+\frac{z^2}{4},\quad b_i=2z H_i,\quad
+ S=\sum_i b_i,\quad \eta=d-S/2 .
+\]
+The $q_i$, $\alpha$, $\phi$ and $p$ equations give
+\[
+ 1-1/q_i=b_i,\qquad \eta=3z\alpha s/v,\qquad
+ \phi=2/t,\qquad p=-vz/(2t).
+\]
+Using $S=2z\theta$ yields the reconstruction formulas
+\begin{equation}\label{eq:diag-recon}
+ q_i=\frac{1}{1-b_i},\quad \alpha=\frac{2z}{k},\quad
+ s=\frac{v\eta}{3z\alpha},\quad
+ q_i\pi_i=\frac{v}{6z}(b_i-S/2-d).
+\end{equation}
+At the endpoint the lapse is \(4z/k-1\) and the metric entries are
+\((1+b_i)/(1-b_i)\). Thus the domain is $z>k/4$ and $-1<b_i<1$. Substituting
+\eqref{eq:diag-recon} in the $s$ and $\pi_i$ equations gives
+\begin{align}
+ 0&=\frac{\sum_j b_j^2-S^2}{12}
+ +\frac{\eta^2}{2}+\frac{\eta}{3}+\frac{\eta S}{6}
+ +\frac{z^2}{2t},\label{eq:diag-S}\\
+ (1+b_i)(b_i-S/2-d)+\frac{2z}{v(1-b_i)}
+ &=\frac{\sum_j b_j^2-S^2}{4}+\frac{\eta^2}{2}
+ +\frac{3z^2(z^2-4)}{8t^2}.\label{eq:diag-Q}
+\end{align}
+For clarity, the scaled energy terms are
+\[
+ \frac{z^2}{\alpha v}(K,U,V_p,W)=
+ \left(\frac{\sum_j b_j^2-S^2}{12},\frac{\eta^2}{6},
+       \frac{z^4}{8t^2},\frac{z^2}{2t^2}\right).
+\]
+Every division so far is by a nonzero quantity. Conversely,
+\eqref{eq:diag-recon} and the formulas for $\phi,p$ turn every solution of
+\eqref{eq:diag-S}--\eqref{eq:diag-Q} with $z>k/4$ and $-1<b_i<1$ into an
+admissible solution of \eqref{eq:diag-step}.
+
+\subsection{Why anisotropic solutions are impossible}
+
+\begin{proof}[Proof of the isotropy assertion in Theorem~\ref{thm:diag-count}]
+Order the entries so that $b_1\geq b_2\geq b_3$. Subtracting two
+instances of \eqref{eq:diag-Q} gives
+\begin{equation}\label{eq:diag-diff}
+ (b_i-b_j)\left(1-d+b_i+b_j-S/2+
+ \frac{2z}{v(1-b_i)(1-b_j)}\right)=0.
+\end{equation}
+If $b_1>b_3$, the term $b_1+b_3-S/2=(b_1-b_2+b_3)/2$ is greater
+than $-1/2$, so $d>1/2$. We must then have $S\geq0$. Indeed,
+if $-3<S<0$, the first term in \eqref{eq:diag-S} is at least
+$-S^2/18$, whereas $\eta/3>-S/6>S^2/18$ and
+$\eta(3\eta+S)>0$. This contradicts \eqref{eq:diag-S}.
+If $b_1>b_2$, the pair $(1,2)$ in \eqref{eq:diag-diff} forces
+$b_1+b_2-b_3<0$ since $d<1$. Then $b_1<0$, again impossible.
+
+Consequently $b_1=b_2=r>b_3=c$. In this case
+$v=1/((1-r)\sqrt{1-c})$ and the pair $(1,3)$ gives
+\[
+ 1-d+c/2+2z/\sqrt{1-c}=0 .
+\]
+It follows that $-1<c<0$ and $z<-c\sqrt{1-c}/4$, hence $z^2<1/8$.
+Using the same relation to replace $2z/\sqrt{1-c}$ in the third
+equation of \eqref{eq:diag-Q} cancels all terms in $r$, leaving
+\[
+ 0=\frac{c^2}{2}-\frac{(d+c/2)^2}{2}-1
+   +\frac{3z^2(4-z^2)}{8t^2}
+ <\frac12-1+\frac{3}{16}<0 .
+\]
+This rules out $b_1>b_3$. Formula \eqref{eq:diag-recon} now gives
+isotropy of both the metric and its momentum at the midpoint,
+hence also at the endpoint $y=2u-x$. For this argument alone,
+positive midpoint lapse suffices since $z>0$ implies $d<1$.
+We still require $-1<b_i<1$. The root count below retains the
+endpoint lapse condition $z>k/4$.
+\end{proof}
+
+\subsection{A univariate polynomial and exact sign tests}
+
+Write $b_i=b$ and define
+\begin{align}
+ A&=b^2/4+(2d+1)b-d^2-2d/3-z^2/t,\notag\\
+ V&=d^2/2+2d/3-3db/4+z^2(z^2/4-1/2)/t^2.\label{eq:diag-AV}
+\end{align}
+The right side of \eqref{eq:diag-S} is $-A/2$.
+The left side of \eqref{eq:diag-Q} minus its right side equals
+$-A/2-2(V-z\sqrt{1-b})$. The reduced equations are therefore
+$A=0$ and $V=z\sqrt{1-b}$. Write
+\[
+ B=V^2-z^2(1-b),\qquad
+ Hb+I=\operatorname{rem}_b(B,A),
+\]
+where division takes place in $\mathbb Q(k,z)[b]$.
+For a rational function $R$ let $[R]$ denote its numerator in
+lowest terms, up to a nonzero rational factor. Set
+\begin{equation}\label{eq:diag-elim}
+ P(k,z)=\left[\frac{I^2}{4}-(2d+1)IH
+                 -(d^2+2d/3+z^2/t)H^2\right].
+\end{equation}
+Only powers of $z$ and $z^2+4$ occur in the variable denominators.
+The polynomial $P$ has degree $28$ in $z$, with constant nonzero
+leading coefficient, and degree $8$ in $k$. Its value at $z=0$ is
+a nonzero constant times $k^8$.
+
+The resultant of $[H]$ and $[I]$ in $z$ has no zero for
+$0<k\leq3/8$ by Table~\ref{tab:diag-delta} below. At a positive
+zero of $P$, vanishing of $H$ would force $I=0$. Thus $b=-I/H$
+is uniquely determined. Substituting it into $A$ and $B$ gives zero
+for both. Conversely every admissible solution gives such a zero of
+$P$. To recover exactly the admissible solutions we retain just the
+zeros with
+\begin{equation}\label{eq:diag-filters}
+ z>k/4,\qquad -1<b<1,\qquad V>0 .
+\end{equation}
+The last sign restores the unsquared equation.
+
+\paragraph{Verification of the polynomial signs.}
+For a polynomial $F$ of degree $n$ and rational $l<r$ use the sign
+variations of the coefficients, omitting zeros, of
+\[
+ (1+X)^n F\!\left(\frac{l+rX}{1+X}\right).
+\]
+By Descartes' rule this number bounds the root count in $(l,r)$
+with multiplicity and has the same parity. In particular zero and
+one give exact counts. Table~\ref{tab:diag-delta} uses $l=0$,
+$r=3/8$ after removal of the indicated power of $k$.
+All the transformed polynomials have nonzero constant and leading
+coefficients. The discriminant $\mathcal D=\operatorname{disc}_z P$
+has one variation on each of
+\begin{equation}\label{eq:diag-critical}
+ (0.10822,0.10823),\qquad (0.344261,0.344263),
+\end{equation}
+again after removing the power of $k$. Decimal endpoints here and
+below are exact rationals. These two simple zeros exhaust the bound
+of two. To reproduce the discriminant one may use the resultant
+of $P$ and $\partial_z P$ divided by the leading coefficient, with
+sign $(-1)^{28\cdot27/2}$. An alternative is interpolation at the
+integers $1,\ldots,433$, since its degree in $k$ is at most
+$(2\cdot28-2)\cdot8=432$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact polynomial checks on $0<k\leq 3/8$. The degree and
+variation columns refer to the polynomial after division by $k^m$.}
+\label{tab:diag-delta}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Polynomial & $m$ & Degree & Variations \\
+\midrule
+$\operatorname{Res}_z([H],[I])$ &16&28&0\\
+$\operatorname{Res}_z([A|_{b=1}],[B|_{b=1}])$ &8&16&0\\
+$\operatorname{Res}_z([A|_{b=-1}],[B|_{b=-1}])$ &8&20&0\\
+$P(k,k/4)$ &8&20&0\\
+$P(k,k/2)$ &12&16&0\\
+$P(k,1)$ &0&8&0\\
+$\mathcal D(k)$ &72&144&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reduced discriminant is not square-free over \(\mathbb Q\).
+Write \(G=k^{-16}\operatorname{Res}_z([H],[I])\).
+Exact division gives \(\mathcal D/k^{72}=G^2 T\), with
+\(\deg T=88\). The three gcds of \(G,G'\), of \(T,T'\) and of
+\(G,T\) are constant. The first row of Table~\ref{tab:diag-delta}
+excludes every zero of the repeated factor from the range in question.
+The variation test gives one zero in each open interval
+\((a,a+1)\cdot10^{-15}\) for
+\(a=108226855984818\) and \(a=344262082941731\).
+
+\paragraph{Verification at sample steps.}
+For each row of Table~\ref{tab:diag-samples}, apply the same sign
+test to $P(k,\pm z)$ on $(0,4)$, bisecting any interval with more
+than one variation. There are no roots beyond $4$ in either direction,
+as the coefficients after the shift $z=4+X$ have zero variations.
+Each interval with one variation has a sign change. Refine it by
+100 bisections and evaluate $-I/H$ and \eqref{eq:diag-AV} by rational
+interval arithmetic. No subdivision endpoint is a zero.
+Read the symbols in order of increasing positive $z$.
+The symbol $\mathrm L$ means $z<k/4$, $\mathrm M$ means the lapse
+test passed but $b<-1$, and $\mathrm S$ means both domain tests
+passed but $V<0$. The remaining symbols \texttt{a}, \texttt{b}, \texttt{c} denote admissible
+roots in $(k/4,k/2)$, $(k/2,1)$ and $(1,\infty)$, respectively.
+
+\begin{table}[htbp]
+\centering
+\caption{Real zeros of $P$ and classification of every positive zero using the symbols defined in the text.}
+\label{tab:diag-samples}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+$k$ & Negative & Positive & Classification \\
+\midrule
+$1/100$ &3&11&\texttt{LLaSSMMbbcM}\\
+$1/10$  &3&11&\texttt{LLaSSMMbbcM}\\
+$3/20$  &1&11&\texttt{LLaSSMMbbcM}\\
+$3/8$   &1& 9&\texttt{LLaSSMMcM}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:diag-count}]
+The leading coefficient is a nonzero constant and all other coefficients are bounded on $[0,3/8]$. The polynomial root bound therefore holds uniformly there. Also, $P(k,0)\ne0$ for $k>0$.
+Away from the discriminant zeros the real roots vary locally as
+simple real analytic functions. Their order and classification cannot
+change. Indeed, Table~\ref{tab:diag-delta} excludes crossings of
+$k/4,k/2,1$ and of $b=\pm1$, and $B=0$ implies that $V=0$ at a
+positive root would require $b=1$.
+
+At each simple discriminant zero there is exactly one double root
+and all other roots are simple. To see this, the Sylvester matrix
+of $P$ and $\partial_z P$ has determinant vanishing to first order.
+Its nullity must be one, since nullity at least two would annihilate
+every cofactor and hence the derivative of the determinant. This
+nullity equals the degree of the greatest common divisor, by the
+polynomial relation defining the kernel of the Sylvester matrix.
+The double root is real since a nonreal double root would have a
+distinct double conjugate.
+
+At the first zero in \eqref{eq:diag-critical} the number of negative
+roots changes from three to one. Thus the double root is negative
+and the positive solutions remain simple across this parameter.
+At the second zero $k_*$ the number of positive roots changes from
+eleven to nine. The two disappearing roots have class \texttt{b} by
+Table~\ref{tab:diag-samples}, since all other roots remain simple
+and no classification boundary is attained. Their common limit is
+itself admissible, by the same strict boundary tests. Reconstruction
+gives one endpoint there. This proves all three counts.
+
+One can also determine the local shape of the collision. Normalize \(P\) to be monic in \(z\) and factor out the 26 simple roots analytically near $k_*$ using the implicit function theorem. The remaining monic quadratic has real analytic coefficients, say $z^2+a(k)z+c(k)$. By the product formula for the discriminant, $a^2-4c$ differs from $\mathcal D$ by a nonvanishing analytic factor near $k_*$. Indeed the other roots are simple and separated from the double root. Thus $a^2-4c$ has a simple zero and is positive on the left. Let $z_*=-a(k_*)/2$ be their common coordinate at the collision. The two middle roots satisfy
+\[
+ z_\pm(k)=z_*\pm C\sqrt{k_*-k}+O(k_*-k),\qquad C>0 .
+\]
+This expansion concerns the polynomial coordinate \(z\).
+Substitution in the Taylor expansion of \(P\) gives
+\(C^2=2P_k/P_{zz}\) at \((k_*,z_*)\).
+\end{proof}
+
+\paragraph{A second elimination for the fold.}
+The second checker in \texttt{supplement/elimination} introduces a
+signed variable \(X\) with \(b=1-X^2\). Put \(T=z^2+4\).
+After this substitution the resultant in \(X\) of
+\(12z^2T A\) and \(24z^2T^2(V-zX)\) is
+\(144z^4T^2 P\), with the normalization
+\([z^{28}]P=-200448\). The admissible sign is \(X>0\).
+Integer Sturm sequences check the parameter and sample counts.
+For each collision, a rational rectangle encloses a zero of
+\(P=P_z=0\). On the rectangle, \(P_k\) and \(P_{zz}\) have fixed
+nonzero signs. On each face of constant \(z\), \(P_z\) has strict
+constant sign, with opposite signs on the two faces. Hence each vertical slice contains a unique critical
+point, and its critical value varies strictly with \(k\), with
+derivative \(P_k\). On each entire face of constant \(k\), \(P\) has strict
+constant sign. The signs on the two faces are opposite, proving
+existence and uniqueness of the collision in this rectangle.
+The first rectangle lies in \(z<0\). For the second, rational
+interval evaluation gives
+\begin{gather*}
+ 0.34426208294<k_*<0.34426208295,\quad
+ 0.35937749914<z_*<0.35937749916,\\
+ 0.43824522<C^2<0.43824524 .
+\end{gather*}
+
+\begin{proof}[Proof of Corollary~\ref{cor:diag-test}]
+At $k=0$ the derivative with respect to $y$ of
+$y-x-kf((x+y)/2)$ is the identity. The implicit function theorem
+gives a unique local solution $y(k)$ through $x$ with $y'(0)=f(x)$.
+Here $\dot\alpha(x)=3/2$, so $z=k/2+3k^2/8+O(k^3)$.
+For sufficiently small $k$ this places the solution in $(k/2,1)$.
+To determine which of the two roots it is, evaluate $P(k,1/2)$.
+This polynomial has degree eight and zero variations on $(0,1/100)$, and $P(1/100,1/2)\ne0$.
+At $k=1/100$ only the smaller of the two class \texttt{b} roots lies below
+$1/2$. Thus the local solution is this smaller root and it continues
+in second position until $k_*$.
+
+For an admissible zero the identity $v=(z/V)^3$ makes
+\eqref{eq:diag-recon} rational in $k,z,b$. Use the intervals above
+to enclose the four squared slots in \eqref{eq:diag-jump} and take
+their maximum. For each integer $m$ in Table~\ref{tab:diag-jumps}
+the resulting interval for $J^2$ lies strictly between
+$(m/10^6)^2$ and $((m+1)/10^6)^2$. Comparison with
+$B_L^2=k+\sqrt{2\pi/L}$ needs only $3<\pi<22/7$.
+This proves the stated decisions.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Integers $\lfloor 10^6 J\rfloor$ in order of increasing $z$.
+Bold entries pass the increment test. At \(k=3/8\) the second
+entry is the root with \(z>1\), since the middle pair has disappeared.}
+\label{tab:diag-jumps}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$k$ & $L$ & First & Second & Third & Fourth \\
+\midrule
+$1/100$ &128 &1272930542 &\textbf{23229} &341343101 &522815828\\
+$1/10$ &8192 &152343849 &\textbf{267113} &28976484 &61805419\\
+$3/20$ &8192 &112282923 &440456 &17619795 &49251792\\
+$3/8$ &128 &71476691 &48396620 &--- &---\\
+\bottomrule
+\end{tabular}
+\end{table}

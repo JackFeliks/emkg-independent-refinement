@@ -1,0 +1,39 @@
+polynomial | order at zero | residual degree | variations
+H,I | 16 | 28 | 0
+b=1 | 8 | 16 | 0
+b=-1 | 8 | 20 | 0
+z=k/4 | 8 | 20 | 0
+z=k/2 | 12 | 16 | 0
+z=1 | 0 | 8 | 0
+z=1/2 (up to 1/100) | 0 | 8 | 0
+discriminant | 72 | 144 | 2
+one simple discriminant zero in 5411/50000 10823/100000
+one simple discriminant zero in 344261/1000000 344263/1000000
+
+k = 1/100 L = 128
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 248897 1272930542 False
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 1015229 23229 True
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 342229643 341343101 False
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 523079803 522815828 False
+negative, positive, classifications = 3 11 LLaSSMMbbcM
+
+k = 1/10 L = 8192
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 248242 152343849 False
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 1177770 267113 True
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 29203106 28976484 False
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 53750643 61805419 False
+negative, positive, classifications = 3 11 LLaSSMMbbcM
+
+k = 3/20 L = 8192
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 248069 112282923 False
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 1296220 440456 False
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 17672768 17619795 False
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 36187166 49251792 False
+negative, positive, classifications = 1 11 LLaSSMMbbcM
+
+k = 3/8 L = 128
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 248885 71476691 False
+  floor(10^6 * endpoint lapse), floor(10^6 * jump), pass = 14790151 48396620 False
+negative, positive, classifications = 1 9 LLaSSMMcM
+
+All exact checks passed.

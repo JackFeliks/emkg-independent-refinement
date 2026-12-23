@@ -1,0 +1,290 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,booktabs,graphicx,enumitem}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174958}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Root counts and branch selection for implicit midpoint steps in EMKG Hamiltonians},
+pdfauthor={Jacek Feliks},pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{result}[theorem]{Computational result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.09}
+\raggedbottom
+\title[Root counts and branch selection for EMKG]{Root counts and branch selection for implicit\\midpoint steps in EMKG Hamiltonians}
+\author[J. Feliks]{Jacek Feliks}
+\date{23 December 2026. Preprint for external review}
+\subjclass[2020]{65P10, 65G20, 65M12, 13P15}
+\keywords{Einstein--Maxwell--Klein--Gordon equations, implicit midpoint rule, real root isolation, interval arithmetic, gauge invariance}
+\begin{document}
+\begin{abstract}
+An implicit midpoint step can have four admissible solutions,
+all of which violate a prescribed bound on the increment. We count the roots
+for a fixed isotropic input of a homogeneous
+Einstein--Maxwell--Klein--Gordon Hamiltonian with thirty variables.
+For \(L\ge128\) sites per direction and step size \(0<k\le3/8\), a matrix
+estimate and an interval calculation reduce the problem to a
+polynomial of degree 28. Rational sign tests give four distinct
+admissible successors below \(k_*\), three at \(k_*\) and two for \(k_*<k\le3/8\), where \(0.344261<k_*<0.344263\). Two roots coalesce at \(k_*\).
+For \(L=8192\) exactly one root passes the increment test at
+\(k=1/10\) and none passes at \(k=3/20\).
+
+With different couplings and data, we next allow spatial variation in one direction. At \(16\,384\)
+sites and \(k=1/200\) we prove that any two accepted successors of
+the same input coincide under explicit bounds on that input.
+We verify these bounds for four successive input boxes. If the computed
+local enclosures are valid, exactly one history from the prescribed
+initial state passes the test at every step through time \(1/50\).
+For each of five other pairs of space and time resolutions we obtain
+exactly one accepted history through \(1/25\), assuming valid interval
+bounds for the initial samples, local steps and exclusion of competitors.
+
+On a three-dimensional lattice we use a test invariant under
+static \(\mathrm U(1)\) gauge transformations. Take the fixed isotropic
+input of the first example at every site and fix a sufficiently short positive
+horizon. Once both meshes are sufficiently fine, with no relation
+between them, the first step has at least four admissible successors.
+Using a regular orbit constructed in an earlier preprint, we show
+that exactly one passes, even among spatially varying competitors.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+For a vector field \(f\) and step size \(k\), an implicit midpoint step from \(x\) asks for a zero \(y\) of
+\begin{equation}\label{eq:res}
+ R_x(y)=y-x-k f\bigl((x+y)/2\bigr),\qquad k>0.
+\end{equation}
+Even an exact zero may be far from \(x\). Moreover, if \(G\) is a quadratic first integral of \(f\), every zero satisfies
+\[
+ G(y)-G(x)=DG\bigl((x+y)/2\bigr)(y-x)=0 .
+\]
+Thus conservation of these quadratic invariants alone cannot distinguish the roots. Even the root obtained by continuation from \(k=0\) can move too far to satisfy a prescribed acceptance rule.
+
+We study this distinction for Hamiltonians associated with the Einstein--Maxwell--Klein--Gordon (EMKG) system. We call a root \emph{admissible} if its endpoint and midpoint are in the specified domain, starting from an input in that domain. We call it \emph{accepted} if it also satisfies
+\begin{equation}\label{eq:budget}
+ j_h(x,y)\le b_h(k),\qquad b_h(k)=\sqrt{\sqrt h+k}.
+\end{equation}
+We also call a root a \emph{successor} of \(x\). In an \emph{accepted history}
+each state after the first is an accepted successor of the preceding state.
+On a grid of \(L\) sites per direction we use \(h=2\pi/L\).
+The observed increment \(j_h\) depends on the model. In the first
+example it is the largest of the four norms given after
+\eqref{eq:seed0}. The budget
+comes from~\cite{Feliks}. It tends to zero as \(h,k\to0\), so a
+passing endpoint must stay near the input in the observed variables.
+Since \(k/b_h(k)\le\sqrt k\), any \(O(k)\) increment eventually passes
+under independent refinement. All variables are dimensionless.
+Rejection says nothing about the existence of a smooth continuum solution.
+
+\subsection{Results and scope}
+Consider the fixed input \eqref{eq:seed0} on \(L=8192\) sites
+per direction. At \(k=1/10\) the branch issuing from \(x\) has an
+increment of about \(0.267\), below the budget of about \(0.357\).
+At \(k=3/20\) even the smallest increment among all four homogeneous roots is
+about \(0.440\), above the budget of about \(0.422\)
+(Table~\ref{tab:diag-jumps}). The two panels of
+Figure~\ref{fig:roots} show why a count and a selection rule
+answer different questions. Two branches disappear at a fold,
+long after the test has rejected the continued root at \(3/20\).
+
+The count covers all thirty homogeneous variables.
+Sections~\ref{sec:matrix} and~\ref{sec:roots} first treat a matrix
+problem with the vector variables set to zero. We prove that every
+admissible root is isotropic and check the signs lost in reducing
+the equations to a polynomial. Theorem~\ref{thm:all-hom} then
+excludes additional roots when the vector variables are free,
+for \(L\ge128\) and \(0<k\le3/8\).
+The proof combines two weighted trace inequalities, the rank of the
+matter contribution and an outward-rounded interval calculation.
+Even the unique accepted homogeneous root for
+\(L\ge128\) and \(0<k\le1/100\) has a nonzero gravitational constraint defect,
+with leading term \(-k^3/16\) (Corollary~\ref{cor:fixed-defect}).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{branches.pdf}
+\caption{Homogeneous sector. Panel (a) plots \(z=k\alpha_{\rm mid}/2\) against \(k\). It shows the four branches for \(k\ge 0.01\) up to the loss of the middle pair, and the two remaining branches through \(3/8\). Panel (b) uses \(L=8192\). The solid curve gives the increment and the dashed curve gives the budget. The marked points show the pass at \(k=1/10\) and failure at \(k=3/20\) on the continuation branch, proved in Corollary~\ref{cor:diag-test}. The curves are numerical illustrations and play no role in the proof.}
+\label{fig:roots}
+\end{figure}
+
+The spatial calculation in Sections~\ref{sec:lattice}--\ref{sec:records}
+uses different couplings and different initial data. At \(16\,384\)
+sites and \(k/h\approx13.04\), can a second accepted solution lie
+outside a small box around a computed solution? Theorem~\ref{thm:four-exclusion}
+compares any two accepted steps from the same input. We eliminate
+the gravitational momenta, choose a reflection separately at each
+site and hold it fixed along the segment between the two midpoints.
+This rules out a second accepted solution under bounds on the input alone.
+For existence we use one radius per field across all sites. We
+sum the contributions to each output at a single site before
+taking the maximum. For the recorded bounds, reversing this order would require a box
+larger than the prescribed cap. The
+resulting row inequalities can be checked with integers. Applying
+them to the nonlinear map also requires enclosures of its residual
+and derivative. Their validity is a hypothesis of Corollary~\ref{cor:local}.
+
+For five pairs of space and time resolutions on smaller grids,
+an earlier exclusion test was inconclusive
+(paper~B in~\cite{Feliks}). Section~\ref{sec:finite} compares a
+competitor to a locally enclosed root. For a single step at 32 sites the first bound
+on their difference fails to give a contraction. It still shrinks
+some components of the difference. Repeating this refinement and
+recomputing the bound gives a contraction on the third round.
+
+In three dimensions the question is whether selection persists when
+space and time are refined independently. Section~\ref{sec:transfer}
+gives sufficient conditions for this and separately applies the
+construction of paper~A in~\cite{Feliks} to smooth constrained
+data satisfying \eqref{eq:source-small}.
+Corollary~\ref{cor:first-lattice} returns to \eqref{eq:seed0}.
+Fix a sufficiently short positive horizon. Once both meshes are sufficiently fine,
+with no relation between them, the four homogeneous roots give
+at least four admissible first-step successors on the full lattice.
+For this start the gauge-invariant increment test singles out one endpoint
+even when the competitors may vary from site to site. This is
+uniqueness of the endpoint itself. The test is invariant under a
+common static gauge transformation of the two states.
+
+\subsection{Relation to earlier work}
+The two earlier preprints in the distribution~\cite{Feliks}
+use the same increment budget. Paper~A establishes selection by the
+original observation under independent refinement. Paper~B gives
+enclosures for four diagonal roots at \(k=1/100\) and two at
+\(k=3/8\) for the input~\eqref{eq:seed0}. For \(L=8192\) it also
+tracks a branch from zero that passes at \(1/10\) and fails at
+\(3/20\). Here we prove isotropy for the matrix problem, count
+\emph{all} admissible roots of that problem over the stated range,
+and locate the collision of the two middle roots. We then extend the count to all thirty homogeneous variables
+for \(L\ge128\).
+
+Green, Patrick and Spiteri~\cite{Green} define the principal branch
+by requiring a continuous path back to zero along which the step
+size decreases monotonically.
+The prescribed increment can reject a point on this branch before
+the fold. Our root counts use Descartes' rule with rational interval
+subdivision, as in Rouillier and Zimmermann~\cite{Rouillier}.
+Brown~\cite{Brown} treats lapse and shift as dynamical variables in
+an extended ADM Hamiltonian. Richter and Lubich~\cite{Richter}
+study free and constrained symplectic evolution in numerical
+relativity. The Hamiltonians and pairings used here are specified
+below.
+
+The local inclusion uses a componentwise Krawczyk-type
+argument~\cite{Krawczyk,Rump}. Related validated Runge--Kutta
+methods enclose implicit stages and also address truncation
+error~\cite{Sandretto}. Our four-step test concerns solutions
+of the discrete algebraic equations. The choice of one site per
+field is related to independent row uncertainty in nonnegative
+matrices~\cite{Blondel}. We relate the affine problem to discounted dynamic programming in Section~\ref{sec:validation}.
+Calabrese, Hinder and Husa~\cite{Calabrese} identified the loss
+of the highest grid frequency in a centered-difference norm.
+We quantify its effect on the logarithmic norm~\cite{Soderlind}
+of this Hamiltonian Jacobian. At every state in the nine boxes of
+Section~\ref{sec:records} we find a direction tangent to the Gauss level
+with Rayleigh quotient above \(10^6\). Even on the zero Gauss level in each endpoint box,
+neither sign of the midpoint residual is monotone in the chosen inner product.
+A separate two-state argument rules out a mesh-independent bound on
+the logarithmic norm in any norm common to those states.
+
+Kov\'acs and Lubich~\cite{Kovacs} analyze implicit midpoint time
+discretizations under Kato-type hypotheses. Maier~\cite{Maier}
+obtains fully discrete midpoint estimates under a restriction
+involving a spatial inverse bound. Gauckler et al.~\cite{Gauckler}
+give a time threshold independent of the Fourier resolution for
+a filtered trigonometric scheme. Theorem~\ref{thm:3d-regular} assumes uniform
+derivative bounds through order four, a one-sided comparison and
+reference estimates at every shortened step.
+We do not prove these estimates for the EMKG density. The EMKG
+application uses the regular orbit constructed in~\cite{Feliks}.
+We transfer selection from the original
+observation to a gauge-invariant increment.
+
+\section{The homogeneous matrix problem}\label{sec:matrix}
+
+Let \(q\) be a positive definite real symmetric \(3\times3\) matrix and \(\pi\) its symmetric conjugate momentum. Let \(\alpha>0\) and \(s\) be the lapse and its momentum. The scalar field and momentum are \(\phi,p\in\RR^2\). In this homogeneous sector the shift, its momentum, the spatial vector potential and electric field are set to zero. Spatial gradients vanish. With \(v=\sqrt{\det q}\), \(\tau=\tr(q\pi)\), the Hamiltonian per site is
+\begin{equation}\label{eq:Hhom}
+ \mathcal H=
+ \frac{\kappa\alpha}{v}\left[
+ \tr((q\pi)^2)-\frac{\tau^2}{2}
+ -\frac{\alpha s\tau}{2}+\frac{\alpha^2s^2}{8}\right]
+ +\frac{\alpha}{2v}|p|^2+\frac{\alpha v\mu^2}{2}|\phi|^2 .
+\end{equation}
+We use the trace pairing on symmetric matrices and the ordinary pairing on the other variables. The canonical equations are
+\(\dot q=\nabla_\pi\mathcal H\), \(\dot\pi=-\nabla_q\mathcal H\), and similarly for the pairs \((\alpha,s)\) and \((\phi,p)\).
+The gravitational coupling \(\kappa\), charge \(e\), scalar mass \(\mu\) and input, in the order \((q,\pi,\alpha,s,\phi,p)\), are
+\begin{equation}\label{eq:seed0}
+ (\kappa,e,\mu)=(3,1,1/2),\qquad
+ x=(I_3,-I_3/3,1,0,(2,0),(0,0)).
+\end{equation}
+The charge \(e\) drops out of \eqref{eq:Hhom}. The observed increment is the maximum of
+\[
+ \bigl(\|\delta q\|_F^2+|\delta\alpha|^2\bigr)^{1/2},\quad
+ \bigl(\|\delta\pi\|_F^2+|\delta s|^2\bigr)^{1/2},\quad
+ |\delta\phi|_2,\quad |\delta p|_2 ,
+\]
+where \(\delta\) is endpoint minus input. We call the terms of such a maximum its \emph{slots}. The mesh spacing \(h=2\pi/L\) enters only through \eqref{eq:budget}.
+
+By the reduced equations we mean the midpoint equations for the
+restriction of \eqref{eq:Hhom} to diagonal \(q,\pi\) and
+\(\phi_2=p_2=0\). The three pairs \((q_i,\pi_i)\) remain independent.
+
+\begin{lemma}[Reduction without a diagonal ansatz]\label{lem:commute}
+At every admissible midpoint root from \eqref{eq:seed0}, a single orthogonal change of spatial basis diagonalizes both \(q\) and \(\pi\) at the input, midpoint and endpoint. In this basis the root solves the reduced equations. The second scalar component and its momentum vanish. Conversely, every admissible diagonal solution of the reduced equations is a solution of the matrix problem.
+\end{lemma}
+\begin{proof}
+In this proof unmarked variables denote midpoint values. Put
+\(W=\alpha v\mu^2|\phi|^2/2\) and \(D=\tau+\alpha s/2\).
+Using \(dv=(v/2)\tr(q^{-1}dq)\) and cyclicity of the trace in
+\eqref{eq:Hhom} gives
+\begin{align*}
+ \nabla_q\mathcal H
+ &=\frac{\kappa\alpha}{v}(2\pi q\pi-D\pi)
+   +\frac{2W-\mathcal H}{2}q^{-1},\\
+ \nabla_\pi\mathcal H
+ &=\frac{\kappa\alpha}{v}(2q\pi q-Dq).
+\end{align*}
+Both expressions are symmetric. The midpoint equation for \(q\) reads
+\[
+ \frac{2}{k}(q-I_3)
+ =\frac{\kappa\alpha}{v}
+   \left(2q\pi q-(\tau+\alpha s/2)q\right).
+\]
+Since \(q\) is invertible and \(\kappa\alpha\ne0\), multiplication on both sides by \(q^{-1}\) expresses \(\pi\) as a linear combination of \(q^{-1}\) and \(q^{-2}\). The endpoint is twice the midpoint minus the input. All these real symmetric matrices therefore have a common orthonormal eigenbasis. The scalar midpoint equations give
+\((1+k^2\alpha^2\mu^2/4)\phi_2=0\) and \(p_2=-k\alpha v\mu^2\phi_2/2\).
+Orthogonal conjugation preserves the pairing, \(\mathcal H\) and the input \eqref{eq:seed0}.
+At a diagonal pair, invariance under all diagonal sign changes forces both matrix gradients to be diagonal.
+For a diagonal variation \(E\), the trace pairing with a gradient
+\(G\) is \(\sum_i G_{ii} E_{ii}\). Thus the diagonal entries
+are precisely the partial derivatives of the restricted Hamiltonian.
+The omitted scalar equations also vanish. This proves the converse.
+\end{proof}
+
+The next section proves that the three eigenvalues coincide for every admissible solution, as do the three momentum entries. Consequently all orthogonal conjugates give the very same root. In particular the counts below also apply to \eqref{eq:Hhom}--\eqref{eq:seed0}. Roots with nonzero vector variables require a separate argument in Theorem~\ref{thm:all-hom}. The count does not cover spatially varying roots.
+\input{roots}
+\input{extended}
+\input{constraint}
+\input{all-roots}
+\input{lattice}
+\input{validation}
+\input{records}
+\input{finite}
+\input{four-exclusion}
+\input{sector3d}
+\input{end}
+\end{document}

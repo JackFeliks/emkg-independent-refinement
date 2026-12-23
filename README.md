@@ -1,10 +1,21 @@
 # Einstein–Maxwell–Klein–Gordon evolution
 
-**Jacek Feliks** · 13 December 2026 · Manuscripts for scientific review
+**Jacek Feliks** · Research preprints for external review
+
+## Root counts and branch selection for implicit midpoint steps in EMKG Hamiltonians
+
+23 December 2026 · Version 2026-12-23-review.2
+
+[Read the paper](papers/unified/2026-12-23-review.2/EMKG.pdf) · [Edition and source notes](papers/unified/2026-12-23-review.2/EDITION.md) · [Referee guide and reproduction](papers/unified/2026-12-23-review.2/README.md) · [BibTeX](papers/unified/2026-12-23-review.2/CITATION.bib) · [Terms](papers/unified/2026-12-23-review.2/TERMS.md)
+
+The [original terms](TERMS.md) refer to the two earlier manuscripts. The [edition terms](papers/unified/2026-12-23-review.2/TERMS.md) specify the corresponding scope for the unified preprint.
+
+For one homogeneous input the paper counts all roots in a specified admissible domain. In a spatial reduction at 16,384 sites every input in the four incoming boxes has at most one accepted successor. Under the local enclosure hypothesis each fixed start in the first box has exactly one accepted history through time 1/50. Separate results cover five other pairs of space and time resolutions and a transported acceptance test in three dimensions. The guide separates the new arguments from the earlier Lean results. The repository command below checks distribution integrity and the archived evidence for papers A and B. Use the unified paper’s guide for its own checks.
+
+## Companion papers of 13 December 2026
 
 An implicit time step can admit more than one solution. **Which solution should the evolution follow?** The first paper proves when a bound on the observed change of state selects a unique continuation. The second tests whether a numerical calculation can certify that choice.
 
-## Papers
 
 ### A · Independent Space–Time Refinement and Exact Branch Selection for a Discrete Einstein–Maxwell–Klein–Gordon Hamiltonian
 

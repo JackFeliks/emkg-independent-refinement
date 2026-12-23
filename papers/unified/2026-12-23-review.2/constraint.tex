@@ -1,0 +1,138 @@
+\subsection{An accepted step can violate the gravitational constraint}
+The Gauss law is quadratic, but the gravitational constraint need not share its midpoint identity. The following example uses an input that depends on \(k\). It isolates the leading coefficient of the defect, even when the update lies on the branch near the identity.
+
+The earlier numerical experiment in the \texttt{cubic} directory
+of~\cite{Feliks} tested the integrated coefficient on both the varying
+family and the fixed input. We prove the density expansions for both.
+
+\begin{proposition}\label{prop:cubic}
+For \eqref{eq:Hhom} at \((\kappa,\mu)=(3,1/2)\), let
+\(\mathcal H_\perp=\partial_\alpha\mathcal H\) evaluated at \(s=0\).
+There is a family of steps with \(k\downarrow0\) for which \(\mathcal H_\perp\) vanishes at the input and midpoint and
+\[
+ \lim_{k\downarrow0}\frac{\mathcal H_\perp(y)}{k^3}=-\frac1{16}.
+\]
+The increment is \(O(k)\), and hence satisfies \eqref{eq:budget} for all sufficiently small \(k\), uniformly in \(h>0\).
+\end{proposition}
+\begin{proof}
+For \(0<u<1/2\) take \(c=(1-u)^{-1}\), \(k=2u(1-u)\).
+Parameterize a line by \(\rho\) with
+\[
+ q=(1+\rho)I_3,\quad \pi=-\tfrac c3(1+\rho/2)I_3,\quad
+ \alpha=1+3\rho/2,\quad s=0,\quad
+ \phi=(2c,0),\quad p=(-\rho/2,0).
+\]
+Take \(x\) at \(\rho=-u\) and \(y\) at \(\rho=u\). For \(|\rho|\le u\) we have \(q>I_3/2\) and \(\alpha>1/4\).
+Hamilton's equations at their midpoint give
+\[
+ f\bigl((x+y)/2\bigr)
+   =(cI_3,-c^2I_3/6,3c/2,0,(0,0),(-c/2,0)).
+\]
+Multiplication by \(k\) gives \(y-x\). Since \(c<2\), the velocity is uniformly bounded and \(b_h(k)\ge\sqrt{k}\). Direct substitution gives
+\[
+ \mathcal H_\perp(\rho)=\frac{\rho^2[1-c^2(1+\rho)^2]}{8(1+\rho)^{3/2}},
+ \qquad
+ \mathcal H_\perp(u)=-\frac{u^3}{2(1-u)^2(1+u)^{3/2}} .
+\]
+Dividing by \(k^3\) gives \(-c^5/[16(1+u)^{3/2}]\).
+The largest squared velocity in the four slots is \(21c^2/4\).
+Hence the increment is \(\sqrt{21}\,u\), which is at most \(\sqrt k\)
+precisely when \(u\le2/23\), or equivalently \(k\le84/529\).
+This suffices for acceptance for every \(h>0\).
+As \(u\downarrow0\), both endpoints tend to \eqref{eq:seed0}.
+The endpoint derivative of the residual at the limiting state and
+\(k=0\) is the identity. The implicit function theorem with parameters
+\((x,k)\) puts these steps on the local solution branch for their
+respective inputs once \(u\) is sufficiently small.
+\end{proof}
+For the unnormalized integral of this constant density over the \(2\pi\)-periodic cube, the corresponding coefficient is \(-(2\pi)^3/16\). The example concerns the constraint density at \(s=0\).
+
+\begin{corollary}[Defect at a fixed input]\label{cor:fixed-defect}
+For \eqref{eq:seed0}, let \(y\) be the endpoint on the branch of \eqref{eq:Hhom} issuing from \(x\) at \(k=0\)
+and \(m=(x+y)/2\). Write \(D=\mathcal H_\perp\) for the lapse
+derivative evaluated with \(s\) set to zero. Then
+\begin{align*}
+ D(m)&=k^3/16+O(k^4), &s(y)&=-k^4/16+O(k^5),\\
+ D(y)&=-k^3/16-9k^4/64+O(k^5),&
+ \partial_\alpha\mathcal H(y)&=-k^3/16-21k^4/64+O(k^5).
+\end{align*}
+This branch is accepted for all sufficiently small \(k>0\), uniformly
+in \(h>0\). For \(L\ge128\) and \(0<k\le1/100\), its extension by
+zero vector variables is the unique accepted homogeneous endpoint
+of \eqref{eq:hom-full}, and
+\[
+ \left\{\frac{D(m)}{k^3},\frac{-D(y)}{k^3},
+ \frac{-\partial_\alpha\mathcal H(y)}{k^3},
+ \frac{-s(y)}{k^4}\right\}\subset\left(\frac3{50},\frac7{100}\right).
+\]
+\end{corollary}
+\begin{proof}
+Use coordinates \((q,\pi,\alpha,s,\phi,p)\) with the common metric and
+momentum entries. The trace pairing divides the \(q,\pi\) derivatives
+of the restricted Hamiltonian by three in Hamilton's equations.
+By \eqref{eq:diag-ham},
+\begin{align*}
+ F:=8q^{3/2}D&=-36q^2\pi^2+4p^2+q^3\phi^2,\\
+ \partial_\alpha\mathcal H-D&=(-9\alpha s q\pi+9\alpha^2s^2/8)/q^{3/2}.
+\end{align*}
+Set \(t=k/2\). The implicit function theorem gives an analytic
+midpoint \(m=x+tf(m)\). Direct differentiation gives
+\begin{align*}
+ A=f(x)&=(1,-1/6,3/2,0,0,-1/2),\\
+ B=f'(x)A&=(5/2,-1/3,9/2,0,-1/2,-3/2).
+\end{align*}
+For \(g(r)=D(m+r f(m))=\sum_j g_jr^j\), we obtain
+\[
+ g_2=-3t/4+O(t^2),\qquad g_3=-1/4-9t/8+O(t^2).
+\]
+Indeed, this line is \(x+rA+t(A+rB)+O(t^2)\).
+On it the constant and linear coefficients in \(t\) of \(F\)
+are \(-2r^3-r^4\) and \(-6r^2-21r^3-11r^4\), respectively.
+Division by \(8q^{3/2}\) gives the displayed coefficients.
+
+Write \(\mathcal H=\alpha D+sR\) with \(R\) analytic. Since \(D\) is
+independent of \(\alpha,s\), we have \(g_1=\{D,\mathcal H\}(m)=O(s(m))\).
+The identity \(s(m)=-t\partial_\alpha\mathcal H(m)\) thus gives
+\(s(m)=-t(g_0+O(s(m)))\) and \(g_1=O(t|g_0|)\). Consequently
+\[
+ 0=D(x)=g(-t)=g_0+O(t^2|g_0|)-t^3/2+O(t^4),
+\]
+so \(D(m)=g_0=t^3/2+O(t^4)\) and \(s(y)=2s(m)=-t^4+O(t^5)\).
+Central subtraction now yields
+\[
+ D(y)=g(t)-g(-t)=2tg_1+2t^3g_3+O(t^5)
+ =-t^3/2-9t^4/4+O(t^5).
+\]
+Finally \(\partial_\alpha\mathcal H(y)-D(y)=(3+O(t))s(y)\).
+Local admissibility follows by openness, and
+\(J(y)=\sqrt{21}\,k/2+O(k^2)\) while \(b_h(k)\ge\sqrt{k}\).
+
+For the stated finite range, Proposition~\ref{prop:hom-full},
+Lemma~\ref{lem:commute} and Theorem~\ref{thm:diag-count} reduce
+every accepted homogeneous root to these six coordinates.
+The bound \(b_h(k)<4/5\) puts every accepted midpoint in
+\(C=x+[-2/5,2/5]^6\). The rational calculation in
+\texttt{supplement/diagonal/interval.py} bounds each derivative term
+of \(T_k(m)=x+kf(m)/2\) on \(C\), giving
+\(\sup_C\|T_k'\|_\infty\le931/2400<1\). Thus \(C\) contains at most one
+fixed point. Five iterations from \(x\) modulo \(k^6\) give a polynomial
+\(\mathcal P_5(k)\) of degree at most five. The same calculation verifies
+\[
+ B_k=\mathcal P_5(k)+k^6[-250,250]^6\subset C,\qquad
+ T_k(B_k)\subset\operatorname{int} B_k,\qquad
+ \sup_{m\in T_k(B_k)}\|m-x\|_\infty\le k .
+\]
+The contraction theorem on \(B_k\) gives a fixed point. Each endpoint
+coordinate differs from its initial value by at most \(2k\), so the
+metric and lapse stay positive. Each slot contains at most four
+entries, giving an increment at most \(4k<\sqrt{k}\). Uniqueness
+in \(C\) and compactness imply continuity in \(k\) down to \(k=0\),
+so this is the branch through \(x\).
+
+For these checks a term of degree \(j>6\) in a product contributes
+to the sixth-order remainder with interval factor \([0,100^{6-j}]\).
+For \(q^r\) expanded at one through degree five the remainder is
+\(\binom r6(q-1)^6\xi^{r-6}\) with \(\xi\) between one and \(q\).
+Substitution of the image enclosures into the four ratios gives the
+claimed bounds, with \(-s(y)/k^4=\partial_\alpha\mathcal H(m)/k^3\).
+\end{proof}

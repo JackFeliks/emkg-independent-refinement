@@ -1,0 +1,586 @@
+\section{Gauge-invariant selection on a three-dimensional lattice}\label{sec:transfer}
+
+The argument has two parts. A regular discrete orbit with a uniform
+distance to the chart boundary gives a gauge-invariant selection rule.
+Given uniform derivative bounds through order four, we construct
+such an orbit from two estimates on a family of lattices. We do not
+prove these estimates for the EMKG density. For that application
+we use an orbit from~\cite{Feliks}.
+
+\subsection{The observed increment}
+
+Fix \(T>0\). Put \(h=2\pi/(n+1)\), \(k=T/N\), and
+\(\Lambda_h=(\mathbb Z/(n+1)\mathbb Z)^3\), with \(n,N\ge1\).
+Write \(\tau_a\) for translation by one site in direction \(a\),
+\(\Delta_a=\tau_a-1\), and \(d_a^\eta=(\tau_a^\eta-1)/(\eta h)\)
+for \(\eta=\pm1\). The canonical pairs are the gravitational variables
+\((X,P)\), the real two-component scalar \((\phi,p)\), and the link
+variables \((\ell_a,E^a)\). Here \(P=(\pi,s,r)\), and \(X=(q,\alpha,\beta)\) consists of
+a symmetric metric, lapse and shift. In each gravitational ten-vector,
+off-diagonal matrix entries are multiplied by \(\sqrt2\) to represent
+the Frobenius pairing. We use \(\ell_a^+=\ell_a\),
+\(\ell_a^-=\tau_a^{-1}\ell_a\), and likewise for \(E\).
+
+The linear observation \(J_h\) records \(X,P,\phi,p\), the two gravitational
+differences \((d_a^+\pm d_a^-)X/2\), and, for both orientations,
+\[
+ \ell_a^\eta,\quad E^{a,\eta},\quad \tau_a^\eta\phi,\quad
+ d_a^\eta\phi,\quad d_a^\eta\ell_b^\eta-d_b^\eta\ell_a^\eta .
+\]
+Use the maximum over slots, with Euclidean norms on gravitational
+ten-vectors and coordinate maxima on scalar pairs. Write
+\[
+ |z|_J=\max_{j\in\Lambda_h}|(J_hz)_j|,\qquad
+ \|z\|_J^2=\frac1{|\Lambda_h|}\sum_j|(J_hz)_j|^2,\qquad
+ j_h(x,y)=|y-x|_J .
+\]
+The undifferentiated slots separate states. A compact convex observation
+chart \(U\) determines the states for which every \((J_hx)_j\) belongs
+to \(U\). We write \(x\in U_h\). Clearance \(\rho\) means that the
+closed ball of radius \(\rho\) in the slot maximum norm about each
+observation lies in \(U\). If the chart also records the scalar mesh
+spacing \(h\), use the slice at that spacing for membership and
+clearance. The spacing is constant across the lattice, so its
+increment vanishes. For EMKG
+we require \(q>0\) as a quadratic form, \(\alpha>0\), and
+\(q(\beta,\beta)<\alpha^2\) throughout the chart.
+
+Let \(\mathcal I(u_1,u_2)=(-u_2,u_1)\), let \(e\ne0\) be the charge coupling,
+and put \(U_a^\eta(x)=\exp(e\eta h\ell_a^\eta(x)\mathcal I)\). In the increment
+\(j_h(x,y)\), use Euclidean norms for scalar pairs and replace the shifted
+and differentiated scalar increments by
+\[
+ U_a^\eta(x)\tau_a^\eta\delta\phi,\qquad
+ \frac{U_a^\eta(x)\tau_a^\eta\delta\phi-\delta\phi}{\eta h},
+ \qquad \delta\phi=\phi_y-\phi_x .
+\]
+Denote the result by \(j_h^{\rm gi}(x,y)\). The transport uses the input
+link in both terms involving the shifted scalar.
+We call \(j_h(x,y)\le b_h(k)\) the \emph{bare test} and
+\(j_h^{\rm gi}(x,y)\le b_h(k)\) the \emph{transported test}.
+Where indicated, we allow the threshold to vary.
+
+\begin{lemma}[Comparison in a fixed gauge]\label{lem:3d-guard}
+The increment \(j_h^{\rm gi}\) is unchanged by applying the same static
+gauge transformation to both endpoints,
+\[
+ (\phi,p)\mapsto(\exp(e\chi \mathcal I)\phi,\exp(e\chi \mathcal I)p),\qquad
+ \ell_a\mapsto\ell_a-d_a^+\chi ,
+\]
+and by common link shifts \(2\pi m_a/(eh)\) with integer-valued \(m_a\).
+If all input links have modulus at most \(M\), then for every \(y\),
+\[
+ C_M^{-1}j_h(x,y)\le j_h^{\rm gi}(x,y)\le C_M j_h(x,y),
+ \qquad C_M=\sqrt2(1+|e|M).
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(R_j=\exp(e\chi_j \mathcal I)\). For either sign, the transformed
+oriented link is \(\ell_a^\eta-d_a^\eta\chi\), since
+\(\tau_a^{-1}d_a^+=d_a^-\). Thus at \(j\) the new transport is
+\(R_j U_a^\eta R_{j+\eta a}^{-1}\), where \(j+\eta a\) denotes the
+neighbor in direction \(\eta a\). Both transported scalar increments
+rotate by \(R_j\), as do the nodal scalar increments. All common
+link additions cancel in the link and curl increments. For integer
+shifts the extra angles are \(2\pi m_a(j)\) and
+\(-2\pi m_a(j-a)\), respectively.
+
+The Euclidean norm of the difference of the two derivative increments is at most
+\(|e|M|\tau_a^\eta\delta\phi|_2\), since
+\(\|\exp(\theta \mathcal I)-1\|_{2\to2}\le|\theta|\).
+The last scalar norm is at most \(\sqrt2\,j_h\) and also at most
+\(j_h^{\rm gi}\). Comparing each slot gives
+\(j_h^{\rm gi}\le\sqrt2(1+|e|M)j_h\) and
+\(j_h\le(1+|e|M)j_h^{\rm gi}\), which suffice.
+\end{proof}
+
+\begin{proposition}[Transfer of branch selection]\label{prop:3d-guard}
+Suppose there are a chart \(U\), constants \(\rho>0\), \(B\ge0\)
+and cutoffs \(n_0,N_0\) such that, for all \(n\ge n_0\) and
+\(N\ge N_0\), an exact midpoint orbit \(x_0,\dots,x_N\) has
+clearance \(\rho\) in \(U_h\), satisfies \(j_h(x_i,x_{i+1})\le Bk\),
+and has \(x_{i+1}\) as the only exact successor of \(x_i\) in
+\(U_h\) for every \(i<N\).
+Set \(b=\sqrt{\sqrt h+k}\). After increasing the two cutoffs if necessary,
+at each \(i<N\),
+\[
+ j_h^{\rm gi}(x_i,x_{i+1})\le b/2,\qquad
+ j_h^{\rm gi}(x_i,y)>2b
+ \quad\text{for every other exact successor }y .
+\]
+Every prefix of length at most \(N\) from the prescribed seed selected with thresholds
+in \([b/2,2b]\) agrees with this orbit.
+\end{proposition}
+
+\begin{proof}
+The fixed chart bounds the input links by some \(M\). Take
+\(2C_M b\le\rho\) and \(C_M B\sqrt{k}\le1/2\), possible independently
+since \(b\to0\) and \(k/b\le\sqrt{k}\).
+Lemma~\ref{lem:3d-guard} gives the first inequality and places every
+candidate with increment at most \(2b\) inside \(U_h\).
+Uniqueness there gives the second inequality. Induction proves the prefix
+statement.
+\end{proof}
+
+Only the chosen representative needs the link bound. The lemma
+asserts invariance of the increment. It makes no claim that the
+chart or an arbitrary update law is invariant. Transporting an
+entire solution set would also require equivariance of that law.
+A whole turn at only one endpoint can change the increment.
+
+Even for data depending on one coordinate, \(j_h^{\rm gi}\) can
+differ from \eqref{eq:seven}. For example, a nonzero transverse link
+can contribute \((\exp(eh\ell_y \mathcal I)-I_2)\delta\phi/h\) when the raw
+transverse difference vanishes.
+
+\begin{corollary}[Homogeneous acceptance]\label{cor:hom-gi}
+For the homogeneous Hamiltonian \eqref{eq:hom-full}, identify
+\(L=n+1\), \(\ell=A\) and \(e=1\). From the input in Section~\ref{sec:hom-full},
+the increment \(j_h^{\rm gi}\) agrees on every admissible homogeneous
+root with the increment used in Proposition~\ref{prop:hom-full}.
+Thus the acceptance counts there also hold with \(j_h^{\rm gi}\).
+\end{corollary}
+\begin{proof}
+The input transport is the identity. For constant endpoints the
+difference and curl slots vanish and the shifted values repeat nodal
+values. The gravitational slots group the shift and its momentum
+with the other entries of \(X\) and \(P\), respectively.
+The proof of Proposition~\ref{prop:hom-full} gives \(\beta=r=0\)
+even before the link test. Both increments thus reduce to the maximum
+of the four quantities in Section~\ref{sec:matrix} and the two
+coordinate maxima of the link and electric increments.
+\end{proof}
+
+\subsection{Uniform estimates sufficient for a regular orbit}
+
+Consider the unweighted canonical Hamiltonian and midpoint rule
+\begin{equation}\label{eq:3d-midpoint}
+ H_h(x)=\sum_j \mathcal L_h((J_hx)_j),\qquad
+ F_h=\mathbb J\nabla H_h,\qquad y-x=\hat kF_h((x+y)/2),
+\end{equation}
+where \(\mathbb J\) is the constant canonical matrix. We use Euclidean
+gradients in the packed coordinates. The same density is used at every
+site, without explicit dependence on position. Accordingly \(F_h\)
+commutes with lattice translations, and \(U_h\) is translation
+invariant. Assume that \(\mathcal L_h\) has uniformly
+bounded derivatives through order four on a neighborhood of \(U\). An exact candidate must have its midpoint in the domain of the differentiable Hamiltonian.
+The observation is the one above. The following two hypotheses are
+uniform for sufficiently small \(h,\hat k>0\), with no condition on \(\hat k/h\).
+
+\paragraph{One-sided comparison.}
+For each fixed \(\Theta>0\) there are \(c,C,D>0\) and a functional
+\(\mathcal E_h\) such that
+\(c\|x-u\|_J^2\le\mathcal E_h(x,u)\le C\|x-u\|_J^2\) on \(U_h^2\).
+The functional may depend on \(\Theta,h,\hat k\) but is the same at every
+time index for fixed \(\Theta,h,\hat k\). The constants are uniform in \(h,\hat k\).
+Write \(\bar u=(u+v)/2\) and \(d=(v-u)/\hat k\).
+Whenever \(x,y,u,v\in U_h\), \(x,y\) solve \eqref{eq:3d-midpoint}, and
+\(|d|_J\le\Theta,\ \max_a|\Delta_a\bar u|_J\le\Theta h\), assume
+\begin{equation}\label{eq:3d-energy}
+ \mathcal E_h(y,v)-\mathcal E_h(x,u)
+ \le \hat kD\bigl(\|x-u\|_J^2+\|y-v\|_J^2+\|d-F_h(\bar u)\|_J^2\bigr).
+\end{equation}
+Only the comparison pair \(u,v\) needs these regularity bounds.
+
+\paragraph{Reference at every shortened step.}
+Fix a seed \(x_0=x_0(h)\). For every sufficiently large \(n,N\) independently and every \(0<\hat k\le k\), suppose
+there exist reference states \(v_0,\ldots,v_N\) with clearance
+\(\rho>0\). Put \(\bar v_i=(v_i+v_{i+1})/2\),
+\(d_i=(v_{i+1}-v_i)/\hat k\) and \(r_i=d_i-F_h(\bar v_i)\).
+For a common \(A>0\), all directions \(a,b\), and applicable indices,
+assume
+\begin{equation}\label{eq:3d-ref}
+ \begin{gathered}
+ |d_i|_J\le A,\qquad |\Delta_a v_i|_J\le Ah,\qquad
+ |\Delta_b\Delta_a\bar v_i|_J\le Ah^2,\\
+ \|x_0-v_0\|_J+\|r_i\|_J\le Ah^2,\qquad
+ \|\Delta_a(x_0-v_0)\|_J+\|\Delta_a r_i\|_J\le Ah^3 .
+ \end{gathered}
+\end{equation}
+The reference may depend on \(h,\hat k,N\). A continuous choice in \(\hat k\)
+is unnecessary. A consistency bound \(O(h^2+\hat k^2)\) for the velocity
+defect of a sampled continuum solution would not suffice here.
+The two meshes may be refined independently, so the \(\hat k^2\) term
+cannot in general be absorbed into \(O(h^2)\).
+
+\begin{theorem}[Independent refinement under the two estimates]\label{thm:3d-regular}
+Assume the derivative bounds on \(\mathcal L_h\), \eqref{eq:3d-energy}
+and \eqref{eq:3d-ref}, uniformly as stated above. Then there exist cutoffs \(n_0,N_0\)
+such that for every \(n\ge n_0,\ N\ge N_0\) an orbit of
+\eqref{eq:3d-midpoint} at \(\hat k=k\) satisfies the hypotheses of
+Proposition~\ref{prop:3d-guard}, with clearance \(\rho/2\).
+Uniformly in \(i\) and \(a\),
+\[
+ \|x_i-v_i\|_J=O(h^2),\qquad
+ \|\Delta_a(x_i-v_i)\|_J=O(h^3).
+\]
+If at \(\hat k=k\) the reference has observed root-mean-square (RMS) error \(O(h^2+k^2)\)
+against a specified sampled continuum trajectory, the same error bound
+holds for the selected orbit at the times \(t_i=ik\). The cutoffs
+may depend on the fixed horizon \(T\).
+\end{theorem}
+
+\begin{proof}
+Use normalized spatial norms \(\|\cdot\|_p\), \(p=2,\infty\),
+of the slot norm on arrays of observations. If the mesh is a slot,
+its value is \(h\) in the chart and zero in a difference.
+Write \(J_h=A_0+h^{-1}A_1\) with \(A_0,A_1\) fixed matrix stencils.
+Since \(A_1\) reads only configurations, \(A_1\mathbb J A_1^*=0\).
+Its coefficient matrices sum to zero, so both \(A_1\) and its
+Euclidean transpose \(A_1^*\) kill constant arrays. Therefore
+\(K_h=J_h\mathbb J J_h^*\) has only orders \(1,h^{-1}\), and
+the coefficient of \(h^{-1}\) kills constants. Subtract the central
+value in each shifted term of this coefficient and telescope over
+unit shifts. Translation is isometric for both norms, giving
+\begin{equation}\label{eq:3d-stencil}
+ \|K_h w\|_p\le C_*\left(\|w\|_p+
+       h^{-1}\sum_a\|\Delta_a w\|_p\right).
+\end{equation}
+For \(g=\nabla\mathcal L_h\) acting sitewise we have
+\(J_hF_h(u)=K_hg(J_hu)\). In particular there is a uniform \(B\)
+such that \(|F_h(u)|_J\le B\) on the chart whenever
+\(\max_a|\Delta_a u|_J\le(A+2)h\).
+
+Fix \(0<\hat k\le k\), take a reference for this \(\hat k\), and consider an
+exact history from \(x_0\) in the chart with
+\(\max_a|\Delta_a\bar x_i|_J\le(A+2)h\).
+Write \(z_i=x_i-v_i\) and \(w_i^a=v_i+\tau_a z_i\).
+Take the comparison bound \(\Theta\) larger than
+\(A,B,2A+B,3A+2\), once for all comparisons.
+For \(E_i=\mathcal E_h(x_i,v_i)\), \eqref{eq:3d-energy} gives
+\[
+ E_{i+1}-E_i\le \hat kK(E_i+E_{i+1}+h^4),\qquad E_0=O(h^4).
+\]
+For \(\hat kK\le1/2\), \(E_i+h^4/2\) grows by at most
+\((1+\hat kK)/(1-\hat kK)\le1+4\hat kK\) per step. Since \(N\hat k\le T\),
+\(\|z_i\|_J=O(h^2)\). The inverse estimate
+\(|z|_J\le(2\pi/h)^{3/2}\|z\|_J\) gives
+\(|z_i|_J=O(\sqrt h)\). Hence \(x_i,w_i^a\) have clearance
+at least \(\rho/2\) for small \(h\).
+The observed velocities of \(w^a\) are bounded by \(2A+B\),
+and \(|\Delta_b\bar w_i^a|_J\le(3A+2)h\).
+
+Fix \(i,a\), and abbreviate \(u=\bar v_i,\ d=\Delta_a u,\ z=\tau_a\bar z_i\).
+Translation equivariance gives
+\[
+ \frac{w_{i+1}^a-w_i^a}{\hat k}-F_h(\bar w_i^a)
+   =R_a-\Delta_a r_i,\quad
+ R_a=F_h(u+d+z)-F_h(u+z)-F_h(u+d)+F_h(u).
+\]
+Indeed the velocity is \(d_i+\tau_a(F_h(\bar x_i)-d_i)\),
+and \(d_i=F_h(u)+r_i\). The four arguments are
+\(\tau_a\bar x_i,\bar w_i^a,\tau_a\bar v_i,\bar v_i\).
+Thus the observed parallelogram lies in the convex chart.
+
+Write \(U_0,D_1,Z\) for the observations of \(u,d,z\), with the
+fixed mesh coordinate included only in \(U_0\) if needed. Then
+\(J_hR_a=K_hW\), where
+\[
+ W=\int_0^1\!\!\int_0^1
+ D^2g(U_0+tD_1+rZ)[D_1,Z]\,dt\,dr .
+\]
+For each \(b\), including \(b=a\), we have
+\(|D_1|=O(h)\), \(|\Delta_bD_1|=O(h^2)\),
+\(|\Delta_b U_0|=O(h)\) and \(|Z|=O(1)\).
+To estimate \(\Delta_b W\), first vary the two arguments of
+the bilinear form and then its base point. The sum of the three
+bounds on the change of the integrand is at most
+\[
+ C\bigl(h^2|\tau_b Z|+h|\Delta_b Z|+
+         h|Z|(h+|\Delta_b Z|)\bigr).
+\]
+The last term uses the uniform bound on \(D^3g\), hence the
+fourth derivative of the density. Hence \(|W|\le Ch|Z|\) and
+\(|\Delta_bW|\le Ch(|\Delta_b Z|+h(|Z|+|\tau_bZ|))\).
+Using \eqref{eq:3d-stencil} and squaring gives
+\[
+ \|R_a\|_J^2\le C\left(h^2\|\bar z_i\|_J^2+
+                         \sum_b\|\Delta_b\bar z_i\|_J^2\right).
+\]
+Put \(S_i=\sum_a\mathcal E_h(x_i,w_i^a)\).
+Since \(x_i-w_i^a=-\Delta_a z_i\), convexity of the squared norm
+and coercivity bound the last sum by \((S_i+S_{i+1})/(2c)\).
+Sum \eqref{eq:3d-energy} over the three choices of \(a\).
+Using \(\|\Delta_a r_i\|_J\le Ah^3\) and the initial shifted bound gives
+\[
+ S_{i+1}-S_i\le \hat kK'(S_i+S_{i+1}+h^6),\qquad S_0=O(h^6).
+\]
+The preceding iteration yields \(\|\Delta_a z_i\|_J=O(h^3)\).
+Thus \(|\Delta_a\bar z_i|_J=O(h^{3/2})\), improving the assumed
+midpoint bounds to \((A+1)h\) uniformly in \(\hat k\).
+
+For existence work in the finite-dimensional space of displacements
+\(p_1,\ldots,p_N\), with \(p_0=0\). Let \(K_0\) impose
+\(x_i=x_0+p_i\in U_h\) and the bounds \((A+2)h\) on midpoint
+differences. It is compact and convex by injectivity and linearity
+of \(J_h\). Apply both initial estimates at \(\hat k=k\) and the inverse
+estimate to obtain clearance \(\rho/2\) for \(x_0\) and
+\(\max_a|\Delta_a x_0|_J\le Ah+O(h^{3/2})\).
+Thus \(0\in\operatorname{int}K_0\). Define on \(K_0\)
+\[
+ \Phi(p)_i=k\sum_{j=0}^{i-1}
+       F_h\bigl(x_0+(p_j+p_{j+1})/2\bigr).
+\]
+Convexity puts the midpoints in the chart, so \(\Phi\) is continuous.
+For \(0<\lambda\le1\), subtracting consecutive equations in
+\(p=\lambda\Phi(p)\) gives an exact history at \(\hat k=\lambda k\).
+The uniform improvements exclude boundary zeros. At \(\lambda=0\)
+the sole zero is the origin. Hence the Brouwer degree of
+\(\operatorname{Id}-\lambda\Phi\) at zero on \(\operatorname{int}K_0\)
+is one throughout, proving existence at \(\hat k=k\).
+The proof requires no continuous choice of references.
+
+The bound \(B\) gives \(j_h(x_i,x_{i+1})\le Bk\).
+Take this exact step as the comparison pair for any exact successor
+\(y\in U_h\) of \(x_i\). The initial error and the comparison residual
+are zero, so \((c-kD)\|y-x_{i+1}\|_J^2\le0\).
+For \(kD<c\) this gives equality of the endpoints.
+All restrictions are separate upper bounds on \(h\) and \(k\).
+The continuum estimate follows by the triangle inequality.
+\end{proof}
+
+\input{seed}
+
+\subsection{Application to smooth constrained data}\label{sec:application}
+
+The update in this application uses the Hamiltonian
+\eqref{eq:source-H}. We draw on the regular trajectories constructed
+in~\cite{Feliks}. The argument below is independent of
+Theorem~\ref{thm:3d-regular}.
+
+\paragraph{The imported estimates.}
+The following statement combines several results of~\cite{Feliks}.
+It allows more general starts than the main theorem of paper~A.
+For each integer \(m\ge4\) there is a number \(\delta_m>0\) with
+the following property. Take any real \(\kappa,e,\mu\) with
+\(\kappa e\ne0\) and smooth \(2\pi\)-periodic admissible canonical
+data on the three-torus satisfying \eqref{eq:source-data}. Suppose
+\begin{equation}\label{eq:source-small}
+ \sum_{\nu\in\mathbb Z^3}(1+\|\nu\|_\infty)^{2(m+2)}
+ \|\widehat{X-X_{\rm flat}}(\nu)\|_\infty^2\le\delta_m^2,
+ \qquad X_{\rm flat}=(I_3,1,0).
+\end{equation}
+Use normalized Fourier coefficients with kernel
+\((2\pi)^{-3}\exp(-\mathrm i\nu\cdot x)\) and the maximum over the
+ten packed components. The same \(\delta_m\) works for both signs
+of \(\kappa\). The test concerns only \(X\).
+
+These data have a smooth development on a grid-independent interval
+\([0,T_*]\), \(T_*>0\). Fix \(0<T\le T_*\). Write \(a_h=S_h\)
+for the uncorrected sample at time zero defined in Section~\ref{sec:seed}.
+This is exactly \texttt{samplePhase} in \texttt{ContinuumBase.lean}
+at time zero. It takes the gravitational and scalar pairs at nodes,
+the potential averaged along each edge and the electric field at the
+edge midpoint. The substitution \(r=h\theta\) in the edge integral
+gives \texttt{edgeAverage} in \texttt{EdgeAverage.lean}.
+Fix a family \(u_h\) and constants \(A,F\ge0\). On all sufficiently
+fine grids assume zero primary momenta, exact nodal Gauss law as in
+Section~\ref{sec:seed}, and
+\begin{equation}\label{eq:source-start}
+ \|u_h-a_h\|_J\le Ah^2,\qquad
+ \max_a\|\Delta_a(u_h-a_h)\|_J\le Fh^3.
+\end{equation}
+There are a compact convex observation chart \(U\), constants
+\(B,D_0\ge0\), \(\rho>0\) and cutoffs \(n_0,N_0\) such that the following
+hold for all \(n\ge n_0,\ N\ge N_0\) with \(k=T/N\).
+\begin{enumerate}
+\item An exact orbit \(x_0=u_h,\ldots,x_N\) lies in \(U_h\),
+has \(j_h(x_i,x_{i+1})\le Bk\) and has a unique exact successor
+in \(U_h\) at each \(i<N\). Its prefixes are exactly the prefixes
+accepted by the bare test with budget \(b\).
+\item There is a sequence \(v_0,\ldots,v_N\) with clearance \(\rho\)
+in the same chart. Every exact history \(y_0=u_h,\ldots,y_d\)
+in \(U_h\), \(d\le N\), satisfies
+\(\|y_i-v_i\|_J\le D_0h^2\) for all \(i\le d\).
+\end{enumerate}
+The horizon may depend on the couplings and data. The chart,
+constants and cutoffs may also depend on \(T\) and the chosen family.
+
+\paragraph{Where the first orbit comes from.}
+The two items play different roles. Item~2 by itself could hold
+if there were no exact histories. Item~1 supplies an orbit of
+length \(N\) from the prescribed start. We can therefore apply
+item~2 to that very orbit and then use the clearance of the
+comparison sequence to control its distance from the boundary.
+
+In~\cite{Feliks}, \texttt{short\_near} chooses \(\delta_m\) before
+the couplings and data. Finite subsums of \eqref{eq:source-small}
+give \texttt{DataSmall}. As in \texttt{both\_initializations},
+\texttt{initial\_constraints} gives the development and
+\texttt{config\_trace} transfers this bound to its initial slice.
+Apply \texttt{short\_near}, restrict the development to the chosen
+horizon and use \texttt{variational\_iff} for its continuum law.
+
+The two starts in the main theorem of paper~A have specific forms.
+For \eqref{eq:source-start} we use the more general argument of
+\texttt{regular\_limit}, before any change of chart.
+The source files below are in \texttt{lean/} at the revision
+in~\cite{Feliks}. The result \texttt{reg\_ref\_solution\_rate}
+in \texttt{RegRefRate.lean} with bound \(A\)
+supplies \(U\) and \texttt{RegRefRate}. In this chart the construction
+in \texttt{RegPath.lean} applies. Here \texttt{regular\_path} projects a \texttt{RegularRun} from
+\texttt{regular\_path\_full} using the two bounds in
+\eqref{eq:source-start}. The fields of \texttt{RegularRun}
+are defined in \texttt{RegJointBase.lean}. The field
+\texttt{inside} gives chart membership.
+For each step take the next state of this run as the candidate.
+The equality with the selected successor is then reflexive, so
+the equivalence in \texttt{only} gives bare acceptance at the
+original threshold \(b\). In particular the pair solves the
+exact update equation. For the increment in item~1,
+take the maximum over sites in the second clause of
+\texttt{StepBounds}. At each reached input, \emph{every} other
+exact successor in \(U_h\) is excluded, including those that fail
+the bare budget. This is the uniqueness assertion of
+\texttt{Determined.unique}. Both definitions are in
+\texttt{ActualSmooth.lean}. This is essential because the
+transported bound \(2b\) gives only \(j_h\le 2C_M b\).
+At the original budget \(b\), bare accepted prefixes agree by
+\texttt{RegularRun.prefix}.
+Apply the same \texttt{RegRefRate} (defined in
+\texttt{RegRefSpec.lean}) to \(u_h\) with \(Nk=T\)
+and the first bound of \eqref{eq:source-start} to obtain item~2.
+Here \(D_0\) and \(\rho\) are independent of \(n,N\). The ball in
+\texttt{BufferAt} supplies clearance on its fixed-mesh slice.
+The comparison sequence in item~2 comes directly from
+\texttt{RegRefRate}. We need no identification with the companion
+sequence in \texttt{regular\_path\_full}.
+Only the buffer and the distance estimate for histories are used here. The bound
+on translated velocity defects in that result does not by itself
+give the unshifted defect bound in \eqref{eq:3d-ref}.
+We also make no use of the readout bound as a substitute for
+\eqref{eq:3d-energy}.
+
+\begin{corollary}[Transfer for smooth data]\label{cor:source}
+Under the preceding data and horizon hypotheses, apply the
+two corrections of Section~\ref{sec:seed} to \(a_h\).
+For this start, and separately for every family with zero primary
+momenta, exact nodal Gauss law and \eqref{eq:source-start}, the conclusions of
+Proposition~\ref{prop:3d-guard} hold for the update
+of Appendix~\ref{app:source-system}.
+\end{corollary}
+\begin{proof}
+Section~\ref{sec:seed} verifies \eqref{eq:source-start} and the
+nodal Gauss law for the two-stage construction. It leaves the
+primary momenta zero. Apply item~2 to the orbit in item~1
+through \(d=N\). At each time index \(i\le N\),
+\[
+ |x_i-v_i|_J\le(2\pi/h)^{3/2}\|x_i-v_i\|_J
+ \le (2\pi)^{3/2}D_0\sqrt h\le\rho/2
+\]
+after increasing the spatial cutoff. Hence \(x\) has clearance
+\(\rho/2\) in the very chart used for uniqueness.
+Proposition~\ref{prop:3d-guard} now applies.
+\end{proof}
+
+The bounds in \eqref{eq:source-start} avoid any need to identify
+the two-stage construction with the source predicate \texttt{Corrected}.
+Under the hypotheses of \texttt{regular\_path}, the supplementary
+lemma \texttt{regular\_path\_clearance} in \texttt{TransferClearance.lean}
+gives a \texttt{RegularRun}
+with a uniform positive buffer in the same chart through index \(N\).
+The transfer to the gauge-invariant test is proved here on paper.
+
+\begin{corollary}[The first step on the full lattice]\label{cor:first-lattice}
+Take \((\kappa,e,\mu)=(3,1,1/2)\). Extend the input
+\eqref{eq:seed0} by zero vector variables and use the same state
+at every site. For some \(T_*>0\), for each fixed
+\(0<T\le T_*\) and all sufficiently large \(n,N\) independently,
+the first step of \eqref{eq:source-H} with \(k=T/N\) has at least
+four distinct admissible successors. For every threshold in \([b/2,2b]\)
+the same successor, and no other, passes the transported test,
+even among spatially varying competitors. At this successor the lapse momentum
+and the constraint density \(D\) (evaluated with \(s=0\)) of Corollary~\ref{cor:fixed-defect}
+satisfy, at every site,
+\[
+ s(y)=-k^4/16+O(k^5),\qquad D(y)=-k^3/16+O(k^4).
+\]
+The implicit constants are independent of \(n,N,T\).
+Admissibility here imposes the metric, lapse and shift conditions at
+the midpoint and endpoint. We do not require \(y\in U_h\).
+\end{corollary}
+\begin{proof}
+The continuum datum is constant, with \(X=X_{\rm flat}\)
+and, in the notation of Appendix~\ref{app:source-system},
+\(\mathcal K=I_3/2\), \(\theta=3/2\) and \(\rho_{\rm m}=1/2\).
+Thus the scalar constraint reads \(9/4-3/4=3/2\). Both sides of the
+momentum constraint vanish, as do the primary momenta and the Gauss
+residual. Sampling and both corrections leave the data unchanged.
+Corollary~\ref{cor:source} therefore gives the separation for the
+first step, with no restriction to homogeneous competitors.
+
+On constant configurations and momenta, \eqref{eq:source-H} reduces
+to \((n+1)^3\mathcal H_{30}\). Indeed, \(Y=Z=0\), the curls vanish
+and the two scalar orientations give \eqref{eq:hom-full}.
+Translation invariance makes the gradient constant across sites
+at every constant state. Testing against constant variations is
+therefore sufficient, and the same factor \((n+1)^3\) in the
+symplectic form cancels. Thus each homogeneous step solves the
+full lattice equations.
+
+Increase the cutoffs so that \(n+1\ge128\) and \(k\le1/100\).
+The four roots of Theorem~\ref{thm:diag-count} extend by zero vector
+variables since the extra terms have zero first derivatives there.
+They satisfy all three domain conditions. By
+Corollaries~\ref{cor:fixed-defect} and~\ref{cor:hom-gi} the branch
+from zero passes the transported test at \(b\). Separation identifies
+it with the selected successor throughout the threshold interval.
+The two expansions follow from Corollary~\ref{cor:fixed-defect}.
+\end{proof}
+For these constant states the left side minus the right side of the
+first equation in \eqref{eq:source-data} is \(-\kappa D/v\).
+These two normalizations give opposite leading signs.
+
+\paragraph{Holding the step fixed at \(3/20\).}
+Keep the same input but fix \(k=3/20\). For every \(L=n+1\ge8192\)
+there cannot be exactly one accepted endpoint at threshold \(b_h(k)\).
+Indeed, spatial translations preserve the input, the step equation,
+admissibility and the transported test. A unique accepted endpoint
+would therefore be fixed by all translations and hence constant.
+Testing its lattice equation against constant variations
+cancels the common factor \(L^3\) and gives the homogeneous equations. Theorem~\ref{thm:all-hom} leaves only the four roots
+in Table~\ref{tab:diag-jumps}. They have zero vector variables,
+so their increments are independent of \(L\) by
+Corollary~\ref{cor:hom-gi}. The smallest is at least \(0.440456\),
+whereas the budget decreases with \(L\) and is less than \(0.422\)
+already at \(8192\). Thus either no endpoint passes or a nonconstant
+one passes along with a distinct translate. This argument does
+not decide which alternative occurs. Nor does it place \(3/20\)
+within the short horizon of Corollary~\ref{cor:first-lattice}.
+
+\paragraph{Why four solutions persist at small steps.}
+There is also a short way to obtain the lower bound without the
+discriminant calculation. In \eqref{eq:diag-AV} write \(c\) for the
+common \(b_i\) to avoid confusion with the budget. The unsquared
+equations are \(A=0\) and \(V-z\sqrt{1-c}=0\).
+
+For two solutions put \(z=k/(2(1-d))\). At \(k=0\) the second
+equation becomes \(d(d/2+2/3-3c/4)=0\). At \(c=d=0\) the Jacobian
+determinant in \((c,d)\) is \(2/3\). On the other factor,
+\(c=2d/3+8/9\) and \(A=4(9d^2+42d+22)/81\).
+The simple zero \(d=-7/3+\sqrt3\) lies in \((-1,0)\), with
+\(0<c<1\). The derivative of the second equation with respect to
+\(c\) is \(-3d/4\ne0\) there. Thus both points continue by the
+implicit function theorem. For small positive \(k\) they give
+distinct roots with \(z>k/4\), \(z\to0\) and \(|c|<1\).
+
+For the other two, keep \(1/2\le z\le3/2\) and put
+\(d=1-k/(2z)\). At \(k=0\), \(A\) is strictly increasing in
+\(c\in[0,1]\), with \(A(0)<0\) and \(A(1)\ge43/300\).
+The derivative is at least three. These strict sign and monotonicity
+conditions persist uniformly for small \(k\), giving a continuous
+root \(c(z,k)\) in \((0,1)\). At \(k=0\), substitution at the
+rational endpoints gives
+\[
+\begin{array}{c|ccc}
+ z&1/2&1&3/2\\ \hline
+ 100c(z,0)\in&(60,61)&(77,78)&(95,96)\\
+ \operatorname{sign}(V-z\sqrt{1-c})&+&-&+
+\end{array}
+\]
+Indeed \(V>0\) on each indicated interval and the intervals for
+\(V^2\) and \(z^2(1-c)\) are disjoint. The signs persist by continuity.
+There is a root on each side of \(1\), with lapse \(4z/k-1\)
+at the endpoint tending to infinity. Thus a compact chart for the
+selected orbit need not contain the other admissible successors.

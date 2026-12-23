@@ -1,0 +1,132 @@
+\section{Conclusions}
+
+For the input \eqref{eq:seed0} and \(0<k\le3/8\), the matrix problem \eqref{eq:Hhom} exhibits two separate events. The branch from the initial state fails the increment test at \(k=3/20\) with \(L=8192\), yet the change in the number of admissible roots occurs only at \(k_*>0.344261\). For \(L\ge128\), Theorem~\ref{thm:all-hom} excludes all additional
+homogeneous roots in the thirty-variable problem throughout the step range. By Corollary~\ref{cor:fixed-defect}, the unique accepted
+homogeneous endpoint for \(0<k\le1/100\), \(L\ge128\) violates the gravitational
+constraint even though the input satisfies it.
+
+On the spatial grid, preserving the dependence of a row on its site makes the difference between feasible and infeasible radius inequalities at the original cap. Computational result~\ref{res:finite} accounts for
+all accepted histories in its five smaller cases under the stated
+interval hypotheses. At \(16\,384\) sites Theorem~\ref{thm:four-exclusion}
+excludes competing accepted endpoints independently of the local
+operator enclosures. The analytic input satisfies its hypotheses
+directly. The assumed local enclosures supply an accepted history
+through \(1/50\) and place each later input in its checked box.
+The exclusion therefore gives uniqueness even among competitors
+that leave the boxes.
+We have no such conclusion for longer times on this grid or
+for roots outside the budget.
+
+Theorem~\ref{thm:alternating} precludes a small logarithmic norm bound in one natural inner product, even on the local boxes. Proposition~\ref{prop:level} gives both signs of
+the residual pairing within the zero Gauss level. Proposition~\ref{prop:two-metrics}
+and the estimate for general norms that follows it rule out a
+mesh-independent logarithmic norm bound in any norm common to two
+specified equilibria. Establishing a one-sided estimate using a
+state-dependent energy over the full comparison region remains open.
+
+In three dimensions, Proposition~\ref{prop:3d-guard} allows the threshold to vary between \(b/2\) and \(2b\). This robustness rests on three properties. The regular orbit stays a fixed distance from
+the chart boundary, its increments are \(O(k)\), and each reached input
+has a unique successor inside the chart.
+Theorem~\ref{thm:3d-regular} deduces these properties from the derivative
+bounds on \(\mathcal L_h\), \eqref{eq:3d-energy} and \eqref{eq:3d-ref}. We have not proved these
+two estimates for the EMKG density. Corollary~\ref{cor:source}
+uses the earlier construction directly. Corollary~\ref{cor:first-lattice}
+applies it to the homogeneous example and rules out competing accepted
+first steps for each sufficiently short fixed horizon once both
+the spatial and temporal meshes are sufficiently fine. The cutoffs in Corollary~\ref{cor:source} are existential. They do not decide whether a given finite grid is sufficiently fine.
+
+\appendix
+\input{conventions}
+
+\section*{Reproducibility and attribution}
+The accompanying supplement contains the exact elimination and root isolation code, the discrete data and scalar interval replay, the rational radius checks, and a separate distribution of the earlier three-dimensional proof sources~\cite{Feliks}. The latter includes the original notices for the adaptation of harfe's cubical fixed-point formalization. A fresh build and kernel replay checked all \(1\,242\) research modules in paper~A. The Lean proofs in \texttt{supplement/algebra} check the
+exclusion of anisotropy after sorting, reconstruction from the
+polynomial remainder with the correct sign, the inner-product lower
+bound on the invariant plane and the finite-dimensional inequalities
+behind the secant test. The row check in \texttt{supplement/rows}
+concerns the integer arithmetic in Computational result~\ref{res:four}.
+A separate Lean proof there derives existence and uniqueness
+from passing rows and the real bounds \eqref{eq:strict-rows}.
+The derivation of the equations, the root count and the numerical conclusions require the separate arguments and calculations given here. Both local energy programs were rerun on all eight inputs. Their agreement with the records is compatible with the discrete discrepancy in Proposition~\ref{prop:flux}.
+
+\paragraph{Use of computational tools.}
+Earlier work on the project used OpenAI Codex, Claude and Gemini. OpenAI Codex assisted with the mathematical analysis, exact calculations,
+tests and preparation of this manuscript. Claude Opus 5.6 reviewed the
+homogeneous, spatial and three-dimensional arguments and
+separately reviewed the mathematical English. Suggestions
+from the mathematical review led to the diagonal link test, a transverse
+momentum correction in Corollary~\ref{cor:gauss-tangent},
+the comparison on the larger trial boxes and the use of the homogeneous input in
+Corollary~\ref{cor:first-lattice}.
+A Gemini review of an earlier
+draft suggested testing constant weights on the forward difference.
+The two-equilibrium argument arose from examining that suggestion. These model reviews do not constitute human peer review.
+Figure~\ref{fig:roots} was plotted from the reduced equations.
+
+\begin{thebibliography}{10}
+\bibitem{Blondel} V. D. Blondel and Y. Nesterov,
+Polynomial-time computation of the joint spectral radius for some sets of nonnegative matrices,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{31} (2009), 865--876.
+\doi{10.1137/080723764}.
+\bibitem{Brown} J. D. Brown,
+Strongly hyperbolic extensions of the ADM Hamiltonian,
+\href{https://arxiv.org/abs/0803.0334v2}{arXiv:0803.0334v2} (2008).
+\bibitem{Feliks} J. Feliks,
+\emph{Independent refinement and exact branch selection for discrete EMKG},
+Lean 4.31.0 source and technical notes, 13 December 2026.
+\href{https://github.com/JackFeliks/emkg-independent-refinement/tree/078e57e0570660c1ece26d6341f2818a2ad586cc}{Joint distribution, revision \texttt{078e57e05706}}.
+The distribution includes J.~Feliks, \emph{Independent Space--Time
+Refinement and Exact Branch Selection for a Discrete
+Einstein--Maxwell--Klein--Gordon Hamiltonian} (paper~A) and
+\emph{Validated Branch Selection and A Posteriori Certification
+for Implicit Hamiltonian EMKG Evolution} (paper~B), both review
+version~2, 13 December 2026.
+\bibitem{Green} K. R. Green, G. W. Patrick and R. J. Spiteri,
+On theoretical upper limits for valid timesteps of implicit ODE methods,
+\emph{AIMS Math.} \textbf{4} (2019), 1841--1853.
+\doi{10.3934/math.2019.6.1841}.
+\bibitem{Kovacs} B. Kov\'acs and C. Lubich,
+Stability and convergence of time discretizations of quasi-linear evolution equations of Kato type,
+\emph{Numer. Math.} \textbf{138} (2018), 365--388.
+\doi{10.1007/s00211-017-0909-3}.
+\bibitem{Krawczyk} R. Krawczyk,
+Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken,
+\emph{Computing} \textbf{4} (1969), 187--201.
+\doi{10.1007/BF02234767}.
+\bibitem{Richter} R. Richter and C. Lubich,
+Free and constrained symplectic integrators for numerical general relativity,
+\emph{Class. Quantum Grav.} \textbf{25} (2008), 225018.
+\doi{10.1088/0264-9381/25/22/225018}.
+\bibitem{Rouillier} F. Rouillier and P. Zimmermann,
+Efficient isolation of polynomial's real roots,
+\emph{J. Comput. Appl. Math.} \textbf{162} (2004), 33--50.
+\doi{10.1016/j.cam.2003.08.015}.
+\bibitem{Rump} S. M. Rump,
+Verification methods: Rigorous results using floating-point arithmetic,
+\emph{Acta Numer.} \textbf{19} (2010), 287--449.
+\doi{10.1017/S096249291000005X}.
+\bibitem{Soderlind} G. S\"oderlind,
+The logarithmic norm. History and modern theory,
+\emph{BIT Numer. Math.} \textbf{46} (2006), 631--652.
+\doi{10.1007/s10543-006-0069-9}.
+\bibitem{Blackwell} D. Blackwell,
+Discounted dynamic programming,
+\emph{Ann. Math. Statist.} \textbf{36} (1965), 226--235.
+\href{https://www.jstor.org/stable/2238089}{JSTOR 2238089}.
+\bibitem{Calabrese} G. Calabrese, I. Hinder and S. Husa,
+Numerical stability for finite difference approximations of Einstein's equations,
+\emph{J. Comput. Phys.} \textbf{218} (2006), 607--634.
+\doi{10.1016/j.jcp.2006.02.027}.
+\bibitem{Gauckler} L. Gauckler, J. Lu, J. L. Marzuola, F. Rousset and K. Schratz,
+Trigonometric integrators for quasilinear wave equations,
+\emph{Math. Comp.} \textbf{88} (2019), 717--749.
+\doi{10.1090/mcom/3339}.
+\bibitem{Maier} B. Maier,
+Error analysis for full discretizations of quasilinear wave-type equations with two variants of the implicit midpoint rule,
+\emph{IMA J. Numer. Anal.} \textbf{43} (2023), 1149--1180.
+\doi{10.1093/imanum/drac010}.
+\bibitem{Sandretto} J. Alexandre dit Sandretto and A. Chapoutot,
+Validated explicit and implicit Runge--Kutta methods,
+\emph{Reliable Comput.} \textbf{22} (2016), 78--103.
+\href{https://interval.louisiana.edu/reliable-computing-journal/volume-22/reliable-computing-22-pp-078-103.pdf}{Journal text}.
+\end{thebibliography}

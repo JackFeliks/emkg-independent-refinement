@@ -1,0 +1,108 @@
+\section{A periodic reduction with 22 fields}\label{sec:lattice}
+
+We now allow spatial dependence in one direction, retain transverse fields and set \((\kappa,e,\mu)=(1,2,1)\). These parameters differ from \eqref{eq:seed0}. This section defines the finite system used in the interval computation. No continuum limit is needed to define it.
+
+\subsection{Coordinates and Hamiltonian}
+Let \(L\ge8\), \(h=2\pi/L\), and take indices \(i\) modulo \(L\). The metric and its momentum have vanishing \(xz,yz\) entries. The two ordered blocks at a site are
+\begin{align*}
+ &(q_{xx},q_{yy},q_{zz},q_{xy},\alpha,\beta^x,\beta^y,A_x,A_y,\phi_1,\phi_2),\\
+ &(\pi^{xx},\pi^{yy},\pi^{zz},\pi^{xy},s,r_x,r_y,E^x,E^y,p_1,p_2).
+\end{align*}
+The \(x\)-link entries refer to the outgoing edge. We set the unlisted vector components in direction \(z\) to zero. Write \(d=q_{xx}q_{yy}-q_{xy}^2\), \(v=\sqrt{d q_{zz}}\), \(Q=q^{-1}\), and \(\tau=\tr(q\pi)\).
+The admissible domain, called the \emph{chart}, is given at each site by
+\begin{equation}\label{eq:chart}
+ q_{xx}>0,\quad d>0,\quad q_{zz}>0,\quad
+ \alpha>0,\quad \alpha^2>\beta^{\mathsf T}q\beta.
+\end{equation}
+As in Section~\ref{sec:hom-full}, endpoint admissibility alone
+does not guarantee midpoint admissibility.
+Use the operators
+\[
+ Du_i=\frac{u_{i+1}-u_{i-1}}{2h},\qquad
+ Zu_i=\frac{u_{i+1}+u_{i-1}-2u_i}{2h},\qquad
+ \delta^+u_i=\frac{u_{i+1}-u_i}{h}.
+\]
+In particular \(D+Z=\delta^+\). Spatial indices \(a,b,c,m\) range over \(x,y,z\), with summation over repeated indices. The fixed label \(x\) on a component is never summed. With \(\partial_a^h=\mathbf1_{a=x}D\), put
+\begin{align*}
+ \Gamma^a_{bc}&=\tfrac12 Q^{am}
+  \bigl(\partial_b^h q_{mc}+\partial_c^h q_{mb}-\partial_m^h q_{bc}\bigr),
+ &g_a&=\Gamma^b_{ab}, &\Gamma^a&=Q^{bc}\Gamma^a_{bc},\\
+ S^{ab}&=v\left[\left(D\alpha+\tfrac{\alpha}{2}\tr(QDq)\right)Q^{ab}
+       -\alpha(Q(Dq)Q)^{ab}\right],
+ & U&=QZq .
+\end{align*}
+Here \(S^{ab}\) is defined by this product formula. A centered difference of the entire product \(\alpha vQ^{ab}\) would in general give a different value.
+The gravitational density is
+\begin{align}
+ H_g={}&\frac{\alpha}{v}\left(\tr((q\pi)^2)-\frac{\tau^2}{2}\right)
+   +S^{ab}(\Gamma^x_{ab}-\mathbf1_{b=x}g_a)
+   -\alpha vQ^{ab}(g_m\Gamma^m_{ab}-\Gamma^c_{bm}\Gamma^m_{ac}) \notag\\
+ &+\pi^{ab}\beta^xDq_{ab}+2\pi^{xb}q_{ab}D\beta^a
+   +s\left(\beta^xD\alpha-\frac{\alpha^2\tau}{2v}+\frac{\alpha^3s}{8v}\right)\notag\\
+ &+r_a\left(\beta^xD\beta^a+\alpha^2\Gamma^a-\alpha Q^{ax}D\alpha\right)
+   -\frac{\alpha^3}{2v}r^{\mathsf T}Qr \notag\\
+ &+\frac{vQ^{xx}}2\left[
+ \alpha\left(\tfrac12\tr(U^2)-\tfrac14(\tr U)^2\right)
+ -(\tr U)Z\alpha+\frac{(Z\alpha)^2-(Z\beta)^{\mathsf T}q(Z\beta)}{\alpha}
+ \right].\label{eq:grav}
+\end{align}
+
+For each \(\sigma=\pm1\), write \(\ell=\sigma h\), \(u_\sigma=u_{i+\sigma}\) for nodal fields, and use \(A_{x,\sigma},E^x_\sigma\) from site \(i\) for the plus sign and \(i-1\) for the minus sign. Let \(\mathcal R(t)\) rotate a real pair counterclockwise through \(t\). Define
+\begin{align*}
+ W_x&=\frac{\mathcal R(2\ell A_{x,\sigma})\phi_\sigma-\phi}{\ell},
+ & W_y&=\frac{\mathcal R(2\ell A_y)\phi-\phi}{\ell},\\
+ F&=\frac{\sin(2\ell((A_y)_\sigma-A_y))}{2h^2},
+ & E&=(E^x_\sigma,E^y,0),\qquad W_z=0 .
+\end{align*}
+The \(y\)-link starts and ends at the same reduced site. Its transport still contributes. Suppressing the orientation in the arguments, set
+\begin{align}
+ H_\sigma={}&\frac{\alpha}{2}
+ \left[\frac{E^{\mathsf T}qE+|p|^2}{v}
+ +v\left(\frac{F^2}{d}+Q^{ab}\langle W_a,W_b\rangle+|\phi|^2\right)\right]\notag\\
+ &+\beta^x(E^y F+\langle p,W_x\rangle)
+  +\beta^y(\langle p,W_y\rangle-E^x_\sigma F).\label{eq:matter}
+\end{align}
+Use the unweighted sum \(H_h=\sum_i(H_g+(H_++H_-)/2)_i\).
+The vector field \(f_h\) is obtained from the canonical Hamilton equations, multiplying both \(xy\) derivatives by \(1/2\) because the coordinate is a physical matrix entry. Each summand reads three successive sites. Consequently \(f_h'\) has block offsets from \(-2\) to \(2\).
+
+\subsection{Gauss conservation and the observed increment}
+\begin{proposition}\label{prop:gauss}
+At each site, every exact midpoint step for \(f_h\) preserves
+\begin{equation}\label{eq:gauss}
+ G_i=(E^x_i-E^x_{i-1})/h+2(p_{2,i}\phi_{1,i}-p_{1,i}\phi_{2,i}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For arbitrary real periodic \(\chi\), the Hamiltonian \(\sum_i\chi_iG_i\)
+generates the rotations of \((\phi_i,p_i)\) by \(2t\chi_i\) and changes \(A_{x,i}\) by \(-t\delta^+\chi_i\). This follows by differentiation and shifting the electric term by one site. For either link orientation the rotation at the neighboring site cancels its contribution to the change of link angle. Both \(W_x\) and \(W_y\) rotate by \(2t\chi_i\). The remaining terms of \(H_h\) are invariant under this action. Antisymmetry of the Poisson bracket gives \(\sum_i\chi_i DG_i f_h=0\). The off-diagonal bracket weight contributes nothing because \(G_i\)
+is independent of the metric and its momentum. As \(\chi\) is
+arbitrary, each derivative vanishes. The quadratic midpoint identity
+in Section~1 gives, more generally, for \(m=(x+y)/2\),
+\[
+ G_i(y)-G_i(x)=DG_i(m)R_x(y).
+\]
+In particular the difference vanishes at every exact root.
+\end{proof}
+
+For a state increment let \(X,P\) be the first seven entries of its configuration and momentum blocks, and let \(m\) collect the other eight entries. Put \(|X|_*^2=\sum_{a=1}^7 X_a^2+X_4^2\), and use the same norm for \(P\). The numerical test in this section uses \(j_h(x,y)=\mathcal N_h(y-x)\), where
+\begin{equation}\label{eq:seven}
+ \mathcal N_h=\max_i\max\left\{
+ |X_i|_*,|P_i|_*,|DX_i|_*,|ZX_i|_*,
+ |m_i|_\infty,|\delta^+\phi_i|_\infty,|\delta^+ A_{y,i}|
+ \right\}.
+\end{equation}
+The right side is evaluated on increments throughout. This test is specific to the chosen coordinates. For example, take a constant increment with only \(\delta\phi_1=6b_h(k)/5\) nonzero. A common rotation by \(\pi/4\) reduces the maximum to \(6b_h(k)/(5\sqrt2)\), changing the test decision. This example concerns the functional on pairs of states. It makes no assertion that the pair solves \eqref{eq:res}.
+
+\subsection{Initial state for the spatial calculation}
+At \(x_i=ih\), put \(B_i=1+\sin x_i\) and \(C_i=\cos x_i\). In addition to
+\(q=I_3,\ \alpha=1,\ \beta=0,\ s=0,\ r=0\), take
+\begin{align*}
+ & A_x=E^y=0,\quad A_y=B_i,\quad E^x_i=1+\sin(x_i+h/2),\quad
+ \phi=(1,0),\\
+ & p=\left(1,-(E^x_i-E^x_{i-1})/(2h)\right),\quad
+ \pi^{xx}=1,\quad \pi^{xy}=-B_i^2/2,\\
+ &\pi^{yy}=\pi^{zz}=(12+20B_i^2+5C_i^2)/16+(\pi^{xy})^2 .
+\end{align*}
+This datum satisfies \eqref{eq:gauss} with \(G_i=0\) exactly. For these link values the second scalar momentum equals \(-\cos(x_i)\sin(h/2)/h\), the form used to enclose the initial sample at \(16\,384\) sites.
+For the five smaller cases of Section~\ref{sec:finite} the calculation
+uses the equivalent difference of staggered electric fields.

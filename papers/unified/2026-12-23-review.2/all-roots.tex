@@ -1,0 +1,129 @@
+\subsection{The complete count with all thirty variables}
+
+Return to the link expression
+\(F=(A\odot a)^TQu+(A\odot b)^TQw\) in the proof of
+Proposition~\ref{prop:hom-full}. Its sign alone cannot exclude
+arbitrary link values.
+For example, take \(hA=(2\pi/3,-2\pi/3,0)\), \(Q_{11}=Q_{22}=5/8\),
+\(Q_{12}=Q_{21}=-3/8\), \(Q_{33}=1\) and other entries zero.
+Then \(Q\) is positive definite but \(h^2F=-\pi/(4\sqrt3)\).
+This example is not a solution. We now use the metric momentum
+equation to exclude the remaining range of metrics.
+
+\begin{theorem}[Full homogeneous count]\label{thm:all-hom}
+Take the input \eqref{eq:seed0} with zero vector variables.
+For \(0<k\le3/8\) and every \(h>0\), each admissible homogeneous
+solution of \eqref{eq:hom-full} has \(\lambda_{\max}(q)<50\)
+at the midpoint. Consequently for \(L\ge128\) all admissible
+homogeneous solutions have zero vector variables, and
+Theorem~\ref{thm:diag-count} counts them all. Thus there are
+four, three and two distinct admissible roots below, at and above
+\(k_*\), respectively, throughout this step range.
+\end{theorem}
+\begin{proof}
+Use the midpoint notation of Proposition~\ref{prop:hom-full}.
+Let \(0<y_1\le y_2\le y_3<2\) be the eigenvalues of \(Q\), and set
+\(b_i=1-y_i\), \(S=\sum b_i\), \(T=\sum b_i^2\),
+\(d=1-1/\alpha\). The lapse update gives \(\eta=d-S/2\),
+as in \eqref{eq:diag-recon}. Define
+\[
+ c=\frac{2z^2M}{1+z^2M},\quad R=\rho=z^2(2-c)^2,\quad
+ r_0=c(2-c)=RM,\quad e_0=A^TQA,\quad p_i^*=\frac{z}{v y_i}.
+\]
+The lapse momentum equation reads
+\[
+ H_0=\frac{S^2-T}{12}-\frac{\eta^2}{2}-\frac{\eta(2+S)}6
+ =\frac{e_0}2+c .
+\]
+Thus \(0<c<61/72\) by the same square completion as before,
+\(R\le4r_0\le4\), and \(-1<d<1\) by endpoint admissibility.
+
+\emph{The full matrix equation.}
+Form \(u,w\) in the lattice coordinates before any change of basis.
+Write \(U=uu^T+ww^T\). The momentum equation for the metric implies,
+in an orthonormal eigenbasis of \(Q\),
+\begin{align*}
+ \operatorname{diag}(g_i)&=3 Q^{1/2}(RU-AA^T)Q^{1/2},\\
+ g_i&=2p_i^*+(1+b_i)(b_i-S)+\eta(d-b_i)+3r_0 .
+\end{align*}
+Here the right side is expressed in the same basis as the left side.
+Indeed, \(\pi\) commutes with \(q\) by the metric equation.
+Conjugate \(\pi+I_3/3+(z/\alpha)\nabla_q\mathcal H_{30}=0\)
+on both sides by \(q^{1/2}\) and multiply by \(6z/v\).
+Differentiating \(E^TqE\) and \(\operatorname{tr}(QU)\) at fixed
+canonical variables gives the terms \(EE^T\) and \(-QUQ\).
+After substituting \(E=(v/z)QA\), these terms give the displayed
+right side when moved across the equality. The remaining diagonal
+entries, as in \eqref{eq:diag-Q}, are
+\[
+ 2p_i^*+(1+b_i)(b_i-S-\eta)
+ -\left(\frac{T-S^2}{4}+\frac{\eta^2}{2}
+        +\frac{3e_0}{2}+3(c-r_0)\right).
+\]
+The parenthesis equals \(-\eta(1+d)-3r_0\) by the equation for
+\(H_0\), giving the asserted formula.
+
+Hence \(g_i\ge-3e_0\) and at most one \(g_i\) is negative, since
+a positive semidefinite matrix has been decreased by a matrix of
+rank at most one. Taking the trace gives
+\(\sum g_i=3(r_0-R/4-e_0)\).
+Two further necessary inequalities follow from the link harmonics.
+First \(|u|^2+|w|^2\le|A|^2\) since
+\(2(1-\cos x)\le x^2\). Second, the link equation and
+componentwise Cauchy--Schwarz give
+\(|QA|^2\le R^2(|Qu|^2+|Qw|^2)\).
+Taking traces against \(Q^{-1}\) and \(Q\), respectively, yields
+\[
+ \sum_i g_i/y_i\le3(R-1)|A|^2,\qquad
+ R\sum_i y_i g_i\ge3(1-R)|QA|^2 .
+\]
+
+\emph{A bounded exclusion test.}
+Suppose \(y_1\le1/50\). Put \(a=y_3,\ f=y_2/y_3,\ t=y_1/y_2\),
+\(P=p_1^*\), so \((y_i)=(aft,af,a)\) and
+\((p_i^*)=(P,tP,tfP)\).
+Both \(y_1|A|^2\) and \(|QA|^2/y_3\) lie in
+\([tf e_0,e_0]\). With \(W=3e_0\max\{R-1,tf(R-1)\}\), the
+preceding inequalities imply
+\[
+ g_1+t g_2+tf g_3\le W,\qquad
+ R(tf g_1+f g_2+g_3)\ge-W .
+\]
+Substitute \(e_0=2(H_0-c)\) in the trace equality to obtain
+\[
+ 2P(1+t+tf)=S+d(2+S/2)+(S^2-2T)/4-6c(1-c)-3R/4 .
+\]
+Moreover \(tP^2(2-c)^2=aR\) since \(v^{-2}=y_1y_2y_3\), and
+\(256R(1-d)^2\le9(2-c)^2\) since \(2z(1-d)=k\le3/8\).
+
+For \((a,f,t,d,c,R)\) the program \texttt{supplement/diagonal/links.py}
+starts with the box
+\[
+ [0,2]\times[0,1]^2\times[-1,1]\times[0,7/8]\times[0,4].
+\]
+It intersects \(aft\) with the upper bound \(1/50\) rounded up
+and evaluates
+\[
+ 24H_0=S^2-2T+4S+8d(S-1)-12d^2 .
+\]
+It uses \(c\le H_0\), \(e_0\ge0\), \(r_0\le1\), \(R\le4r_0\)
+and the step inequality. It calculates \(P\) from the trace,
+checks \(P\ge0\) and the equality for \(tP^2(2-c)^2\), and tests
+the lower bounds on the \(g_i\), the number of strictly negative
+entries and the two weighted inequalities. An interval test
+discards a box only when it excludes the required relation
+throughout that box. For example, the rank test requires two
+strictly negative upper endpoints.
+
+All box endpoints and intermediate interval bounds are integer
+multiples of \(2^{-23}\).
+The program uses integer arithmetic and rounds products and quotients
+outward by floor and ceiling. All divisors have positive lower bounds.
+A remaining box is bisected along its longest side after weighting
+widths by \((1,1,1,2,2,1)\), taking the first in a tie and
+including the dividing face in both children. The check excludes
+all \(1\,220\,739\) terminal boxes at maximum depth \(38\).
+Thus \(y_1>1/50\). For \(L\ge128\), \(h\le\pi/64<1/20\)
+and \(h^{-4/3}>50\). Proposition~\ref{prop:hom-full} now excludes
+every nonzero link and gives the claimed reduction.
+\end{proof}

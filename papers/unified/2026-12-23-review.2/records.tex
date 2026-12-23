@@ -1,0 +1,355 @@
+\section{Spatial enclosures and the exclusion of competing roots}\label{sec:records}
+
+Fix \(L=16\,384,\ k=1/200\). Write \(S_0,\ldots,S_4\) for the initial and endpoint boxes, and \(M_1,\ldots,M_4\) for enclosures of the corresponding midpoint boxes. The time covered is \(1/50\). All sites within a field have the same radius. The 22 radii can differ from one another.
+
+\subsection{Integer tests and the local trajectory}
+
+For each step take \(X=S_{n-1}\), \(Y=S_n\). The matrix \(A\) in Proposition~\ref{prop:box} is assembled by taking the central block rows of approximate inverses on cyclic windows of 49 sites. Its entries are treated as fixed dyadic numbers. The larger trial box has radii \(r_{*,j}=\rho w_j\), where \(w_j\) is the stored binary64 approximation to \(h\) for configuration entries and one for momenta. The value of \(\rho\) is the greater of the stored \(10^{-5}\) and twenty times a rounded upper bound for the largest incoming radius divided by its weight, with the multiplication carried out in binary64. The exact stored values are in the supplement.
+
+\begin{result}[Four sets of inequalities]\label{res:four}
+For every step the integer arrays \eqref{eq:compressed} supplied in the supplement satisfy
+\[
+ q_n=\max_{ij}\sum_\ell a_{ij\ell}<W,\qquad
+ p_n=\max_{ij}\left(\sum_\ell a_{ij\ell}+d_{ij}\right)<W.
+\]
+The analytic initial state lies in \(S_0\). Each \(S_n\) lies in its trial box for \(n>0\), and \((S_{n-1}+S_n)/2\subseteq M_n\). All nine boxes satisfy \eqref{eq:chart}. For every pair in \(S_{n-1}\times S_n\), the observed increment \eqref{eq:seven} is strictly below \(b_h(k)\).
+\end{result}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact row maxima with \(W=65\,536\) and upper bounds on the observed increment. The budget is at least \(0.156789774\). The final columns give the maximum norms of the least fixed points in Theorem~\ref{thm:least} at multiplier one, before (\(t^*\)) and after (\(\widehat t^*\)) taking separate coefficient maxima. Each displayed value in these columns is rounded down with error less than \(10^{-9}\).}
+\label{tab:rows}
+\begin{tabular}{@{}crrcrr@{}}
+\toprule
+Step & \(q_n\)& \(p_n\)& Increment bound & \(\|t^*\|_\infty\)& \(\|\widehat t^*\|_\infty\)\\
+\midrule
+1 & 50847 & 65524 & 0.105073736 & 0.999564885 & 1.029517516\\
+2 & 25858 & 65500 & 0.096318100 & 0.999267557 & 1.019145939\\
+3 & 17250 & 65496 & 0.088365737 & 0.999274625 & 1.040900100\\
+4 & 17457 & 65495 & 0.081209362 & 0.999273275 & 1.048384075\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Verification]
+The program \texttt{verified/verify.py} sums the first 22 integers and then all 23 integers in each of \(4L\cdot22=1\,441\,792\) rows. Table~\ref{tab:rows} gives the maxima. To check the initial trigonometric data it bounds \(\pi\) by the alternating series in
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\) and uses Taylor polynomials through degree 72 with remainder bounded by \(7^{73}/73!\). The largest enclosed initial coordinate error divided by its prescribed radius is at most \(0.995365004\).
+
+Centers and radii used for the box checks are exact multiples of \(2^{-256}\). With input and output centers \(a,c\), stored midpoint center \(m\), and radii \(E,u,r_M\), the following test accounts for rounding.
+\[
+ 2r_{M,j}\ge E_j+u_j+\max_i |a_{ij}+c_{ij}-2m_{ij}|.
+\]
+It holds in every field. The endpoint centers and radii agree at each join. The program
+checks \(0<u_j\le\rho w_j\) by exact comparison in each field.
+The sums alone cannot establish \eqref{eq:major}. The operator bounds
+must apply to these same centers and radii, with each normalized
+coefficient rounded up. The chart test bounds positive diagonal factors from below and subtracted terms from above. In particular it uses absolute values in the mixed shift term.
+
+For the increment, suppose the input and output errors are bounded by \(\epsilon w_j,\eta w_j\), respectively. Writing \(w\le1\) for the common configuration weight, the triangle inequality gives
+\[
+ \mathcal N_h(y-x)\le \mathcal N_h(c-a)+
+ \max\{\sqrt8,\,2\sqrt8\,w/h\}(\epsilon+\eta).
+\]
+Indeed, the doubled off-diagonal entry gives eight squares in each seven-vector, and the largest absolute row sum among the three difference operators is \(2/h\). The checker compares squares using rational lower bounds for \(h\), then rounds the increment up and the budget down.
+\end{proof}
+
+\begin{corollary}[Conditional local statement]\label{cor:local}
+If the bounds underlying \eqref{eq:compressed} enclose the quantities in \eqref{eq:major} for the Hamiltonian of Section~\ref{sec:lattice} for every \(m\in(S_{n-1}+S_n)/2\) at each step \(n\), then for every fixed \(x_0\in S_0\) there is exactly one history in \(S_1\times\cdots\times S_4\) solving the four steps. It passes \eqref{eq:seven} with budget \eqref{eq:budget} at every step. From the analytic initial state, every \(G_i\) vanishes throughout the history.
+
+Write \(Y_{*,n}\) for the larger trial boxes. If the bounds hold
+on \((S_{n-1}+Y_{*,n})/2\) and the trial and corresponding midpoint
+boxes lie in the chart, the history is unique even in
+\(\prod_{n=1}^4 Y_{*,n}\).
+\end{corollary}
+\begin{proof}
+Use \(X=S_{n-1}\) and \(Y_*=Y=S_n\) in Proposition~\ref{prop:box}.
+The chart checks on \(S_{n-1},S_n,M_n\) suffice by the midpoint
+inclusion and openness of the chart. Bounds computed using the larger
+trial box restrict to the required midpoint set because that trial box
+contains \(S_n\). Rounding up preserves the inequalities.
+In the repeated radii the contraction factor is at most \(q_n/W\) and the normalized image has radius at most \(p_n/W\). Apply Proposition~\ref{prop:box} successively and use Computational result~\ref{res:four} and Proposition~\ref{prop:gauss}.
+
+For the last assertion consider the first step at which a second
+history differs. The common input belongs to \(S_{n-1}\).
+Proposition~\ref{prop:box} excludes a second root anywhere in
+\(Y_{*,n}\). This comparison requires no enclosure of derivatives
+for incoming states outside \(S_{n-1}\).
+
+The program \texttt{radii/trial.py} checks the two additional charts
+at each step by the same integer inequalities, using twice the scale
+for the exact midpoint sums. At the four steps the minimum over
+fields of \(r_{*,j}/u_j\) lies in \((336,337)\), \((68,69)\),
+\((6,7)\) and \((2,3)\), respectively. These comparisons concern
+the geometry of the boxes. They do not verify the operator bounds.
+\end{proof}
+
+\paragraph{What one row proves.}
+The largest rounded sum \(p_1\) occurs at site \(2589\)
+for \(\beta^y\). This is field \(6\), counting both sites and
+fields from zero. The order can change on rounding. For this
+field the recorded maximum before rounding occurs at site \(2586\),
+where the rounded sum is \(65\,523\). Return to site \(2589\). In the field
+order of Section~\ref{sec:lattice}, this row of \eqref{eq:compressed}
+has coefficient sum \(23\,238\) and additive term \(42\,286\).
+Suppose \eqref{eq:major} holds on \((S_0+S_1)/2\).
+For each \(x\in S_0\) the image \(T_x(S_1)\) under the map in
+Proposition~\ref{prop:box} lies, in this coordinate, within
+\[
+  \frac{23\,238+42\,286}{65\,536}\,u_6
+     =\left(1-\frac{12}{65\,536}\right)u_6
+\]
+of the center of \(S_1\). Raising the additive term by 12 would exhaust
+the margin. Equality would still give inclusion in this coordinate
+but would fail the strict inequality for \(p_1\) in
+Computational result~\ref{res:four}.
+The largest rounded linear sum \(50\,847\) comes from another row.
+Adding it to \(42\,286\) would lose this certificate.
+
+We can follow the same row into Lean. In
+\texttt{RowBridge.lean}, \texttt{checkRow} tests for 22 natural
+coefficients and a total, including the additive term, below
+\(65\,536\). The theorem \texttt{sound} proves that a passing
+row satisfies both strict inequalities. The proof uses
+nonnegativity of the additive term. The theorem \texttt{specimen}
+checks the actual list for this row by reduction in the kernel.
+The executable uses the same predicate on every decoded row and
+checks the list against the first table. These are different
+checks. The theorem about the predicate does not validate the
+decoder or establish that a stored row bounds \eqref{eq:major}.
+The operator bounds must hold at every
+\(m\in(S_{n-1}+S_n)/2\) in step \(n\).
+
+\paragraph{From strict rows to a root.}
+The spare unit in the integer test also gives a short proof of
+invertibility without differentiating the map again. Fix an input
+\(x\). Write \(U\) for the diagonal matrix of positive endpoint
+radii, repeated over sites. In coordinates \(y=c+Uz\) put
+\[
+ R(z)=R_x(c+Uz),\qquad A'=U^{-1}A,\qquad
+ T(z)=z-A'R(z)=U^{-1}(T_x(c+Uz)-c).
+\]
+The endpoint box becomes the closed unit ball \(B\) for the maximum
+norm. Let \(D\) be any set containing \(B\) on which the residual is
+defined. Extend \(R\) arbitrarily off \(D\) if necessary. For each output
+coordinate \(r=(i,j)\) write \(s_r=\sum_\ell a_{ij\ell}\) and
+\(d_r=d_{ij}\). Assume that the nonnegative integer rows pass
+\(s_r+d_r<W\) and that
+\begin{equation}\label{eq:strict-rows}
+ |T(0)_r|\le d_r/W,\qquad
+ |T(z)_r-T(w)_r|\le (s_r/W)\|z-w\|_\infty
+ \quad(z,w\in D).
+\end{equation}
+For the normalized trial box \(D=U^{-1}(Y_*-c)\), these two bounds
+follow from \eqref{eq:major} by the two segment estimates in
+Proposition~\ref{prop:box}, summation over sites and rounding up.
+One can also take \(D=B\) when the bounds are available only on
+the smaller box.
+
+By \(s_r+d_r<W\) and \eqref{eq:strict-rows}, \(T\) is \((1-1/W)\)-Lipschitz on \(D\)
+and maps \(B\) into the concentric ball of radius \(1-1/W\).
+For every \(v\) with \(\|v\|_\infty\le1/W\), the map \(T+v\)
+therefore has a fixed point in \(B\). At that point \(A'R(z)=v\).
+Thus the range of \(A'\) contains a neighborhood of zero. Since
+\(A'\) is square it is bijective. Taking \(v=0\) gives a zero
+of \(R\) in \(B\), and every zero in \(D\) is a fixed point of
+\(T\), hence equal to this one.
+
+The theorem \texttt{root\_of\_checked\_rows} in
+\texttt{RowExistence.lean} proves this implication from
+\texttt{checkRow} for each output and the two real bounds
+\eqref{eq:strict-rows}. Establishing these bounds for the
+Hamiltonian is the remaining analytic and computational step.
+
+Why insist on strictness in a test of the total alone? In one
+dimension let \(A'=0,\ R(z)=1\) and \(D=\mathbb R\). Then \(T(z)=z\)
+satisfies \eqref{eq:strict-rows} with \(s_r=W,\ d_r=0\). The ball
+maps to itself but \(R\) has no zero. The file
+\texttt{RowBoundary.lean} checks this example and a passing case
+with total \(W-1\). Proposition~\ref{prop:box} permits equality
+of the total if the linear bound is separately strict.
+Take \(f=0,\ X=\{1\},\ Y=Y_*=[-1,1]\) and \(A=1/2\). Then
+\(T_1(z)=(z+1)/2\), \(s_r=d_r=W/2=32\,768\) and the unique root is \(1\).
+
+\paragraph{How the operator bounds were obtained.}
+The scalar C++ replay evaluates each three-site density with interval derivatives. Each operation records its two first partials and the nonzero second partials. A reverse pass accumulates gradients. Differentiating that pass in the coordinate directions gives Hessian entries by the chain rule. If \(g\) is an elementary operation with arguments \(u_a\) and reverse weight \(\bar g\), the updates are
+\[
+ \bar u_a\gets\bar u_a+\bar g\,g_a,\qquad
+ \delta\bar u_a\gets\delta\bar u_a+(\delta\bar g)g_a+
+      \bar g\sum_b g_{ab}\,\delta u_b .
+\]
+An input may occupy both argument positions. Both contributions must then be included. The row support of \(A\) extends 24 sites from the center and the derivative extends two more. The replay accumulates \(AG\) before taking absolute values. It includes the full incoming uncertainty in \(b\).
+
+The arithmetic uses binary64 with gradual underflow, outward enlargement of primitive operations, checked square roots and a degree-32 Taylor enclosure for angles of modulus at most four, with \(4^{33}/33!<10^{-17}\). It checks the input, trial and midpoint domains. Starting from the archived centers, the scalar replay reproduced the four raw row tables by digest. Integer arithmetic verified all \(33\,161\,216\) ceilings in \eqref{eq:compressed} and the extrema of the raw sums. This calculation tests the recorded centers independently of how Newton iteration obtained them. The implementation of the Hamiltonian, interval primitives, differentiation and cyclic indexing remains part of the basis for the enclosure hypothesis in Corollary~\ref{cor:local}.
+
+\subsection{The cost of pooling coefficients}
+
+For each table, \texttt{radii/optimal.py} solves the 22 selected equations in Theorem~\ref{thm:least} with rational arithmetic and checks every other row by integer comparison. All the constants \(d_{ij}\) are positive. The separate-coefficient matrices also have row sums below \(W\). Their largest linear row sums are respectively \(50847,25858,17314,17569\) in integer units. Solving these four systems gives the last column of Table~\ref{tab:rows}. For each step the true maximum of the sitewise affine forms admits a vector below \(\mathbf1\). With the coefficientwise maxima, even the least feasible vector exceeds that cap. This failure cannot be repaired by choosing different radii within the same cap. On step one, we can multiply every constant term \(d_{ij}\) by \(1.0004353\) while keeping all linear coefficients fixed. Under the cap \(t\le\mathbf1\), the pooled system is infeasible
+at multiplier one. If the cap is removed, its least radii are
+at most \(1.049u_j\) in each field, so they still fit inside
+the larger trial box. This comparison fixes the incoming box.
+It does not justify using enlarged outputs as new inputs.
+
+\paragraph{Obstructions on finer grids.}
+For the same \(k\) and window half-width, selected uncompressed rows give two different failures of the inequalities. Fields and sites are numbered from zero. At \(L=65\,536\) and \(131\,072\), the first-step coefficient of field zero in its own inequality exceeds \(1.102\) and \(1.487\), respectively, at sites \(47\,808\) and \(97\,000\). Nonnegativity rules out every positive field radius for that system. At \(L=32\,768\) on step three, select one row per field, writing the resulting inequalities as \(Br+d\le r\). Every nonnegative solution dominates \(\sum_{j=0}^4 B^j d\) by induction. Its zeroth component exceeds \(9.1227\cdot10^{-9}\), while the permitted radius is below \(8.8734\cdot10^{-9}\). The script \texttt{radii/barriers/check.py} proves these comparisons for the supplied dyadic data. These obstructions concern a common radius per field and the
+specified rows. At \(L=32\,768\) the cap on \(r_0\) is essential
+to the argument. They exclude neither site-dependent radii
+nor a midpoint root.
+
+\begin{result}[Pooling before rounding]\label{res:poolraw}
+At each of the four steps, consider any nonnegative normalized coefficients
+whose ceilings after multiplication by \(W\) are the supplied integers
+in \eqref{eq:compressed}. At multiplier one, the sitewise inequalities
+hold at \(t=\mathbf1\). Taking a separate maximum over sites for each
+coefficient, including the constant term, makes the inequalities
+infeasible for \(0\le t\le\mathbf1\), even before rounding.
+\end{result}
+
+\begin{proof}
+The sitewise assertion follows from \(p_n<W\). For each field \(j\),
+take the first two site indices in the list \texttt{where} for that
+field in the corresponding \texttt{exact} file. The indices may coincide.
+Take the componentwise maximum of the two integer rows, subtract one
+from each entry and replace negative entries by zero. Write the resulting
+rows as \((B_{j\cdot},e_j)\). If \(c=\lceil Wz\rceil\) and \(z\ge0\),
+then \(\max(0,c-1)\le Wz\). Thus every nonnegative solution of the
+pooled inequalities before rounding satisfies \(Wt\ge Bt+e\).
+Starting at \(v_0=0\), set \(v_{m+1}=Bv_m+W^m e\).
+Then \(v_m\le W^m t\) by induction. For steps one through four,
+\texttt{radii/pooling.py} gives
+\[
+  (v_3)_j>1.009\,W^3
+  \qquad\text{for }j=5,10,16,16,\ \text{respectively},
+\]
+with fields numbered from zero. This contradicts the cap. The argument
+requires no extremality property of the selected sites.
+\end{proof}
+
+This obstruction concerns the frozen majorants. Recomputing enclosures
+on a smaller box can change them. The failure of the pooled test gives
+no information about the existence of roots outside the certified boxes.
+
+\input{alternating}
+\input{alternating-gauss}
+
+\paragraph{What the energy diagnostic measures.}
+The supplement also records a local energy diagnostic,
+\eqref{eq:diagnostic}. It stays below \(100=1/(2k)\) on the eight
+endpoint and midpoint boxes, although the logarithmic norm exceeds
+\(10^6\). Two operations explain this. Identifying neighboring
+states removes the alternating direction. Replacing a centered
+difference by the chain rule can also change the quantity being
+bounded, even inside a single midpoint box.
+Identify both neighboring states with the central state in the
+density before differentiating. This removes the raw spatial
+differences but retains the link rotations. The resulting local
+Hamiltonian gives a \(22\times22\) Jacobian. Conjugate it by
+\(\operatorname{diag}(\gamma I_{11},I_{11})\) and subtract its
+symmetric part from \(27I_{22}\). The recorded positive pivots
+refer to this shifted matrix. Collapsing the sites first does
+not give the central block of the full Jacobian in general.
+
+
+For a state \(w\) put \(u_i(w)=(q_{xx},q_{yy},q_{xy},\alpha)_i\)
+and \(a(u)=\alpha^2/(q_{xx}-q_{xy}^2/q_{yy})\).
+The following quantities denote \emph{recorded interval estimates}.
+Take minima for lower endpoints and maxima for upper endpoints over
+all sites in the box. In \texttt{checked\_mpfi.cpp}, \(c_0\) is the
+lower estimate of \(\min(1,a)\), and \(\Lambda,C,Q_0\) are the
+upper estimates of \(\max(1,a),|\nabla a|_2,|\nabla a\cdot(f_h)_u|\),
+respectively. Here \((f_h)_u\) denotes the four configuration rates
+including their spatial derivative terms.
+
+In \texttt{checked\_jet.cpp}, \(R\) estimates \(|Dw|_2\) using all
+22 entries. Write \(U_i,V_i\) for the two upper \(11\times11\) blocks
+of the local Jacobian before conjugation. The quantities \(J_{qq},J_{qP}\)
+estimate \(\|DU\|_F,\|DV\|_F\), and \(d_c,d_\beta\) estimate
+\(|\nabla a(u_i)\cdot Du_i|,|D\beta^x_i|\), all from above.
+The file \texttt{NUMERICS.md} identifies the output fields of the
+two programs in \texttt{verified/diagnostics}.
+
+Write \(D_0\) for the bracketed numerator in the diagnostic
+\begin{equation}\label{eq:diagnostic}
+ \frac{1}{c_0}\left[
+ \frac{\Lambda}{\gamma}\big((C+1)R+J_{qq}\big)
+ +\Lambda(J_{qP}+54)+\frac{d_c+d_\beta}{2}+Q_0\right],
+ \qquad \gamma=46/5 .
+\end{equation}
+The constant \(54\) is twice the shift. Exact rational recombination of the binary64
+inputs gives upper bounds of \(65.302754\) for the four endpoint
+boxes and \(64.846446\) for the four midpoint boxes. Thus \(2kD_0<c_0\) for the recorded numbers, since
+\(1/(2k)=100\). No argument here bounds the growth of a
+full-system energy by \(D_0\). In particular these numbers
+give no upper bound in \eqref{eq:fullnorm}.
+
+\begin{proposition}[A discrete flux discrepancy]\label{prop:flux}
+For \(n=1,2\), let \(d_c(M_n)\) be the recorded bound for the
+chain-rule expression \(\nabla a(u_i)\cdot Du_i\) on \(M_n\).
+Then
+\[
+ d_c(M_n)<\sup_{w\in M_n}\max_i|D(a(u(w)))_i| .
+\]
+\end{proposition}
+\begin{proof}
+Use zero-based indices. Starting at the center, add the four
+component radii with signs \((-,-,-,+)\) at site \(H\) and the
+opposite signs at site \(L'\). Leave all other entries unchanged.
+The following lower bounds are strict.
+\[
+\begin{array}{crrrr}
+\toprule
+ \text{Box}&i&H&L'& |D(a(u))_i|-d_c\\
+\midrule
+ M_1&2640&2639&2641&>2.89\cdot10^{-11}\\
+ M_2&985&986&984&>1.71\cdot10^{-10}\\
+\bottomrule
+\end{array}
+\]
+Indeed \(H,L'\) are the two neighbors of \(i\). Evaluate
+\(a(u_H)-a(u_{L'})\) as a positive rational and divide by twice
+the rational upper bound for \(h\). Subtract the recorded
+binary64 value exactly. The script \texttt{supplement/flux.py} performs
+these operations on the supplied centers and radii.
+\end{proof}
+
+The discrepancy is already possible at \(q=I\) with three successive
+lapses \(1,1,1+t\) with \(t>0\), where the centered difference exceeds the
+chain-rule expression by \(t^2/(2h)\). The two box witnesses need
+not be midpoints of exact solutions. They test an inequality over
+whole boxes. The contraction test does not use \(d_c\).
+
+\begin{corollary}[Exact midpoints of pairs]\label{cor:pairflux}
+For \(n=1,2\), the strict inequality in Proposition~\ref{prop:flux}
+also holds if the supremum is taken over \((S_{n-1}+S_n)/2\).
+On all eight diagnostic boxes, replacing \(d_c\) by the corresponding
+supremum of the absolute centered difference and keeping the other
+inputs fixed preserves the respective bounds \(65.302754\) and
+\(64.846446\) in \eqref{eq:diagnostic}.
+\end{corollary}
+\begin{proof}
+At both time levels apply the signs in Proposition~\ref{prop:flux}
+to the respective endpoint radii at the indicated sites. Take the
+exact arithmetic mean of the resulting states. As in
+Proposition~\ref{prop:flux}, divide the positive difference by twice
+a rational upper bound on \(h\) to obtain a lower bound. At the two test sites
+the excesses over \(d_c\) are greater than \(2.8\cdot10^{-11}\) and
+\(1.69\cdot10^{-10}\), respectively. This construction removes any
+slack from enclosing the midpoint set. It imposes no step equation.
+
+For each site \(i\), let \(a_i^-,a_i^+\) be the minimum and maximum
+of \(a\) on its coordinate intervals. The function increases with
+\(\alpha\) and \(|q_{xy}|\) and is nonincreasing in \(q_{xx},q_{yy}\).
+Use \(q_{xy}=0\) for the minimum whenever its interval contains zero.
+The two neighbors vary independently. Thus the exact supremum is
+\[
+  \frac1{2h}\max_{i,\,s=\pm1}\bigl(a_{i+s}^+-a_{i-s}^-\bigr).
+\]
+The two witnesses above require just one pair of neighbors each.
+For the full set of extrema a separate script,
+\texttt{supplement/radii/flux.py}, evaluates the numerator by integer
+cross multiplication and uses a rational lower bound on \(h\) for
+the upper estimate. By monotonicity in the flux input, substitution of this upper estimate in \eqref{eq:diagnostic} gives
+the stated inequalities. The calculation changes only one input to
+the local diagnostic.
+\end{proof}
+
+\input{common}

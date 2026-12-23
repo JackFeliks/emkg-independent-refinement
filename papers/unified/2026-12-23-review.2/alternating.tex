@@ -1,0 +1,90 @@
+\subsection{An alternating mode in the scalar field}
+
+The centered difference misses an oscillation that the link energy detects.
+To quantify the effect, split a tangent vector into its eleven configuration
+and eleven momentum entries per site, denoted by \((a,b)\). For \(\gamma>0\)
+let
+\[
+  \|(a,b)\|_{\gamma}^{2}
+    =\gamma^2\|a\|_2^2+\|b\|_2^2+\|Da\|_2^2,
+  \qquad
+  \mu_{\gamma}(J)=\sup_{z\ne 0}\frac{\langle z,Jz\rangle_{\gamma}}{\|z\|_{\gamma}^2}.
+\]
+All Euclidean sums extend over the periodic lattice. The logarithmic norm \(\mu_{\gamma}\)
+acts on the full tangent space.
+
+\begin{theorem}[Alternating scalar mode]\label{thm:alternating}
+Suppose \(L\) is even, \(h=2\pi/L\le 10^{-3}\), and the state lies in the
+chart. Write \(v=\sqrt{\det q}\). Assume at every site that
+\[
+  \frac{\alpha v}{q_{xx}}\ge\frac9{10},\qquad
+  \frac{\alpha}{v}\le 4,\qquad |A_x|\le 1.
+\]
+Set \(e_i=(-1)^i\) and let \(z=(a,b)\) have \(a_{\phi_1}=e\),
+\(b_{p_1}=-\gamma e\) and all other entries zero. The full Jacobian
+of the reduced Hamiltonian vector field satisfies
+\[
+  \mu_{\gamma}(f_h')\ \ge\ \frac{\langle z,f_h'z\rangle_{\gamma}}{\|z\|_{\gamma}^2}
+   \ \ge\ \frac{3h^{-2}-4\gamma^2}{2\gamma}.
+\]
+For \(L=16\,384\) and \(\gamma=46/5\), this lower bound exceeds
+\(10^6\). The hypotheses hold throughout the initial box and the eight
+endpoint and midpoint boxes in the four-step calculation.
+\end{theorem}
+
+\begin{proof}
+Periodicity and evenness of \(L\) give \(Da=0\), so the derivative
+term drops out of both the numerator and the denominator.
+Let \(K,B,M\) be the \((\phi_1,\phi_1)\), \((\phi_1,p_1)\) and
+\((p_1,p_1)\) blocks of the Hessian of \(H_h\).
+On these scalar coordinates the symplectic weights are one.
+The corresponding output components of \(f_h'z\) are
+\(B^{\mathsf T}e-\gamma Me\) and \(-Ke+\gamma Be\).
+Since \(e^{\mathsf T}B^{\mathsf T}e=e^{\mathsf T}Be\), we obtain
+\[
+  \frac{\langle z,f_h'z\rangle_{\gamma}}{\|z\|_{\gamma}^2}
+   =\frac{e^{\mathsf T}Ke-\gamma^2 e^{\mathsf T}Me}{2\gamma L}.
+\]
+In particular, no restriction on the mixed block is needed.
+The coefficient of \(p_1^2/2\) gives \(e^{\mathsf T}Me\le 4L\).
+
+For either orientation let \(U,V\) be the variations of \(W_x,W_y\)
+in the scalar direction \(e\). Completion of the square gives
+\[
+ Q^{xx}|U|^2+2Q^{xy}\langle U,V\rangle+Q^{yy}|V|^2
+ \ge \left(Q^{xx}-\frac{(Q^{xy})^2}{Q^{yy}}\right)|U|^2
+ = \frac{|U|^2}{q_{xx}},
+\]
+where the last identity uses \(q_{xz}=q_{yz}=0\).
+Along the oriented link the neighboring variation has the opposite
+sign. Thus \(|U|=2|\cos(h A_{\rm link})|/h\), where
+\(A_{\rm link}\) is the corresponding value of \(A_x\).
+The cosine is at least \(1-h^2/2\ge19/20\).
+The shift terms are at most linear in \(\phi\) at fixed \(p\) and the mass term is
+nonnegative in the second variation. Both orientations therefore give
+the same lower bound, which survives their average,
+\[
+  e^{\mathsf T}Ke\ge
+  L\frac9{10}\frac4{h^2}\left(\frac{19}{20}\right)^2
+  \ge 3Lh^{-2}.
+\]
+Substitution proves the inequality. The numerical lower bound follows
+from \(\pi<22/7\).
+
+For the box check, use lower and upper endpoints denoted by underbars
+and overbars. Put \(t=\max|q_{xy}|\) on the component interval and
+\(d_*=(\underline q_{xx}\underline q_{yy}-t^2)\underline q_{zz}\).
+After checking chart positivity, \texttt{verified/verify.py} checks
+\[
+ 100\underline\alpha^2 d_*\ge81\overline q_{xx}^{\,2},
+ \qquad \overline\alpha^2\le16d_*,
+ \qquad \max|A_x|\le1
+\]
+at all sites of all nine boxes by integer arithmetic.
+These inequalities suffice because \(0<d_*\le\det q\).
+\end{proof}
+
+For \(L=16\,384\) and \(\gamma=46/5\) this rules out a full
+logarithmic norm bound of \(2/k=400\) at \(k=1/200\) in this inner product. A local algebraic block may have a much
+smaller logarithmic norm. The calculation does not address energies that also control
+\(Za\) or a one-sided difference. It cannot establish a second root.

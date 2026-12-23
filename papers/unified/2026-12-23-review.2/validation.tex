@@ -1,0 +1,93 @@
+\section{What a box of candidate endpoints proves}\label{sec:validation}
+
+Here we treat an arbitrary finite-dimensional system. All inequalities between vectors or matrices, including absolute values, are entrywise unless a norm is shown. Let the input box be \(X=a+[-E,E]\), and let \(Y_*=c+[-r_*,r_*]\) be a trial endpoint box. Assume both boxes and their midpoint box \((X+Y_*)/2\) lie in the domain, and \(f\) is continuously differentiable on an open neighborhood of that midpoint box. The problem is to solve \eqref{eq:res} for each fixed input in \(X\).
+
+\begin{proposition}[A componentwise enclosure]\label{prop:box}
+Fix any square matrix \(A\). With \(G(m)=(k/2)f'(m)\), let \(C,b\) be nonnegative upper bounds satisfying, for all \(m\in(X+Y_*)/2\),
+\begin{align}
+ C&\ge |I-A+AG(m)|, \notag\\
+ b&\ge |A R_a(c)|+|A+AG(m)|E .\label{eq:major}
+\end{align}
+If \(0<u\le r_*\), \(Cu+b\le u\), and \(\theta=\max_j (Cu)_j/u_j<1\), then for every \(x\in X\) there is exactly one root \(y(x)\) in \(Y=c+[-u,u]\). It is also the only root in \(Y_*\).
+\end{proposition}
+
+\begin{proof}
+For \(T_x(y)=y-A R_x(y)\), the derivatives with respect to \(y\) and \(x\) are \(I-A+AG\) and \(A+AG\). Integrate on the segment from \((a,c)\) to \((x,c)\) to obtain
+\(|T_x(c)-c|\le b\). For any \(y,w\in Y_*\), integration from
+\((x,w)\) to \((x,y)\) gives \(|T_x(y)-T_x(w)|\le C|y-w|\).
+All midpoints lie in \((X+Y_*)/2\) by convexity. Thus \(T_x\) maps \(Y\) into itself and contracts in \(\|v\|_u=\max_j |v_j|/u_j\). Its unique fixed point satisfies \(A R_x(y)=0\). At any point of the box the induced matrix norm of \(I-A D_y R_x\) is at most \(\theta\). The Neumann series makes \(A D_y R_x\) invertible, hence the square factor \(A\) is invertible. Every other root in \(Y_*\) would also be a fixed point, contradicting
+the strict Lipschitz bound there. We do not require \(T_x(Y_*)\subseteq Y_*\).
+\end{proof}
+
+If \(Y\) is the next input box, induction gives a unique history in the product of the specified boxes for each fixed starting state. Acceptance requires a separate bound on the increment. An approximation \(\tilde y\in Y_*\) satisfies
+\[
+ \|\tilde y-y(x)\|_u\le \frac{\|A R_x(\tilde y)\|_u}{1-\theta}.
+\]
+This follows by subtracting the fixed point and applying the contraction inequality. For an increment functional Lipschitz in the endpoint with constant \(L_j\) in this norm, the right side multiplied by \(L_j\) bounds the error in the acceptance decision variable. Accept if the upper endpoint is at most the threshold. Reject if the lower endpoint exceeds it.
+
+\subsection{One radius per field}
+
+Write a row as \((i,j)\), with site \(i\) and field \(j\in\{0,\ldots,m-1\}\). For each input field \(\ell\), sum \(C_{ij,t\ell}\) over all sites \(t\), and denote the sum or an upper bound by \(C_{ij\ell}\). For a repeated vector of field radii the self-map test becomes
+\[
+ \max_i\left(\sum_\ell C_{ij\ell}u_\ell+b_{ij}\right)\le u_j .
+\]
+Each summand in a single row refers to the same output site. We quantify the cost of dropping this information.
+
+Fix a positive vector \(u\) and \(W=2^{16}\). Round the normalized bounds up to integers by setting
+\begin{equation}\label{eq:compressed}
+ a_{ij\ell}=\left\lceil W C_{ij\ell}u_\ell/u_j\right\rceil,\qquad
+ d_{ij}=\left\lceil W b_{ij}/u_j\right\rceil .
+\end{equation}
+For an endpoint radius \(t_j u_j\) with each constant term multiplied by \(\lambda\ge0\), set
+\begin{equation}\label{eq:map}
+ [F_\lambda(t)]_j=
+ \frac1W\max_i\left(\sum_\ell a_{ij\ell}t_\ell+\lambda d_{ij}\right).
+\end{equation}
+The data \(a,d\) are frozen here. Recomputing enclosures on a different box defines a different problem. We impose \(t\le\mathbf1\) to retain the original endpoint enclosure. The larger trial box \(Y_*\) need not coincide with that enclosure.
+
+\begin{theorem}[Exact optimization for fixed rows]\label{thm:least}
+Suppose every \(d_{ij}>0\) and
+\(\theta_0=W^{-1}\max_{i,j}\sum_\ell a_{ij\ell}<1\).
+Then \(F_1\) has a unique nonnegative fixed point \(t^*>0\). For \(\lambda>0\) call \(t\ge0\) \emph{feasible} if \(F_\lambda(t)\le t\).
+The least feasible vector is \(\lambda t^*\). A feasible vector with
+\(t\le\mathbf1\) exists precisely when
+\[
+ \lambda\le\lambda_*=\frac{1}{\|t^*\|_\infty}.
+\]
+For every feasible \(t\), the linear part contracts strictly in the maximum
+norm weighted by the radii \(t_j u_j\). The fixed point can be certified with a single selected site per field and one pass over all rows.
+\end{theorem}
+
+\begin{proof}
+A maximum of affine functions with nonnegative slopes is monotone. The difference of two maxima is bounded in absolute value by the largest absolute difference at a common index. Thus \(F_\lambda\) contracts on the closed positive orthant in the maximum norm with factor \(\theta_0\). Iteration from zero increases to the unique fixed point and stays below every nonnegative supersolution. The identity \(F_\lambda(\lambda t)=\lambda F_1(t)\) proves the formula. The positive terms \(\lambda d_{ij}\) imply strict row inequalities for the linear part in a feasible vector, and the number of rows is finite.
+
+Select one maximizing site \(i(j)\) at the fixed point. With \(A_*=(a_{i(j)j\ell})_{j\ell}\) and \(d_*=(d_{i(j)j})_j\), one has \((WI-A_*)t^*=d_*\). The strict row bound makes this system invertible. Conversely, solve any proposed selection over the rationals. A positive solution satisfying every row inequality realizes equality in the selected rows, hence is the fixed point. A proposed list of indices can therefore be verified independently of the method used to find it.
+\end{proof}
+
+\begin{remark}
+To identify the classical fixed-point argument, take any discount
+\(\theta_0<\delta<1\). Regard field \(j\) as a state and site \(i\)
+as an action. Give it reward \(\lambda d_{ij}/W\) and transition
+probability \(a_{ij\ell}/(W\delta)\) to field \(\ell\). Send the
+remaining probability to an absorbing state with zero reward.
+Then \eqref{eq:map} is the discounted Bellman operator on the
+original states, with the absorbing value fixed at zero. Selecting
+a maximizing site for each field gives a stationary policy.
+See Blackwell~\cite{Blackwell} for the general contraction argument.
+Here the selected rows give a short rational certificate for
+the capped inequalities.
+\end{remark}
+
+The \emph{pooled} comparison problem uses \(\widehat a_{j\ell}=\max_i a_{ij\ell}\) and \(\widehat d_j=\max_i d_{ij}\) in a single affine map per field. It dominates \(F_1\) on the nonnegative orthant by coefficientwise
+comparison. The loss can be strict because the individual maxima
+can occur at different sites. Where the new row sums are also below \(W\), Theorem~\ref{thm:least} applies to this map as well.
+
+\subsection{Exclusion beyond a local box}
+
+For a fixed input \(x\), suppose that the midpoints of all candidate endpoints belong to a convex set \(K\) and that \(f\) is continuously differentiable on a neighborhood of \(K\). Fix a positive definite inner product \(P\). A sufficient condition for at most one such root is
+\begin{equation}\label{eq:fullnorm}
+ \sup_{m\in K}\mu_P(f'(m))<2/k,\qquad
+ \mu_P(J)=\sup_{\xi\ne0}
+       \frac{\langle \xi,J\xi\rangle_P}{\|\xi\|_P^2}.
+\end{equation}
+Indeed, two roots have difference \(\xi\) equal to \(k/2\) times the integral of \(f'(m)\xi\) along the segment of midpoints, parametrized over \([0,1]\). Taking the inner product with \(\xi\) proves the assertion. This argument compares roots at the same input. It requires the complete segment and the full derivative in the chosen inner product. Estimates for a local part of that derivative are insufficient.

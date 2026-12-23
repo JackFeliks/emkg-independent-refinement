@@ -1,0 +1,41 @@
+--- checked_jet.cpp
++++ traced_jet.cpp
+@@ -240,6 +240,15 @@
+     req(argc==3,"expected state file and positive integer shift");
+     req(std::numeric_limits<double>::is_iec559 && std::fegetround()==FE_TONEAREST,
+         "requires IEEE binary64 round to nearest");
++
++    static_assert(sizeof(int)==4 && sizeof(double)==8);
++    const char *path=std::getenv("PIVOT_FILE");
++    req(path && *path,"set PIVOT_FILE");
++    FILE *trace=std::fopen(path,"wbx");
++    req(trace!=nullptr,"open failed");
++    volatile double g=std::numeric_limits<double>::denorm_min();
++    req(g+g==2*std::numeric_limits<double>::denorm_min() && g+g>g,"gradual underflow");
++    int count=0;
+     const int L=16384;
+     const int shift=std::atoi(argv[2]);
+     req(shift>0 && shift<1000,"bad shift");
+@@ -288,6 +297,12 @@
+         for(int k=0;k<D;k++){
+             Iv64 pivot=T[k][k]; mag(pivot);
+             if(!(pivot.lo>0)) {fprintf(stderr,"unverified LDL shift %d at point %d, pivot %d [%.17g,%.17g]\n",shift,i,k,pivot.lo,pivot.hi);return 3;}
++
++            req(count==i*D+k,"pivot order");
++            req(std::fwrite(&i,4,1,trace)==1 && std::fwrite(&k,4,1,trace)==1 &&
++                std::fwrite(&pivot.lo,8,1,trace)==1 && std::fwrite(&pivot.hi,8,1,trace)==1,
++                "pivot write failed");
++            ++count;
+             min_piv=std::min(min_piv,pivot.lo);
+             for(int r=k+1;r<D;r++) {
+                 Iv64 factor=T[r][k]/pivot;
+@@ -305,6 +320,9 @@
+         max_qq=std::max(max_qq,up(std::sqrt(qq2)));
+         max_qP=std::max(max_qP,up(std::sqrt(qP2)));
+     }
++
++    req(count==L*D && std::fclose(trace)==0,"trace length or close error");
++    req((std::fetestexcept(FE_INVALID|FE_DIVBYZERO|FE_OVERFLOW))==0,"invalid/div0/overflow");
+     printf("{\"sites\":%d,\"shift\":%d,\"min_pivot\":%.17g,\"max_dc\":%.17g,\"max_bx\":%.17g,\"max_ref\":%.17g,\"max_qq\":%.17g,\"max_qP\":%.17g}\n",
+         L,shift,min_piv,max_dc,max_bx,max_ref,max_qq,max_qP);
+ }

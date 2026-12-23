@@ -1,0 +1,213 @@
+\subsection{Exclusion for five pairs of space and time resolutions}\label{sec:finite}
+
+We now change the grid and the final time. Use the fixed coordinates,
+Hamiltonian and analytic initial state of Section~\ref{sec:lattice}.
+For \(L\) sites and \(N\) equal steps put \(h=2\pi/L\),
+\(k=1/(25N)\), \(t=k/2\) and \(\eta=b_h(k)\).
+An accepted successor of \(x\) is a real zero of \eqref{eq:res}
+for \(f_h\), with \(x,y,(x+y)/2\) in \eqref{eq:chart} and
+\(\mathcal N_h(y-x)\le\eta\) in \eqref{eq:seven}.
+
+Paper~B in~\cite{Feliks} certified accepted histories at
+\((L,N)=(128,32),(256,32)\). Its exclusion test was inconclusive
+for the five pairs below. At the first undecided step in each
+case it had already enclosed an accepted root. The new calculation
+keeps the input centers and incoming radii through those steps.
+It changes the bounds used to exclude competitors.
+
+\begin{result}[Five finite histories]\label{res:finite}
+The checks specified below passed on the supplied data for all 29 steps.
+Assume that the computed intervals enclose the stated real
+quantities, including the initial samples, the field and its
+derivatives on the indicated boxes and segments, and that all
+bounds and intersections are rounded outward. Then for each pair
+in the table there is exactly one accepted history through time
+\(1/25\). At the input to each of these \(N\) steps there is exactly one accepted successor. The last three columns are strict upper bounds over
+the \(N\) steps on the local contraction factor, the increment
+of the enclosed root and the final exclusion factor, respectively.
+The third column gives the first undecided step in paper~B.
+\begin{center}
+\small
+\begin{tabular}{rrrccc}
+\toprule
+Sites \(L\)&Steps \(N\)&Earlier stop&Local&Increment&Exclusion\\
+\midrule
+ 32& 1& 1&\(8.300\cdot10^{-9}\)&0.647129&0.199869\\
+ 32& 4& 3&0.339238&0.201611&0.487970\\
+ 64& 4& 1&0.521764&0.201610&0.837201\\
+128& 4& 1&0.740168&0.201609&0.847809\\
+256&16&11&0.409741&0.053669&0.836489\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{result}
+
+\begin{proof}
+\emph{An accepted root.}
+The calculation in \texttt{supplement/finite} starts by enclosing
+the analytic sample, including the staggered electric field.
+For each incoming box \(X\) it uses Proposition~\ref{prop:box}
+with \(A=I\) and a radius for each component at each site.
+On the single step at \(L=32\) this iteration reaches its cap.
+A cyclic window preconditioner then gives the same self-map and
+contraction tests in a weighted maximum norm. Indeed, if the
+incoming radius in that norm is \(e\), the preconditioned center
+defect is bounded by \(d_0\), and the input and endpoint derivatives
+of the fixed-point map have bounds \(b_0,q_0\), the image radius is
+at most \(d_0+b_0e+q_0r\). Here \(q_0<1\) and the upper bound
+on \((d_0+b_0e)/(1-q_0)\) fits the trial radius.
+The chart is checked on the input, endpoint and midpoint boxes.
+The increment bound includes both endpoint errors, by the triangle
+inequality for each term in \eqref{eq:seven}. Each displayed
+increment bound is below \(\eta\). This supplies an accepted root
+\(y_*\) for each fixed input under consideration.
+
+\emph{Keeping all possible competitors.}
+An outer box \(Y\) must contain every accepted endpoint, including
+any outside the local root box. Initially use \(X+[-\eta,\eta]^{22L}\),
+reducing the two \(xy\) displacement bounds to \(0.708\eta\)
+since \(0.708>1/\sqrt2\). Suppose \(\mathcal F_h(B)\) encloses all \(f_h(u)\) for \(u\in B\).
+Whenever this enclosure is available we may replace \(Y\) by
+\[
+  Y\cap\bigl(X+k\mathcal F_h((X+Y)/2)\bigr).
+\]
+Why can the two occurrences of \(X\) be evaluated independently?
+For a particular solution, the same \(x\in X\) is available in
+both places. Its midpoint lies in \((X+Y)/2\) and its endpoint
+equals \(x+k f_h((x+y)/2)\), so the intersection keeps it.
+Allowing different inputs in the two places can only enlarge the
+enclosure. Replacing either copy of \(X\) by its center would
+lose this argument. For example, take \(f(u)=u,\ k=1\),
+\(X=[-1,1]\) and \(Y=[-3,3]\). The pair \((1,3)\) solves the
+step. Replacing the outer copy of \(X\) by zero gives \([-2,2]\),
+and replacing only the inner one gives \([-5/2,5/2]\). Both
+intervals miss \(3\).
+
+We also impose the following local restrictions.
+
+At one site let \(a=(q,\alpha,\beta)\) and \(p=(\pi,s,r)\)
+represent the two gravitational seven-vectors at the midpoint,
+and set \(z=Da\). Write \(a_0,p_0,z_0\) for the corresponding
+input quantities. The first seven rates \(F(a,p,z)\) satisfy
+\(a=a_0+tF(a,p,z)\). With \(K=\alpha/v\), they are
+\begin{align*}
+ (F_q)_{ij}
+ &= K\bigl(2q\pi q-(\tau+\alpha s/2)q\bigr)_{ij}
+       +\beta^xDq_{ij}\\
+ &\quad+\mathbf1_{i=x}q_{cj}D\beta^c
+          +\mathbf1_{j=x}q_{ci}D\beta^c,\\
+ F_\alpha&=\beta^xD\alpha-\tfrac12\alpha K(\tau-\alpha s/2),\\
+ F_\beta^i&=\beta^xD\beta^i+\alpha^2\Gamma^i
+          -\alpha Q^{ix}D\alpha-\alpha^2K Q^{ic}r_c .
+\end{align*}
+Indeed, the momentum derivative of the kinetic trace difference
+in \eqref{eq:grav} is \(2q\pi q-\tau q\). Symmetric
+differentiation of the shift term gives the two terms with
+indicators, with the half factor on the physical \(xy\) row.
+The remaining momentum derivatives come from the \(s,r\) terms.
+Neither the last line of \eqref{eq:grav} nor \eqref{eq:matter} depends on \(p\)
+in this local notation.
+
+For the first five rows the code groups terms as
+\(F_j=P_j a_j+R_j\). It intersects the current range of \(a_j\)
+with \(a_{0,j}+t(P_j a_j+R_j)\) and, when the denominator interval
+excludes zero, with \((a_{0,j}+tR_j)/(1-tP_j)\).
+Both identities hold pointwise even when \(P_j\) depends on \(a_j\).
+An interval for \(a_j\) gives one for the endpoint by doubling
+and subtracting \(a_{0,j}\).
+
+For the \(32\)-site single step there is a further restriction.
+For fixed \(a\), \(F\) is jointly linear in \(p,z\).
+Put \(\delta p=p-p_0\), \(\delta z=z-z_0\).
+The momentum and centered-difference slots of \eqref{eq:seven}
+give \(|\delta p|_*,|\delta z|_*\le\eta/2\).
+For a fixed trial point \(u\) and a fixed seven-by-seven matrix
+\(P\), subtract \(u\) and use the midpoint equation to write
+\begin{align*}
+ a-u={}&P\bigl(a_0-u+tF(u,p_0,z_0)\bigr)
+     +(I-P+tP H)(a-u)\\
+ &+tP F(a',\delta p,\delta z).
+\end{align*}
+Here \(H\) averages the first derivative with respect to the
+configuration on the segment from \(u\) to \(a\).
+Varying the configuration at \((p,z)\) gives \(a'=u\).
+Varying it at \((p_0,z_0)\) gives \(a'=a\).
+These two expansions follow by adding and subtracting
+\(F(u,p,z)\) and \(F(a,p_0,z_0)\), respectively.
+Before every derivative evaluation for these intersections, the
+code takes the interval hull with \(u\) and verifies \(q>0\)
+and \(\alpha>0\) throughout that hull.
+If \(U,V\) are the coefficient rows of \(P F(a',\cdot,\cdot)\)
+for the two arguments, the last term in that row has magnitude
+at most \(t\eta(|U|_*^\vee+|V|_*^\vee)/2\), where
+\((|U|_*^\vee)^2=\sum_j U_j^2-U_{xy}^2/2\), by weighted
+Cauchy--Schwarz. Here \(U_{xy}\) is the coefficient of the
+off-diagonal component, the fourth entry (index \(3\) from zero). Thus alternating these two intersections
+preserves every candidate, without a contraction assumption.
+
+\emph{The secant test.}
+Fix the same \(x\) for the enclosed root \(y_*\) and a competitor
+\(y\). With \(\xi=y-y_*\), subtraction of the exact equations gives
+\[
+  \xi=G\xi,\qquad
+  G=t\int_0^1 f_h'\bigl((x+y_*+\lambda\xi)/2\bigr)\,d\lambda .
+\]
+For this integration the formulas extend smoothly wherever the
+metric is positive definite and the lapse is positive.
+The derivative boxes check these inequalities. The timelike
+inequality is needed for admissibility and does not occur in a
+denominator. For any fixed matrix \(A\), therefore,
+\[
+  \xi=(I-A+AG)\xi,\qquad
+  |\xi|\le C|\xi|\quad\text{if}\quad C\ge |I-A+AG|.
+\]
+For \(w>0\) the exclusion factor is \(\max_i (Cw)_i/w_i\).
+If it is below one, any nonzero \(\xi\) gives a contradiction
+at an index maximizing \(|\xi_i|/w_i\).
+In the \(28\) steps with \(N>1\), use \(A=I\) and bound
+\(t|f_h'|\) on the whole midpoint box after restriction.
+Since \(y_*\) is accepted, it too belongs to \(Y\).
+Convexity of \((X+Y)/2\) therefore covers the entire segment.
+
+For \((L,N)=(32,1)\), choose a fixed approximate inverse of
+\(I-t f_h'\) at a trial midpoint. This use of \(A\) requires no
+invertibility. Enclose \(G\) by averaging the derivative intervals,
+multiplied by \(t\), on sixteen equal subintervals of \([0,1]\).
+The box \(E\) encloses \(y_*(x)\) for every \(x\in X\).
+On each subinterval \(J\) use the endpoint range \(E+J(Y-E)\)
+and the midpoint enclosure \((X+E+J(Y-E))/2\).
+If \(b\ge|\xi|\), then \(\min(b,Cb)\ge|\xi|\), even if the
+exclusion factor exceeds one. Start from the componentwise
+maximum of \(|Y-E|\), apply this update ten times and intersect
+\(Y\) with \(E+[-b,b]\). The first two rounds, with factors
+about \mbox{\(1.1310\) and \(1.0538\)}, each use this refinement.
+Recomputing the integral enclosure on the resulting box gives
+the strict third-round bound in the table. The calculation
+checks the weighted row inequalities with integers. The separate
+dyadic check covers all \(3\cdot704^2\) matrix entries and both
+transitions between rounds, conditional on the supplied integral
+enclosures.
+
+Finally the endpoint enclosure of each step supplies the next
+input enclosure. Two accepted histories from the given sample
+cannot differ for the first time at any step, since they would
+have the same input there. This proves the assertion.
+\end{proof}
+
+The need to change the last test at \((32,1)\) can itself be
+quantified. At the enclosed root the calculation gives a
+nonnegative lower matrix \(B\le t|f_h'((x+y_*)/2)|\) and \(u>0\)
+with \(Bu\ge 1.007u\). For any \(w>0\) choose an index \(i\)
+maximizing \(u_i/w_i\). Then
+\((Bu)_i\le (u_i/w_i)(Bw)_i\), so \((Bw)_i\ge1.007w_i\).
+No positive diagonal weighting makes the unpreconditioned
+fixed-point derivative contractive in the maximum norm there.
+
+The real equation is essential. For the same binary64 input center
+at \((32,1)\), increase only the proposed \(q_{xx}\) at site zero by
+one binary64 spacing. The two distinct proposals both pass the
+floating-point residual filter and the numerical increment test. Neither proposal is
+thereby shown to be an exact root. Computational result~\ref{res:finite} leaves
+open roots outside the budget and comparison in other coordinates
+or on a gauge quotient. We next return to \(16\,384\) sites
+and give a separate argument for all four steps.

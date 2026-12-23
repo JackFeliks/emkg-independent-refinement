@@ -1,0 +1,89 @@
+\subsection{Can a different fixed inner product suffice?}
+A forward difference would detect the oscillation missed by the
+centered difference. There is a separate obstruction to a bound
+uniform over states, even if the inner product includes arbitrary
+cross terms and nonlocal weights.
+
+\begin{proposition}[Obstruction to a common inner product]\label{prop:two-metrics}
+Fix \(0<v_1<v_2\). For each \(L\ge8\), take two constant states
+with \(q=\operatorname{diag}(1,v_j^2,1)\), \(\alpha=1\) and every
+other entry zero. Let \(J_j\) be the Jacobian of \(f_h\) at state
+\(j\), and set
+\[
+ m=\lfloor L/2\rfloor,\quad e_i=\cos(2\pi mi/L),\qquad
+ \omega=\sqrt{1+4h^{-2}\sin^2(\pi m/L)}.
+\]
+For every positive definite inner product \(P\) on the full lattice,
+possibly depending on \(h\) but common to these states,
+\[
+ \max_{j=1,2}\mu_P(J_j)\ \ge\
+ \frac{\omega}{2}\left(\sqrt{v_2/v_1}-\sqrt{v_1/v_2}\right).
+\]
+The bound is attained on the common two-dimensional test space below
+by a suitable inner product on that space.
+\end{proposition}
+\begin{proof}
+Both states are equilibria. All momentum, matter and shift terms
+have zero first variation there, as do the products of spatial
+differences. At zero scalar data the scalar block decouples in
+the Hessian. On the plane
+\(\phi_1=a e,\ p_1=b e\), with all other variations
+zero, the scalar kinetic coefficient is \(1/v_j\), and the
+field Hessian has eigenvalue \(v_j\omega^2\) from the mass and the
+longitudinal differences. Indeed both orientations yield
+\((2e_i-e_{i-1}-e_{i+1})/h^2=(\omega^2-1)e_i\). Thus this plane is invariant, and the restriction has matrix
+\[
+ J_j|_{\rm plane}=
+ \begin{pmatrix}0&1/v_j\\-v_j\omega^2&0\end{pmatrix}.
+\]
+Write the restriction of \(P\), up to a positive factor, as
+\(\left(\begin{smallmatrix}r^2&b_0\\b_0&1\end{smallmatrix}\right)\),
+where \(r>|b_0|\). For the vectors \((1,\pm r)\), direct cancellation
+gives the two Rayleigh quotients
+\[
+ \pm\frac{\omega}{2}\left(\frac{r}{v_j\omega}
+                         -\frac{v_j\omega}{r}\right).
+\]
+If \(r\ge\omega\sqrt{v_1v_2}\) use the positive sign at \(j=1\).
+Otherwise use the negative sign at \(j=2\). For \(r=\omega\sqrt{v_1v_2}\) and
+\(b_0=0\), these vectors are orthogonal and diagonalize the symmetric
+part in the restricted inner product, proving sharpness on the plane.
+\end{proof}
+
+The two spatial metrics can be chosen arbitrarily close to \(I_3\) and to one
+another, independently of \(h\). The test plane preserves the Gauss
+constraints because the scalar field and momentum have only one
+real component. Fix any such \(P\). If \(2/k\) is strictly below the displayed
+bound, the residual
+at one of the two equilibria therefore fails to be monotone on every
+neighborhood of that equilibrium even on the zero Gauss level.
+Indeed, take the indicated direction \(z\) and fix the input \(x\)
+at the corresponding equilibrium. Then
+\[
+ \langle t z,R_x(x+t z)-R_x(x)\rangle_P
+ = t^2\bigl(\|z\|_P^2-(k/2)\langle z,J_jz\rangle_P\bigr)+o(t^2)<0
+\]
+for sufficiently small nonzero \(t\).
+Since \(h\omega\to2\) as \(h\to0\), no family of inner products
+\(P_h\) gives a logarithmic norm bound independent of \(h\) on
+regions containing both fixed states. It leaves open
+a comparison using an energy that varies with the states.
+
+\paragraph{Other norms.}
+Even for a common norm that need not come from an inner product,
+the logarithmic norm
+\(\mu(J)=\lim_{t\downarrow0}(\|I+tJ\|-1)/t\)
+satisfies
+\[
+ \max_j\mu(J_j)\ge\frac{\omega}{\pi}\log(v_2/v_1).
+\]
+Here the operator norm is induced by the chosen vector norm.
+The limit exists by convexity, and the exponential product formula
+gives \(\|\exp(tJ)\|\le\exp(t\mu(J))\) for \(t\ge0\).
+On the test plane \(J_j^2=-\omega^2 I\), so over
+\(t=\pi/(2\omega)\) each exponential equals \(J_j/\omega\).
+The product \(\exp(tJ_1)\exp(tJ_2)\) multiplies the first basis
+vector by \(-v_2/v_1\). Submultiplicativity gives the estimate.
+This product tests a common norm only. No switching between the two
+states along a solution is assumed.
+

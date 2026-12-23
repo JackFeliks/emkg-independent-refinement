@@ -1,0 +1,146 @@
+\subsection{Accepted roots when the vector variables are allowed to vary}
+\label{sec:hom-full}
+
+We now allow all thirty homogeneous fields to vary. Adjoin the shift
+and its momentum $(\beta,r)$ and the spatial link potential and electric
+field $(A,E)$, all in $\RR^3$, with zero input for each. Keep
+\eqref{eq:seed0}, put $Q=q^{-1}$ and $h=2\pi/L$, and impose the
+additional domain condition $\beta^Tq\beta<\alpha^2$.
+This condition requires separate checks at the midpoint and endpoint.
+For instance \((I_3,1,0)\) and \((I_3/100,1,(6,0,0))\) both satisfy it
+in the order \((q,\alpha,\beta)\), but their mean has
+\(\beta^Tq\beta=909/200>1\). This example concerns the domain only.
+For $\mathcal I(a,b)=(-b,a)$ set
+\[
+ u_j=\frac{\sin(h A_j)}{h},\qquad
+ w_j=\frac{1-\cos(h A_j)}{h},\qquad
+ C=p\cdot\mathcal I\phi,\qquad D=u^TQu+w^TQw .
+\]
+In this subsection \(u\) denotes the sine vector. The parameters
+are those of \eqref{eq:seed0}.
+The forward and backward covariant differences of a constant scalar
+are $(\exp(\pm hA_j\mathcal I)-I_2)\phi/(\pm h)
+=u_j\mathcal I\phi\mp w_j\phi$. For either orientation the inner product in directions \(i,j\)
+is \((u_i u_j+w_i w_j)|\phi|^2\), since \(\phi\cdot\mathcal I\phi=0\).
+Contraction with \(Q\) gives \(D|\phi|^2\).
+Averaging the two differences in the shift coupling
+gives $(\beta\cdot u)C$. The discrete curl of a constant link field is
+zero, so the magnetic energy and the magnetic term in the shift
+coupling vanish identically on this homogeneous phase space.
+With the additional pairs canonical, our Hamiltonian per site is
+\begin{equation}\label{eq:hom-full}
+ \mathcal H_{30}=\mathcal H
+ -\frac{3\alpha^3}{2v}r^TQr
+ +\frac{\alpha}{2v}E^TqE
+ +\frac{\alpha v}{2}|\phi|^2D+(\beta\cdot u)C,
+\end{equation}
+where $\mathcal H$ is given by \eqref{eq:Hhom}.
+Extend the increment of Section~\ref{sec:matrix} by taking its maximum
+with $\|\delta\beta\|_\infty,\|\delta r\|_\infty,
+\|\delta A\|_\infty,\|\delta E\|_\infty$.
+
+\begin{proposition}\label{prop:hom-full}
+Take the input \eqref{eq:seed0} with zero vector variables.
+For $L\geq128$ and $0<k\leq3/8$, the accepted homogeneous roots of
+\eqref{eq:hom-full} are precisely the accepted roots of
+\eqref{eq:Hhom} extended by zero vector variables. In particular
+the acceptance counts in Corollary~\ref{cor:diag-test} hold on this larger phase space.
+
+More generally, for all \(h,k>0\), every admissible homogeneous
+root has \(\beta=r=0\). A root with nonzero link variables must have
+\(\lambda_{\max}(q)>h^{-4/3}\) at the midpoint and the midpoint
+metric must be nondiagonal in the lattice coordinates.
+\end{proposition}
+\begin{proof}
+Use midpoint values throughout, with $z=k\alpha/2$.
+The shift equations give
+\[
+ r=-\tfrac{k}{2}uC,\qquad
+ \beta=\frac{3k^2\alpha^3}{4v}QuC .
+\]
+Writing $\xi=k(\beta\cdot u)/2$ and $M=\mu^2+D>0$, the scalar
+momentum equation reads $p=-zvM\phi+\xi\mathcal I p$.
+Taking inner products with $\phi$ and $\mathcal I\phi$ gives
+\[
+ (1+\xi^2)p\cdot\phi=-zvM|\phi|^2\leq0,
+ \qquad C=\xi(p\cdot\phi).
+\]
+Since $\xi$ is a nonnegative multiple of $C$, we have $C=0$ and
+$r=\beta=0$ on every admissible root.
+
+Write $a=(\cos(h A_j))_j$, $b=(\sin(h A_j))_j$, and use $\odot$
+for componentwise multiplication. The link equations become
+\[
+ A=(z/v)qE,\qquad
+ E=-zv|\phi|^2\bigl(a\odot(Qu)+b\odot(Qw)\bigr).
+\]
+Thus $A^TQA+z^2|\phi|^2 F=0$, where
+$F=(A\odot a)^TQu+(A\odot b)^TQw$.
+
+\emph{The accepted roots.}
+Here \(b_h(k)<4/5\) for the stated \(L,k\), so
+\(\|q-I_3\|_F<2/5\) and \(\|A\|_\infty<2/5\).
+In particular \(\epsilon=h\|A\|_\infty<1/10\) and the eigenvalues
+of \(Q\) lie in \((5/7,5/3)\).
+Using \(|u|\le|A|\), \(|w|\le\epsilon|A|/2\),
+\(|u-A|\le\epsilon^2|A|/6\) and \(|A\odot(a-\mathbf1)|\le\epsilon^2|A|/2\)
+in the Euclidean norm gives
+\[
+ |F-A^TQA|\le\tfrac53
+ (\tfrac12+\tfrac16+\tfrac12)\epsilon^2|A|^2.
+\]
+Thus \(F\ge(1751/2520)|A|^2\), forcing \(A=E=0\).
+Conversely all first derivatives of the additional terms in
+\eqref{eq:hom-full} vanish at zero vector variables, and the
+extended increment then agrees with the original one.
+
+\emph{Without the increment test.}
+The scalar equations give \(\phi=(2,0)/(1+z^2M)\) and
+\(p=-zvM\phi\). Put \(\rho=z^2|\phi|^2\le 1/M\le4\).
+If \(q\) is diagonal, eliminating \(E\) gives
+\(\theta+\rho\sin\theta=0\) for \(\theta=hA_j\).
+A positive solution would require \(\pi<\theta\le4\), where
+\(\theta+\rho\sin\theta\ge\theta-4(\theta-\pi)>0\).
+Oddness excludes negative solutions as well.
+
+For general \(q\) write \(e_0=A^TQA\), \(B=I_3-Q\),
+\(S=\tr B\), \(X=3zq\pi/v\) and \(\eta=3z\alpha s/v\).
+The \(q\) equation gives \(B=2X-(\tr X+\eta/2)I_3\), hence
+\(2X=B-(S+\eta)I_3\). The \(s\) equation becomes
+\[
+ 0=\frac{\tr(B^2)-S^2}{12}+\frac{\eta^2}{2}
+    +\frac{\eta(2+S)}6+\frac{e_0}2+\frac{2z^2 M}{1+z^2 M}.
+\]
+Indeed, multiply \(\partial_\alpha\mathcal H_{30}\) by \(z^2/v\)
+after differentiating at fixed canonical variables. The gravitational
+contribution with \(r=0\) is
+\((\tr(X^2)-(\tr X)^2/2-\eta\tr X+3\eta^2/8)/3\).
+Use \(E=(v/z)QA\) and the scalar equations for the remaining terms,
+and add \(\eta/3\) from the left side of the midpoint equation.
+Since \(2q-I_3>0\), we have \(Q<2I_3\) in the sense of quadratic forms
+and \(|S|<3\). Completing the square in \(\eta\) and using
+\(\tr(B^2)\ge S^2/3\) gives
+\[
+ e_0/2\le S^2/18+(2+S)^2/72<61/72 .
+\]
+
+Let \(R=A\odot a-u\) and \(T=A\odot b-2w\).
+The function \(g(t)=t\sin t-2(1-\cos t)\) satisfies
+\(g(0)=g'(0)=0\), \(g'(t)=t\cos t-\sin t\) and
+\(g''(t)=-t\sin t\). Integrating \(|g''(t)|\le t^2\) once and
+\(|g''(t)|\le|t|\) twice gives
+\(|R|\le h^2|A|^3/3\) and \(|T|\le h^2|A|^3/6\).
+Completing the two squares in \(F=(u+R)^TQu+(2w+T)^TQw\) yields
+\[
+ F\ge -R^TQR/4-T^TQT/8\ge-h^4|A|^6/16 .
+\]
+If \(\lambda_{\max}(q)\le h^{-4/3}\), then
+\(|A|^2\le h^{-4/3}e_0\). Consequently
+\(e_0=-\rho F\le e_0^3/4\). Since \(0\le e_0<2\), this forces
+\(e_0=0\) and again \(A=E=0\).
+\end{proof}
+Thus on any set of midpoint metrics bounded above independently
+of \(h\), the link variables vanish for all sufficiently small \(h\).
+Theorem~\ref{thm:all-hom} below removes the assumption of a bounded
+metric for \(L\ge128\) and \(0<k\le3/8\). Both arguments concern
+only homogeneous roots.

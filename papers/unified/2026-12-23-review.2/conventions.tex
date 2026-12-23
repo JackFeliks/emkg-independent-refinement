@@ -1,0 +1,154 @@
+\section{The three-dimensional Hamiltonian and data}\label{app:source-system}
+
+We specify the conventions for Corollary~\ref{cor:source} following
+paper~A of~\cite{Feliks}, Sections~2 and~4. Work in a periodic
+trivialization on \((\mathbb R/2\pi\mathbb Z)^3\) in temporal gauge
+\(A_t=0\). The canonical pairs are \((X,P),(A,E),(\phi,p)\), where
+\(X=(q,\alpha,\beta)\) and \(P=(\pi,s,r)\) use the packing of
+Section~\ref{sec:transfer}. Momenta are densities relative to coordinate
+volume. We sum repeated spatial indices unless an explicit sum is shown.
+Write \(Q=(q^{ab})=q^{-1}\), \(v=\sqrt{\det q}\),
+\(\tau=q_{ab}\pi^{ab}\) and \(\pi_{ab}=q_{ac}q_{bd}\pi^{cd}\).
+The real parameters satisfy \(\kappa e\ne0\).
+
+\paragraph{Initial constraints.}
+Set \(W_a=\partial_a\phi+eA_a \mathcal I\phi\),
+\(B_{ab}=\partial_a A_b-\partial_b A_a\) and define
+\begin{align*}
+ \rho_{\rm m}
+ &=\frac{q_{ab}E^a E^b+|p|^2}{2v^2}
+   +\frac14 q^{ac}q^{bd}B_{ab}B_{cd}
+   +\frac12\bigl(q^{ab}W_a\cdot W_b+\mu^2|\phi|^2\bigr),\\
+ j_a^{\rm m}&=\frac{E^b B_{ab}+p\cdot W_a}{v},\qquad
+ \mathcal M(E,W,B)=\alpha v\rho_{\rm m}+\beta^a v j_a^{\rm m}.
+\end{align*}
+Put \(\mathcal K_{ab}=(\kappa/v)(\pi_{ab}-\tau q_{ab}/2)\)
+and \(\theta=\tr(Q\mathcal K)\). The datum is admissible if
+\(q>0,\ \alpha>0,\ q(\beta,\beta)<\alpha^2\) pointwise.
+Its constraints are
+\begin{equation}\label{eq:source-data}
+\begin{aligned}
+ R(q)+\theta^2-\tr\bigl((Q\mathcal K)^2\bigr)&=\kappa\rho_{\rm m},&
+ \nabla_b\mathcal K^b{}_a-\partial_a\theta&=\tfrac{\kappa}{2}j_a^{\rm m},\\
+ s=0,\qquad r_a&=0,&
+ \partial_a E^a+e\,p\cdot \mathcal I\phi&=0.
+\end{aligned}
+\end{equation}
+Here \(\nabla\) is the Levi-Civita connection of \(q\), with
+\(R_{ab}=\partial_c\Gamma^c_{ab}-\partial_b\Gamma^c_{ac}
++\Gamma^c_{cd}\Gamma^d_{ab}-\Gamma^c_{bd}\Gamma^d_{ac}\).
+All derivatives in \eqref{eq:source-data} are spatial.
+
+\paragraph{Gravitational density.}
+For an array \(Y_a=(Y_a^q,Y_a^\alpha,Y_a^\beta)\) define
+\begin{align*}
+ \Gamma^c_{ab}
+ &=\tfrac12 q^{cd}\bigl((Y_a^q)_{bd}+(Y_b^q)_{ad}-(Y_d^q)_{ab}\bigr),\\
+ L_c&=vY_c^\alpha Q+
+ \alpha v\bigl(\tfrac12\tr(QY_c^q)Q-QY_c^q Q\bigr),\\
+ \kappa\mathfrak r&=\Gamma^c_{ab}L_c^{ab}-\Gamma^c_{ac}L_b^{ab}
+ -\alpha v q^{ab}(\Gamma^c_{cd}\Gamma^d_{ab}-\Gamma^c_{bd}\Gamma^d_{ac}),\\
+ \Lambda&=\beta^aY_a^\alpha-\frac{\kappa\alpha^2\tau}{2v}
+                          +\frac{\kappa\alpha^3s}{8v},\\
+ \mathcal B^c&=\beta^aY_a^{\beta^c}+\alpha^2 q^{ab}\Gamma^c_{ab}
+             -\alpha q^{ca}Y_a^\alpha-\frac{\kappa\alpha^3}{2v}q^{ca}r_a.
+\end{align*}
+Retain \(s,r\) during variation. The continuum Hamiltonian is the
+integral of \(g_0(X,P,\partial X)+\mathcal M(E,W,B)\), where
+\begin{align*}
+ g_0(X,P,Y)
+ &=\frac{\alpha\kappa}{v}\bigl(\pi^{ab}\pi_{ab}-\tau^2/2\bigr)
+   +\mathfrak r+s\Lambda+r_c\mathcal B^c\\
+ &\quad+\pi^{ab}\bigl(\beta^c(Y_c^q)_{ab}
+     +q_{cb}Y_a^{\beta^c}+q_{ac}Y_b^{\beta^c}\bigr).
+\end{align*}
+
+\paragraph{Lattice Hamiltonian.}
+Set \(Y_a=(d_a^++d_a^-)X/2\), \(Z_a=(d_a^+-d_a^-)X/2\)
+and \(T_a=QZ_a^q\). Evaluate \(L_c\) algebraically at this \(Y\).
+In particular, the difference operator never acts on the product
+\(\alpha v Q\) as a whole. The complementary term is
+\begin{align*}
+ g_R(X,Z)=\sum_{a=1}^3\frac{v q^{aa}}{2\kappa}\bigg[
+ &\alpha\Big(\tfrac12\tr(T_a^2)-\tfrac14(\tr T_a)^2\Big)
+      -\tr(T_a)Z_a^\alpha\\
+ &+\frac{(Z_a^\alpha)^2-q(Z_a^\beta,Z_a^\beta)}{\alpha}\bigg].
+\end{align*}
+Using the oriented links of Section~\ref{sec:transfer}, put
+\[
+ W_a^\eta=\frac{U_a^\eta\tau_a^\eta\phi-\phi}{\eta h},\qquad
+ b_{ab}^\eta=d_a^\eta\ell_b^\eta-d_b^\eta\ell_a^\eta,\qquad
+ B_{ab}^\eta=\frac{\sin(eh^2 b_{ab}^\eta)}{eh^2}.
+\]
+Thus the observation contains \(b^\eta\), while the energy uses
+\(B^\eta\). With \(E_\eta=(E^{a,\eta})_a\), the two orientations
+share the same canonical coordinates and
+\begin{equation}\label{eq:source-H}
+ H_h=\sum_j\bigg[g_0(X,P,Y)+g_R(X,Z)
+       +\frac12\sum_{\eta=\pm1}\mathcal M(E_\eta,W^\eta,B^\eta)\bigg]_j .
+\end{equation}
+In packed coordinates \((z,\zeta)=((X,\ell,\phi),(P,E,p))\) use
+the unweighted canonical pairing
+\[
+ \omega_h(a,w)=\sum_j(a_z\cdot w_\zeta-a_\zeta\cdot w_z)_j,\qquad
+ \mathbb J(z,\zeta)=(\zeta,-z).
+\]
+We consider exact updates whose midpoints lie in the open
+differentiability domain where \(\det q>0\) and \(\alpha>0\)
+at each site. The admissible chart additionally requires positive
+definiteness and the strict shift inequality.
+Precisely, \(y-x=k a\) for a velocity \(a\)
+such that, for every variation \(w\),
+\[
+ \omega_h(a,w)=
+ \left.\frac{d}{d\epsilon}H_h\bigl((x+y)/2+\epsilon w\bigr)
+ \right|_{\epsilon=0}.
+\]
+On the chart this is both \eqref{eq:3d-midpoint} at step \(k\)
+and the directional-derivative condition in~\cite{Feliks}.
+We use this identification only on the chart. From a reached input
+with uniform clearance, a candidate satisfying either small
+increment test lies in the chart on sufficiently fine meshes,
+by Lemma~\ref{lem:3d-guard}.
+
+\paragraph{Symmetries of the lattice step.}
+For this Hamiltonian the symmetries of the increment in
+Lemma~\ref{lem:3d-guard} act on exact steps as well. Write \(G\)
+for either affine transformation and \(S\) for its linear part.
+The static action rotates \(p,\phi,W_a^\eta\) by the same rotation
+at each site. Commutation of the differences leaves the raw curls
+unchanged. For an integer link shift let \(m_a^+=m_a\) and
+\(m_a^-=\tau_a^{-1}m_a\). The transports are unchanged and
+\begin{equation}\label{eq:curl-period}
+ eh^2\bigl(b_{ab}^\eta(Gx)-b_{ab}^\eta(x)\bigr)
+ =2\pi\eta\bigl[(\tau_a^\eta-1)m_b^\eta
+                 -(\tau_b^\eta-1)m_a^\eta\bigr].
+\end{equation}
+This is an integer multiple of \(2\pi\). Thus \(B^\eta\) is
+unchanged even when the raw curl changes. It follows term by term
+that \(H_h\circ G=H_h\). The differentiability domain is invariant
+and \(S\) is symplectic since it rotates the scalar pair and its
+momentum together or acts as the identity. Testing the transformed
+update against \(Sw\) now gives the original identity for every \(w\).
+The inverse transformation has the same properties. Hence exact
+histories from the two corresponding seeds are in bijection and
+pass the same transported increment tests. This argument imposes
+no additional chart membership test on the transformed histories.
+The fixed comparison chart itself need not be invariant. The period
+identity is exact in real arithmetic. Large link shifts can cause
+loss of accuracy in floating-point evaluations of the sine.
+
+\paragraph{A bare decision can change.}
+Consider an unrestricted start, with \(n+1=3\), \(k=2\) and
+\(\kappa=e=\mu=1\). Take a constant midpoint \(u\) with
+\(X=X_{\rm flat}\), \(\phi=(1,0)\) and all momenta and links zero.
+The only nonzero components of \(F_h(u)\) are
+\(\dot\pi=-I_3/4\), \(\dot s=-1/2\) and \(\dot p=(-1,0)\).
+Thus \(x=u-F_h(u)\) and \(y=u+F_h(u)\) form an exact step.
+A common rotation by \(\pi/4\) changes the bare increment from
+\(2\) to \(\sqrt2\), since the gravitational momentum increment
+has norm \(\sqrt7/2\). The budget
+\(\sqrt{\sqrt{2\pi/3}+2}\) lies strictly between those values.
+The transported increment stays equal to \(2\). This start has
+\(s(x)\ne0\) and lies outside the hypotheses of
+Corollary~\ref{cor:source}.

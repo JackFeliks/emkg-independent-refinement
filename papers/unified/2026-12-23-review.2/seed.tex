@@ -1,0 +1,71 @@
+\subsection{A Gauss correction with the required spatial rates}\label{sec:seed}
+Here is a concrete way to obtain the two initial error estimates relative to a smooth sample. Let \(\mathcal D E=\sum_a d_a^- E^a\), with Euclidean adjoint \(\mathcal D^*\). Suppose the periodic continuum fields satisfy
+\(\operatorname{div} E+e\,p\cdot \mathcal I\phi=0\), \(e\ne0\).
+Denote the uncorrected sample by \(S_h\). Take \(X,P,\phi,p\) at
+nodes, and set
+\[
+ \ell_{a,j}=h^{-1}\int_0^h A_a(x_j+r e_a)\,dr,\qquad
+ E^a_j=E^a(x_j+h e_a/2),
+\]
+where \(e_a\) is the coordinate unit vector. A nodal value of \(A_a\)
+can differ from this average by order \(h\).
+Write \(G=\mathcal D E+e\,p\cdot \mathcal I\phi\).
+First set
+\[
+ \widetilde p=p-\lambda \mathcal I\phi,\qquad
+ \lambda=\frac{\sum_j G_j}{e\sum_j|\phi_j|^2},
+\]
+with \(\lambda=0\) if the sampled scalar vanishes identically.
+Then \(g=\mathcal D E+e\,\widetilde p\cdot \mathcal I\phi\) has zero sum
+by the choice of \(\lambda\) in the nonzero case and by periodicity otherwise. Define
+\[
+ \widetilde E=E-\mathcal D^*(\mathcal D\mathcal D^*)^{-1}g
+\]
+using the inverse on mean-zero arrays.
+For fixed sampled \(\phi\), the first stage imposes the single
+constraint \(\sum_j g_j=0\). Its momentum correction is parallel
+to the normal \((e\mathcal I\phi_j)_j\), hence has minimum Euclidean norm.
+If every \(\phi_j=0\), the total Gauss residual is already zero
+and no momentum correction is needed. In either case
+\((\mathcal D^*u)^a=-d_a^+u\), so the second correction is orthogonal
+to \(\ker\mathcal D\) and cancels \(g\) pointwise. It has minimum
+norm with \(\widetilde p\) fixed. Each stage leaves unchanged any data that already satisfy the Gauss law. The two minima need not give the smallest joint correction.
+Common static gauge rotations commute with \(\mathcal I\) and preserve
+inner products, so they leave \(\lambda,g\) and the electric
+correction unchanged and rotate \(\widetilde p\) covariantly.
+
+For example, take \(e=1\), \(\phi=(1,0)\), \(p=(0,-\cos x_1)\)
+and \(E=(\sin x_1,0,0)\). The continuum Gauss law holds, yet
+\(G=(2\sin(h/2)/h-1)\cos x_1\) on the grid.
+This mode has mean zero and eigenvalue
+\(\sigma=4h^{-2}\sin^2(h/2)\) for \(\mathcal D\mathcal D^*\).
+The two stages change only \(E\), at squared cost \(\|G\|_2^2/\sigma\).
+Instead change \(p_2\) by \(-G/(1+\sigma)\) and \(E\) by
+\(-\mathcal D^*G/(1+\sigma)\). The joint squared cost is
+\(\|G\|_2^2/(1+\sigma)\) and the residual again vanishes.
+
+For fixed smooth data the centered difference about each node gives
+\[
+ G_j=\frac{h^2}{24}\sum_a\partial_a^3 E^a(x_j)+O(h^4).
+\]
+Thus \(G=O(h^2)\) and \(\Delta_b G=O(h^3)\) uniformly.
+Unless the continuum scalar vanishes identically, the average of
+\(|\phi|^2\) is bounded away from zero for all sufficiently fine grids by
+Riemann convergence. Hence \(\lambda=O(h^2)\) in both cases.
+As \(\lambda\) is constant over the grid, the corrections to \(p\)
+and the residual \(g=G-e\lambda|\phi|^2\) have the same two rates.
+
+The eigenvalues of \(\mathcal D\mathcal D^*\) are
+\(4h^{-2}\sum_a\sin^2(\pi\nu_a/(n+1))\).
+Only the constant mode is zero, and the least positive eigenvalue is
+\(4h^{-2}\sin^2(h/2)\ge4/\pi^2\).
+Consequently \(\mathcal D^*(\mathcal D\mathcal D^*)^{-1}\) on
+mean-zero arrays has Euclidean operator norm at most \(\pi/2\)
+and commutes with translations. This gives the two rates for the
+electric correction in normalized spatial \(\ell^2\).
+Since only values and shifts of \(p,E\) occur in \(J_h\), the
+observed RMS change is \(O(h^2)\) and its one-site differences
+have observed RMS \(O(h^3)\). The primary momenta \(s,r\), conjugate to lapse and shift, are unchanged.
+These bounds are relative to the raw sample. For
+\eqref{eq:3d-ref} the sample must also be compared with the
+reference at time zero.

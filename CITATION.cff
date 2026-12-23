@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Feliks
     given-names: Jacek
-version: "2026-12-13-review.2"
-abstract: "Companion sources for two manuscripts on implicit Hamiltonian EMKG evolution. Includes formal proofs in Lean, a numerical solver for a reduced sector, and records of individual interval certificates."
+version: "2026-12-23-review.2"
+abstract: "Companion sources for three EMKG preprints. The unified paper studies roots and branch selection for implicit midpoint steps. The earlier works include Lean proofs and numerical certification in a reduced sector."
 keywords:
   - numerical analysis
   - mathematical relativity
@@ -28,3 +28,10 @@ references:
     title: "Validated Branch Selection and A Posteriori Certification for Implicit Hamiltonian EMKG Evolution"
     year: 2026
     notes: "Review version 2, 13 December 2026"
+  - type: unpublished
+    authors:
+      - family-names: Feliks
+        given-names: Jacek
+    title: "Root counts and branch selection for implicit midpoint steps in EMKG Hamiltonians"
+    year: 2026
+    notes: "Research preprint for external review, 23 December 2026, version 2026-12-23-review.2"

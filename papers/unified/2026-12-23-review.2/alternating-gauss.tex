@@ -1,0 +1,207 @@
+\begin{corollary}[Gauss-tangent perturbation at the initial state]\label{cor:gauss-tangent}
+At the initial state of Section~\ref{sec:lattice}, with \(L=16\,384\) and \(\gamma=46/5\),
+the Rayleigh quotient in Theorem~\ref{thm:alternating} still exceeds
+\(10^6\) for a direction tangent to the common zero set of all \(G_i\).
+The lower bound also holds for a direction along a curve on which,
+in addition, all derivatives of \(H_h\) with respect to the nodal
+lapse and shift retain their initial values.
+\end{corollary}
+\begin{proof}
+Keep the same configuration perturbation and replace the scalar momentum
+perturbation by \((-\gamma e,-p_2 e)\), with pointwise products.
+The resulting vector is tangent to the curve
+\[
+  \phi_1(t)=1+te,\qquad p_1(t)=1-t\gamma e,\qquad
+  p_2(t)=p_2/(1+te)
+\]
+for \(|t|<1\), with all other entries fixed. Along this curve each
+\(G_i\) vanishes because \(p_2(t)\phi_1(t)=p_2\) and \(\phi_2=0\).
+At the datum the shift is zero, the scalar momentum Hessian is the
+identity and the mixed scalar field--momentum block vanishes.
+The two real scalar components decouple in the field Hessian.
+Indeed, \(Q=I_3\), \(A_x=0\) and
+\(\left|(\mathcal R(t)-I_2)u\right|^2=2(1-\cos t)|u|^2\).
+The additional \(p_2\) perturbation therefore contributes zero to the numerator and \(\sum_i p_{2,i}^2\le L/4\) to the squared norm. The longitudinal link and mass terms give
+\(e^{\mathsf T}Ke\ge (4h^{-2}+1)L\).
+Using \(|p_{2,i}|=|\cos(ih)\sin(h/2)/h|\le1/2\), we obtain
+\[
+  \frac{\langle z,f_h'z\rangle_{\gamma}}{\|z\|_{\gamma}^2}
+  \ge \frac{\gamma(4h^{-2}+1-\gamma^2)}{2\gamma^2+1/4}>10^6.
+\]
+
+For the stronger assertion, work sitewise. Write \(P=p_2(0)\),
+\(T=4\sin^2(hB_i)/h^2\) and
+\[
+ 2E(t)=(1-\gamma te)^2-1+P^2\big((1+te)^{-2}-1\big)
+        +(1+T)\big((1+te)^2-1\big)+4t^2/h^2 .
+\]
+This is twice the change in the matter contribution to the lapse
+derivative. Add \(E(t)/2\) to each of \(\pi^{yy},\pi^{zz}\).
+As \(\pi^{xx}=1\), this changes
+\(\tr(\pi^2)-(\tr\pi)^2/2\) by exactly \(-E(t)\).
+The shift derivatives are unchanged. Indeed \(Dq=D\phi=0\),
+\(\pi^{xb}\) is fixed and the average transverse scalar coupling
+depends on the varying pair only through \(p_2\phi_1\).
+We preserve the initial values of these derivatives without
+assuming that they vanish.
+
+Put \(c=1-\gamma-P^2+T\), so \(E'(0)=ce\).
+Let \(\tilde z\) be the tangent to the resulting curve. Its two new
+entries are \(ce/2\). The gravitational contribution to the variation
+of \(\partial_{q_{yy}}H_h+\partial_{q_{zz}}H_h\) is zero.
+Indeed the kinetic term for each \(j=y,z\) has metric derivative
+\(2(\pi^2)_{jj}-\tr(\pi)\pi^{jj}-
+ (\tr(\pi^2)-(\tr\pi)^2/2)/2\) at this state.
+The equal changes of the two momenta cancel in each derivative
+since \(\pi^{yy}=\pi^{zz}\). In the sum of the two matter
+derivatives the transverse scalar term cancels, the longitudinal
+term has zero variation and the momentum and mass terms give
+\((\gamma+P^2+1)e\).
+The scalar output is independent of the two new momentum entries.
+Thus the numerator gains \(-c(1+\gamma+P^2)/2\) per site and the
+squared norm gains \(c^2/2\). Since \(0\le T\le16\), we have
+\(|c|\le C=169/20\). Hence
+\[
+ \frac{\langle\tilde z,f_h'\tilde z\rangle_{\gamma}}{\|\tilde z\|_{\gamma}^2}
+ \ge\frac{\gamma(4h^{-2}+1-\gamma^2)-C(1+\gamma+1/4)/2}
+          {2\gamma^2+1/4+C^2/2}>10^6 .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Restriction to a Gauss level]\label{prop:level}
+Set \(L=16\,384\), \(\gamma=46/5\) and
+\(\mathcal Z=\{y:G_i(y)=0\ \text{for all }i\}\).
+For any \(y,w\) in the union of the nine boxes there is a nonzero
+vector \(z\) tangent at \(y\) to the common level of the \(G_i\)
+through \(y\) such that
+\[
+  \langle z,f_h'(w)z\rangle_{\gamma}>10^6\|z\|_{\gamma}^2 .
+\]
+For \(1\le n\le4\), \(k=1/200\) and every fixed \(x\in S_{n-1}\),
+neither \(R_x\) nor \(-R_x\) is monotone on \(S_n\cap\mathcal Z\).
+More precisely, in every neighborhood of each
+\(y\in\operatorname{int}(S_n)\cap\mathcal Z\), there are
+\(y'\in S_n\cap\mathcal Z\) giving either strict sign of
+\(\langle y'-y,R_x(y')-R_x(y)\rangle_{\gamma}\).
+\end{proposition}
+\begin{proof}
+In addition to the hypotheses of Theorem~\ref{thm:alternating}, all
+nine boxes satisfy, at each site,
+\[
+ \begin{gathered}
+ \alpha v\le2,\quad |Q^{ab}|\le2\ (a,b=x,y),\quad
+ |\beta^x|,|\beta^y|\le1,\quad |A_y|\le3,\\
+ \phi_1\ge9/10,\qquad |\phi_2|\le1/50,\qquad |p_2|\le3/5 .
+ \end{gathered}
+\]
+The script \texttt{radii/tangent.py} checks the coordinate inequalities
+using integer endpoints. In particular,
+\(q_{xx}\ge2/3,\ q_{yy}\ge19/20,\ |q_{xy}|\le1/10\), and \(\alpha\)
+and the three diagonal entries of \(q\) are at most \(11/10\).
+Thus \(d\ge187/300\) and \((\alpha v)^2\le(11/10)^5\), giving
+the first two bounds.
+
+Put \(e_i=(-1)^i\). At \(y\), vary only three entries, pointwise,
+along the curve
+\[
+ \phi_1(t)=\phi_1+te,\qquad p_1(t)=p_1-t\gamma e,\qquad
+ p_2(t)=\frac{p_2\phi_1-t\gamma e\phi_2}{\phi_1+te}.
+\]
+It preserves \(p_2\phi_1-p_1\phi_2\) for \(|t|<9/10\).
+Its derivative at zero has scalar components
+\(a=(e,0)\), \(b=-\gamma a+c\), where
+\(c=(0,-e(p_2+\gamma\phi_2)/\phi_1)\).
+Hence \(Da=0,\ |c_i|_2\le196/225<1,\ |b_i|_2\le10\).
+
+Evaluate the scalar Hessian blocks \(K,B,M\) of
+Theorem~\ref{thm:alternating} at \(w\), now including both
+real components and taking \(B=H_{\phi p}\).
+Sitewise \(M\) is scalar, so \(a^{\mathsf T}Mc=0\). The numerator is
+\[
+ \gamma(a^{\mathsf T}Ka-\gamma^2a^{\mathsf T}Ma)
+ -c^{\mathsf T}Ka+\gamma^2a^{\mathsf T}B^{\mathsf T}a-b^{\mathsf T}Bb .
+\]
+The first term is at least \(\gamma L(3h^{-2}-4\gamma^2)\).
+The shift couples momentum to the transported differences.
+Their operator bounds in the maximum of the sitewise Euclidean
+norms are \(2/h\) and \(2\max_i|A_{y,i}|\le6\).
+Since \(u^{\mathsf T}Bu=u^{\mathsf T}B^{\mathsf T}u\) and
+the two shift components are bounded by one, the terms involving \(B\) have combined absolute value
+at most \(L(\gamma^2+100)(2/h+6)\).
+
+To bound \(c^{\mathsf T}Ka\), use \(c\) also as a field variation.
+The mass term vanishes by orthogonality. For either orientation
+let \(U_a,V_a\) and \(U_c,V_c\) denote the two variations of
+\(W_x,W_y\). Each \(U\) has length at most \(2/h\), each \(V\)
+at most \(6\). In \(\langle U_a,U_c\rangle\) the two same-site
+products vanish. Each cross product before division by \(h^2\)
+is bounded by \(|\sin(2h A_{\rm link})|\le2h\).
+The longitudinal product is therefore at most \(4/h\) in absolute
+value. Including both mixed products and the transverse one gives
+\[
+ |c^{\mathsf T}Ka|\le4L(4/h+24/h+36).
+\]
+Using \(2600<h^{-1}<2700\) and \(\|z\|_{\gamma}^2\le L(2\gamma^2+1)\)
+gives a quotient greater than \(1\,088\,044\).
+
+For each \(S_n\), \(0\le n\le4\), the script checks that
+all 22 radii are positive. Each box contains a point of
+\(\mathcal Z\) in its interior. At its center change only \(p_{2,i}\) by
+\(-G_i/(2\phi_{1,i})\) at each site. The same script checks that
+the magnitude of every change is below one tenth of the corresponding
+radius by testing both endpoints of an enclosure of \(1/h\).
+Since \(G_i\) solves uniquely for \(p_{2,i}\), this gives a relatively
+open patch in the level set.
+
+Fix \(x\in S_{n-1}\), \(1\le n\le4\), and take any
+\(y\in\operatorname{int}(S_n)\cap\mathcal Z\). By Computational result~\ref{res:four}, \(w=(x+y)/2\in M_n\).
+The derivative
+\(D_yR_x(y)=I-f_h'(w)/400\) satisfies
+\(\langle z,D_yR_x(y)z\rangle_{\gamma}<-2499\|z\|_{\gamma}^2\).
+The curve remains in \(S_n\cap\mathcal Z\) for small \(t\), and
+\[
+ \langle y(t)-y,R_x(y(t))-R_x(y)\rangle_{\gamma}
+ =t^2\langle z,D_yR_x(y)z\rangle_{\gamma}+o(t^2)<0
+\]
+for small nonzero \(t\).
+
+For the other sign take \(\xi\) supported only in the momentum \(p_i\)
+at one site, with \(\xi_{p_i}=\phi_i(y)\ne0\).
+The line \(y+t\xi\) stays on the Gauss level. In
+\(\langle\xi,f_h'(w)\xi\rangle_{\gamma}\) only the block
+\(-H_{\phi_i p_i}\) contributes. In the average of the two orientations
+the derivative of \(W_x\) in \(\phi_i\) cancels, while that of \(W_y\)
+is
+\[
+  \frac{\mathcal R(2hA_{y,i})-\mathcal R(-2hA_{y,i})}{2h},
+\]
+a skew-symmetric matrix. Thus the pairing vanishes at every \(w\)
+in the chart. Integrating along the line gives
+\[
+ \langle t\xi,R_x(y+t\xi)-R_x(y)\rangle_{\gamma}=t^2\|\xi\|_{\gamma}^2>0
+\]
+for small nonzero \(t\). Both variations remain in \(S_n\) and pass
+the increment test by Computational result~\ref{res:four}.
+\end{proof}
+
+\begin{result}[The Gauss level at the midpoint]\label{res:mid-gauss}
+At site zero (using zero-based indices), \(G_0(w)>2.6\cdot10^{-5}\) for every \(w\)
+in any of the four midpoint boxes \(M_n\). In particular this holds
+for the mean of any pair of states in \(S_{n-1},S_n\), even if both
+states satisfy all the Gauss constraints.
+\end{result}
+\begin{proof}[Verification] With \(\Delta=y-x\),
+expansion at each site gives
+\[
+ G_i((x+y)/2)=\frac{G_i(x)+G_i(y)}2
+ -\frac{(\Delta p_2\,\Delta\phi_1-\Delta p_1\,\Delta\phi_2)_i}{2}.
+\]
+The script \texttt{radii/tangent.py} bounds the electric difference
+from sites \(0,L-1\) and the two scalar products by interval endpoints.
+It also verifies the same lower bound from the last term alone for
+pairs in \((S_{n-1}\cap\mathcal Z)\times(S_n\cap\mathcal Z)\).
+\end{proof}
+
+The endpoint conservation law is consistent with this midpoint defect.
+The failure of monotonicity on the endpoint level leaves the number
+of roots open. A preconditioned map can still contract.
